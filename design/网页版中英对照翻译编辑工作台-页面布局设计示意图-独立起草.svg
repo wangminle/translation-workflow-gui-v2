@@ -1,0 +1,1131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="4635" viewBox="0 0 1520 4635">
+<title>中英对照翻译编辑工作台 · 页面布局设计示意图</title>
+<desc>四个页面：批次首页、对照工作区、细节与图例、核定落稿向导。文字均为矢量文本。</desc>
+<defs><clipPath id="clip1"><rect x="0" y="0" width="1360" height="720" rx="12"/></clipPath><clipPath id="clip2"><rect x="0" y="0" width="1360" height="900" rx="12"/></clipPath><clipPath id="clip3"><rect x="224" y="174" width="828" height="698" rx="0"/></clipPath><linearGradient id="fade4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EE" stop-opacity="0"/><stop offset="1" stop-color="#F6F4EE" stop-opacity="1"/></linearGradient></defs>
+<rect x="0" y="0" width="1520" height="158" fill="#ECEAE4"/>
+<text x="80" y="60" font-size="30" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>中英对照翻译编辑工作台 · 页面布局设计示意图</text>
+<text x="80" y="90" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>配套文档：《网页版中英对照翻译编辑工作台 · 详细方案》第 7 节　｜　v1.0　｜　2026-11-27　｜　共 4 页：批次首页、对照工作区（主界面）、细节与图例、核定落稿向导</text>
+<text x="80" y="112" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>示意里的章名、段落、审前审后与 AI 意见均取自真实批次 20261113-佛法生活-正式《如法修行》；人工修改、进度数字、批注数量与弹层内容为示意。带数字的圆标对应各页下方的说明。</text>
+<rect x="80" y="168" width="40" height="40" fill="#3D5A8F" rx="10"/>
+<text x="100" y="197" font-size="21" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>1</text>
+<text x="136" y="189" font-size="21" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批次首页</text>
+<text x="136" y="210" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>登记批次，看清每个批次的状态、进度和问题分布，再进入工作区。</text>
+<rect x="83" y="241" width="1360" height="720" fill="#000000" rx="16" opacity="0.07"/>
+<rect x="80" y="232" width="1360" height="720" fill="#FBFAF7" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<g transform="translate(80,232)" clip-path="url(#clip1)">
+<rect x="0" y="0" width="1360" height="38" fill="#E9E6DF"/>
+<circle cx="20" cy="19" r="5.5" fill="#E8645A"/>
+<circle cx="38" cy="19" r="5.5" fill="#E6B04A"/>
+<circle cx="56" cy="19" r="5.5" fill="#5FB760"/>
+<rect x="88" y="9" width="1184" height="20" fill="#FFFFFF" rx="10"/>
+<text x="680" y="23" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>127.0.0.1:8000 / 批次</text>
+<line x1="0" y1="38" x2="1360" y2="38" stroke="#D8D4CA" stroke-width="1"/>
+<rect x="0" y="38" width="1360" height="54" fill="#FBFAF7"/>
+<rect x="20" y="51" width="28" height="28" fill="#3D5A8F" rx="7"/>
+<text x="34" y="70.5" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>译</text>
+<text x="58" y="71" font-size="15" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>对照工作台</text>
+<rect x="158" y="47" width="78" height="36" fill="#E4EAF5" rx="8"/>
+<text x="197" y="70" font-size="13.5" fill="#3D5A8F" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批次首页</text>
+<text x="281.8" y="70" font-size="13.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>对照工作区</text>
+<text x="373.2" y="70" font-size="13.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>体检与进度</text>
+<text x="451.2" y="70" font-size="13.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>术语表</text>
+<text x="529.2" y="70" font-size="13.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>导出与落稿</text>
+<rect x="1196" y="53" width="28" height="24" fill="#E4EAF5" rx="6"/>
+<text x="1210" y="70" font-size="12" fill="#3D5A8F" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>中</text>
+<text x="1234" y="70" font-size="12" fill="#9B968B" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>EN</text>
+<line x1="1264" y1="54" x2="1264" y2="76" stroke="#D8D4CA" stroke-width="1"/>
+<circle cx="1308" cy="65" r="14" fill="#E9E6DF"/>
+<text x="1308" y="69.5" font-size="12.5" fill="#6B675E" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>负</text>
+<line x1="0" y1="92" x2="1360" y2="92" stroke="#D8D4CA" stroke-width="1"/>
+<rect x="1024" y="92" width="336" height="600" fill="#F3F1EB"/>
+<line x1="1024" y1="92" x2="1024" y2="692" stroke="#D8D4CA" stroke-width="1"/>
+<text x="28" y="138" font-size="22" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批次</text>
+<text x="28" y="162" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已登记的翻译批次。登记后即可只读打开；草稿与人工意见按批次保存在工作台，不写回批次目录。</text>
+<rect x="906.1" y="120" width="89.9" height="30" fill="#3D5A8F" rx="6"/>
+<text x="951.1" y="139.5" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>＋ 登记批次</text>
+<rect x="28" y="180" width="48.7" height="22" fill="#E4EAF5" rx="11"/>
+<text x="52.3" y="195.1" font-size="11.5" fill="#3D5A8F" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>全部 5</text>
+<rect x="84.7" y="180" width="48.7" height="22" fill="#E9E6DF" rx="11"/>
+<text x="109" y="195.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>正式 4</text>
+<rect x="141.3" y="180" width="48.7" height="22" fill="#E9E6DF" rx="11"/>
+<text x="165.6" y="195.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>测试 1</text>
+<rect x="198" y="180" width="94.7" height="22" fill="#E9E6DF" rx="11"/>
+<text x="245.3" y="195.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>含未落稿草稿 2</text>
+<rect x="300.6" y="180" width="60.2" height="22" fill="#E9E6DF" rx="11"/>
+<text x="330.7" y="195.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>可落稿 0</text>
+<rect x="28" y="218" width="968" height="34" fill="#E9E6DF"/>
+<text x="38" y="240" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>书目</text>
+<text x="138" y="240" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批次</text>
+<text x="360" y="240" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>稿件状态</text>
+<text x="600" y="240" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>单元</text>
+<text x="684" y="240" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>复核进度</text>
+<text x="890" y="240" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>质检</text>
+<text x="38" y="279" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>佛法生活</text>
+<text x="38" y="297" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>fofa</text>
+<text x="138" y="279" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>20261113-佛法生活-正式</text>
+<rect x="138" y="288" width="35" height="18" fill="#E2F0E6" rx="9"/>
+<text x="155.5" y="300.8" font-size="10.5" fill="#2E7D4F" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>正式</text>
+<rect x="360" y="265" width="111.4" height="21" fill="#FBF0DA" rx="10.5"/>
+<text x="415.7" y="279.5" font-size="11" fill="#B7740A" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>AI 修订稿 · 未批准</text>
+<text x="360" y="304" font-size="11" fill="#2B5C9E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>含未落稿草稿 · 12 段</text>
+<text x="600" y="291" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>17 / 17 篇</text>
+<rect x="684" y="275" width="190" height="8" fill="#D6D2C8" rx="4"/>
+<rect x="684" y="275" width="135.8" height="8" fill="#2E7D4F"/>
+<rect x="819.8" y="275" width="5.1" height="8" fill="#2B5C9E"/>
+<rect x="824.9" y="275" width="1.7" height="8" fill="#B3402F"/>
+<rect x="826.6" y="275" width="47.4" height="8" fill="#D6D2C8"/>
+<text x="684" y="301" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>通过 318 · 已改 12 · 有异议 4 · 待复核 111</text>
+<path d="M892 276.5 L899.5 288.5 L884.5 288.5 Z" fill="none" stroke="#B7740A" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="892" y1="280.6" x2="892" y2="284.8" stroke="#B7740A" stroke-width="1.5"/>
+<circle cx="892" cy="287.1" r="0.8" fill="#B7740A"/>
+<text x="906" y="288" font-size="12" fill="#B7740A" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>37</text>
+<text x="986" y="291" font-size="12" fill="#3D5A8F" text-anchor="end" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>打开 →</text>
+<line x1="28" y1="318" x2="996" y2="318" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="28" y="318" width="968" height="66" fill="#F7F5F0"/>
+<text x="38" y="345" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>佛法生活</text>
+<text x="38" y="363" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>fofa</text>
+<text x="138" y="345" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>20261114-佛法生活-成品</text>
+<rect x="138" y="354" width="35" height="18" fill="#E2F0E6" rx="9"/>
+<text x="155.5" y="366.8" font-size="10.5" fill="#2E7D4F" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>正式</text>
+<rect x="360" y="331" width="111.4" height="21" fill="#FBF0DA" rx="10.5"/>
+<text x="415.7" y="345.5" font-size="11" fill="#B7740A" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>AI 修订稿 · 未批准</text>
+<text x="360" y="370" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>三件套批次：只读 + 草稿，不可落稿</text>
+<text x="600" y="357" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>17 / 17 篇</text>
+<rect x="684" y="341" width="190" height="8" fill="#D6D2C8" rx="4"/>
+<rect x="684" y="341" width="100.3" height="8" fill="#2E7D4F"/>
+<rect x="784.3" y="341" width="3.7" height="8" fill="#2B5C9E"/>
+<rect x="788" y="341" width="86" height="8" fill="#D6D2C8"/>
+<text x="684" y="367" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>通过 246 · 已改 9 · 待复核 211</text>
+<path d="M892 342.5 L899.5 354.5 L884.5 354.5 Z" fill="none" stroke="#B7740A" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="892" y1="346.6" x2="892" y2="350.8" stroke="#B7740A" stroke-width="1.5"/>
+<circle cx="892" cy="353.1" r="0.8" fill="#B7740A"/>
+<text x="906" y="354" font-size="12" fill="#B7740A" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>9</text>
+<text x="986" y="357" font-size="12" fill="#3D5A8F" text-anchor="end" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>打开 →</text>
+<line x1="28" y1="384" x2="996" y2="384" stroke="#E7E3DA" stroke-width="1"/>
+<text x="38" y="411" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>快乐之源</text>
+<text x="38" y="429" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>kuaile</text>
+<text x="138" y="411" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>20261112-正式-序言与卷一</text>
+<rect x="138" y="420" width="35" height="18" fill="#E2F0E6" rx="9"/>
+<text x="155.5" y="432.8" font-size="10.5" fill="#2E7D4F" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>正式</text>
+<rect x="360" y="397" width="111.4" height="21" fill="#FBF0DA" rx="10.5"/>
+<text x="415.7" y="411.5" font-size="11" fill="#B7740A" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>AI 修订稿 · 未批准</text>
+<text x="360" y="436" font-size="11" fill="#2B5C9E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>含未落稿草稿 · 6 段</text>
+<text x="600" y="423" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>9 / 9 单元</text>
+<rect x="684" y="407" width="190" height="8" fill="#D6D2C8" rx="4"/>
+<rect x="684" y="407" width="190" height="8" fill="#D6D2C8"/>
+<text x="684" y="433" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>待复核 130 / 130 段</text>
+<path d="M892 408.5 L899.5 420.5 L884.5 420.5 Z" fill="none" stroke="#B7740A" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="892" y1="412.6" x2="892" y2="416.8" stroke="#B7740A" stroke-width="1.5"/>
+<circle cx="892" cy="419.1" r="0.8" fill="#B7740A"/>
+<text x="906" y="420" font-size="12" fill="#B7740A" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>14</text>
+<text x="986" y="423" font-size="12" fill="#3D5A8F" text-anchor="end" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>打开 →</text>
+<line x1="28" y1="450" x2="996" y2="450" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="28" y="450" width="968" height="66" fill="#F7F5F0"/>
+<text x="38" y="477" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用好你的富缘</text>
+<text x="38" y="495" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>yonghao</text>
+<text x="138" y="477" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>20261112-用好你的富缘-正式审核</text>
+<rect x="138" y="486" width="35" height="18" fill="#E2F0E6" rx="9"/>
+<text x="155.5" y="498.8" font-size="10.5" fill="#2E7D4F" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>正式</text>
+<rect x="360" y="463" width="111.4" height="21" fill="#FBF0DA" rx="10.5"/>
+<text x="415.7" y="477.5" font-size="11" fill="#B7740A" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>AI 修订稿 · 未批准</text>
+<text x="360" y="502" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>台账未启用 · 旧段号路径</text>
+<text x="600" y="489" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>14 / 14 单元</text>
+<rect x="684" y="473" width="190" height="8" fill="#D6D2C8" rx="4"/>
+<rect x="684" y="473" width="190" height="8" fill="#D6D2C8"/>
+<text x="684" y="499" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>待复核 201 / 201 段</text>
+<path d="M892 474.5 L899.5 486.5 L884.5 486.5 Z" fill="none" stroke="#B7740A" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="892" y1="478.6" x2="892" y2="482.8" stroke="#B7740A" stroke-width="1.5"/>
+<circle cx="892" cy="485.1" r="0.8" fill="#B7740A"/>
+<text x="906" y="486" font-size="12" fill="#B7740A" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>21</text>
+<text x="986" y="489" font-size="12" fill="#3D5A8F" text-anchor="end" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>打开 →</text>
+<line x1="28" y1="516" x2="996" y2="516" stroke="#E7E3DA" stroke-width="1"/>
+<text x="38" y="543" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>快乐之源</text>
+<text x="38" y="561" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>kuaile</text>
+<text x="138" y="543" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>20261120-快乐之源-全书测试</text>
+<rect x="138" y="552" width="35" height="18" fill="#FBF0DA" rx="9"/>
+<text x="155.5" y="564.8" font-size="10.5" fill="#B7740A" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>测试</text>
+<rect x="360" y="529" width="115.9" height="21" fill="#E9E6DF" rx="10.5"/>
+<text x="417.9" y="543.5" font-size="11" fill="#9B968B" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>测试批次 · 证据只读</text>
+<text x="360" y="568" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>不可编辑、不可落稿（带校验和清单）</text>
+<text x="600" y="555" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>62 / 62 单元</text>
+<text x="684" y="565" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>证据只读，不统计</text>
+<text x="986" y="555" font-size="12" fill="#3D5A8F" text-anchor="end" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>打开 →</text>
+<line x1="28" y1="582" x2="996" y2="582" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="1044" y="116" width="296" height="250" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<text x="1060" y="144" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>体检摘要</text>
+<text x="1060" y="163" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>佛法生活 / 20261113-佛法生活-正式</text>
+<line x1="1060" y1="174" x2="1324" y2="174" stroke="#E7E3DA" stroke-width="1"/>
+<circle cx="1065" cy="192" r="4" fill="#B3402F"/>
+<text x="1076" y="196" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>结构与对账</text>
+<text x="1324" y="196" font-size="13" fill="#B3402F" text-anchor="end" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>3</text>
+<text x="1076" y="213" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>段数不齐 1 · 正文≠审核 JSON 2</text>
+<circle cx="1065" cy="228" r="4" fill="#B3402F"/>
+<text x="1076" y="232" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>完整性</text>
+<text x="1324" y="232" font-size="13" fill="#B3402F" text-anchor="end" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>5</text>
+<text x="1076" y="249" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>引号不配对 3 · 重复段 2</text>
+<circle cx="1065" cy="264" r="4" fill="#B7740A"/>
+<text x="1076" y="268" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>流程</text>
+<text x="1324" y="268" font-size="13" fill="#B7740A" text-anchor="end" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>12</text>
+<text x="1076" y="285" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>句级对齐待核验 12 · 未审 0</text>
+<circle cx="1065" cy="300" r="4" fill="#B7740A"/>
+<text x="1076" y="304" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>规范</text>
+<text x="1324" y="304" font-size="13" fill="#B7740A" text-anchor="end" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>19</text>
+<text x="1076" y="321" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>术语未落实 6 · you/one 9 · 平庸词 4</text>
+<text x="1060" y="352" font-size="12" fill="#3D5A8F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>查看完整报告 →</text>
+<rect x="1044" y="380" width="296" height="272" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<text x="1060" y="408" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>稿件状态（基础设施口径）</text>
+<line x1="1067" y1="442" x2="1067" y2="462" stroke="#D8D4CA" stroke-width="1.5"/>
+<circle cx="1067" cy="434" r="6.5" fill="#E9E6DF" stroke="#D8D4CA" stroke-width="1"/>
+<text x="1067" y="437.5" font-size="9" fill="#9B968B" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>1</text>
+<text x="1082" y="438" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>中间稿</text>
+<text x="1082" y="455" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>某一阶段的可续跑产物</text>
+<rect x="1054" y="459" width="276" height="40" fill="#FBF0DA" rx="8"/>
+<line x1="1067" y1="482" x2="1067" y2="502" stroke="#D8D4CA" stroke-width="1.5"/>
+<circle cx="1067" cy="474" r="6.5" fill="#B7740A" stroke="#B7740A" stroke-width="1"/>
+<text x="1067" y="477.5" font-size="9" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<text x="1082" y="478" font-size="12.5" fill="#B7740A" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>AI 修订稿</text>
+<text x="1082" y="495" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>自动阶段已完成，人工责任未封闭</text>
+<line x1="1067" y1="522" x2="1067" y2="542" stroke="#D8D4CA" stroke-width="1.5"/>
+<circle cx="1067" cy="514" r="6.5" fill="#E9E6DF" stroke="#D8D4CA" stroke-width="1"/>
+<text x="1067" y="517.5" font-size="9" fill="#9B968B" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+<text x="1082" y="518" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>人工裁决稿</text>
+<text x="1082" y="535" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审核意见已由责任人取舍并回写</text>
+<line x1="1067" y1="562" x2="1067" y2="582" stroke="#D8D4CA" stroke-width="1.5"/>
+<circle cx="1067" cy="554" r="6.5" fill="#E9E6DF" stroke="#D8D4CA" stroke-width="1"/>
+<text x="1067" y="557.5" font-size="9" fill="#9B968B" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>4</text>
+<text x="1082" y="558" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已批准稳定稿</text>
+<text x="1082" y="575" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批准记录已绑定当前合并稿指纹</text>
+<circle cx="1067" cy="594" r="6.5" fill="#E9E6DF" stroke="#D8D4CA" stroke-width="1"/>
+<text x="1067" y="597.5" font-size="9" fill="#9B968B" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>5</text>
+<text x="1082" y="598" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>正式交付物</text>
+<text x="1082" y="615" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>发布检查无 FAIL，按交付格式生成</text>
+<rect x="0" y="692" width="1360" height="28" fill="#F3F1EB"/>
+<text x="20" y="711" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>基础设施 V0.3.2 · 已连接    5 个批次    未落稿草稿 27 段</text>
+<text x="1340" y="711" font-size="11.5" fill="#6B675E" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>工作台 v0.1 · 本机模式（仅 127.0.0.1）· 单人免登录</text>
+</g>
+<rect x="80" y="232" width="1360" height="720" fill="none" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<g transform="translate(80,232)">
+<circle cx="640" cy="119" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="640" y="123.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>1</text>
+<circle cx="878" cy="135" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="878" y="139.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<circle cx="1010" cy="235" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1010" y="239.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+<circle cx="1010" cy="285" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1010" y="289.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>4</text>
+<circle cx="1340" cy="136" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1340" y="140.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>5</text>
+<circle cx="1340" cy="400" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1340" y="404.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>6</text>
+</g>
+<circle cx="91" cy="981" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="985.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>1</text>
+<text x="110" y="985" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>顶部导航</text>
+<text x="110" y="1004" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>六个页面。右上角切换界面语言（中文 / English），母语英文编辑用英文界面。</text>
+<circle cx="91" cy="1042" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="1046.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<text x="110" y="1046" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>登记批次</text>
+<text x="110" y="1065" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>选择书目并指定批次根目录（必须在 6-测试和对比 或 7-成果输出 之内）。登记只是记住路径，不写入任何文件。</text>
+<circle cx="91" cy="1103" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="1107.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+<text x="110" y="1107" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批次列表</text>
+<text x="110" y="1126" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>稿件状态沿用基础设施口径；『三件套』和『测试证据』批次的能力限制直接标在行内，不会被误当成可落稿批次。</text>
+<circle cx="771" cy="981" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="771" y="985.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>4</text>
+<text x="790" y="985" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>复核进度</text>
+<text x="790" y="1004" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>通过 / 已改 / 有异议 / 待复核 四段堆叠条。它是工作台里的复核进度，不是稿件状态。</text>
+<circle cx="771" cy="1042" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="771" y="1046.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>5</text>
+<text x="790" y="1046" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>体检摘要</text>
+<text x="790" y="1065" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>进入工作区之前就能看到问题分布；点任一类进入完整的体检报告，再点条目跳到段。</text>
+<circle cx="771" cy="1103" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="771" y="1107.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>6</text>
+<text x="790" y="1107" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>稿件状态阶梯</text>
+<text x="790" y="1126" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>五种状态来自基础设施。工作台草稿不改变它，只叠加『含未落稿草稿』标签；批准与转 Word 仍在命令行完成。</text>
+<rect x="80" y="1173" width="40" height="40" fill="#3D5A8F" rx="10"/>
+<text x="100" y="1202" font-size="21" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<text x="136" y="1194" font-size="21" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>对照工作区（主界面）</text>
+<text x="136" y="1215" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>左中文、右英文的配对行；左侧篇目大纲，右侧审核意见。整个产品最核心的一页。</text>
+<rect x="83" y="1246" width="1360" height="900" fill="#000000" rx="16" opacity="0.07"/>
+<rect x="80" y="1237" width="1360" height="900" fill="#FBFAF7" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<g transform="translate(80,1237)" clip-path="url(#clip2)">
+<rect x="0" y="0" width="1360" height="38" fill="#E9E6DF"/>
+<circle cx="20" cy="19" r="5.5" fill="#E8645A"/>
+<circle cx="38" cy="19" r="5.5" fill="#E6B04A"/>
+<circle cx="56" cy="19" r="5.5" fill="#5FB760"/>
+<rect x="88" y="9" width="1184" height="20" fill="#FFFFFF" rx="10"/>
+<text x="680" y="23" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>127.0.0.1:8000 / w-01f3 / 如法修行</text>
+<line x1="0" y1="38" x2="1360" y2="38" stroke="#D8D4CA" stroke-width="1"/>
+<rect x="0" y="38" width="1360" height="56" fill="#FBFAF7"/>
+<rect x="20" y="52" width="28" height="28" fill="#3D5A8F" rx="7"/>
+<text x="34" y="71.5" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>译</text>
+<rect x="62" y="49" width="115.1" height="34" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="8"/>
+<text x="74" y="71" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>书目</text>
+<text x="103.2" y="71" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>佛法生活</text>
+<text x="165.1" y="71" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>▾</text>
+<rect x="187.1" y="49" width="209.8" height="34" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="8"/>
+<text x="199.1" y="71" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批次</text>
+<text x="228.3" y="71" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>20261113-佛法生活-正式</text>
+<text x="384.9" y="71" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>▾</text>
+<rect x="406.9" y="49" width="141.6" height="34" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="8"/>
+<text x="418.9" y="71" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>篇目</text>
+<text x="448.1" y="71" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>11 · 如法修行</text>
+<text x="536.5" y="71" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>▾</text>
+<rect x="558.5" y="49" width="102.1" height="34" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="8"/>
+<text x="570.5" y="71" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>候选</text>
+<text x="599.7" y="71" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>单候选</text>
+<text x="648.6" y="71" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>▾</text>
+<rect x="670.6" y="55" width="40" height="22" fill="#E2F0E6" rx="11"/>
+<text x="690.6" y="70" font-size="11" fill="#2E7D4F" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>正式</text>
+<rect x="1223.5" y="55" width="116.5" height="24" fill="#E2EBF8" rx="12"/>
+<text x="1281.7" y="71.1" font-size="11.5" fill="#2B5C9E" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>含未落稿草稿 · 2 段</text>
+<rect x="996.9" y="53" width="216.6" height="28" fill="#FBF0DA" stroke="#E6CE9C" stroke-width="1" rx="14"/>
+<text x="1105.2" y="71.5" font-size="12.5" fill="#B7740A" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>稿件状态：AI 修订稿 · 未批准</text>
+<circle cx="1009.9" cy="67" r="3.5" fill="#B7740A"/>
+<rect x="0" y="94" width="1360" height="46" fill="#F6F4EE"/>
+<line x1="0" y1="140" x2="1360" y2="140" stroke="#D8D4CA" stroke-width="1"/>
+<rect x="20" y="101" width="280" height="32" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="8"/>
+<circle cx="36" cy="117" r="5" fill="none" stroke="#9B968B" stroke-width="1.5"/>
+<line x1="39.6" y1="120.6" x2="43.5" y2="124.5" stroke="#9B968B" stroke-width="1.5"/>
+<text x="52" y="121.5" font-size="12.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>搜索中文或英文…</text>
+<rect x="270" y="107" width="22" height="20" fill="#E9E6DF" rx="4"/>
+<text x="281" y="121.5" font-size="11.5" fill="#9B968B" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>/</text>
+<rect x="312" y="102" width="60.2" height="30" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="342.1" y="121.5" font-size="12.5" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>筛选  ▾</text>
+<rect x="380.2" y="106" width="71.9" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="11"/>
+<text x="416.2" y="121.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>有 AI 意见</text>
+<rect x="458.1" y="106" width="50.5" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="11"/>
+<text x="483.4" y="121.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>有质检</text>
+<rect x="1312" y="103" width="28" height="28" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="7"/>
+<text x="1326" y="122" font-size="13" fill="#6B675E" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>?</text>
+<rect x="1276" y="103" width="28" height="28" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="7"/>
+<rect x="1283" y="110" width="14" height="12" fill="none" stroke="#6B675E" stroke-width="1" rx="2"/>
+<line x1="1292" y1="110" x2="1292" y2="122" stroke="#6B675E" stroke-width="1"/>
+<rect x="1128" y="102" width="108" height="30" fill="#3D5A8F" rx="6"/>
+<rect x="1138.5" y="116" width="9" height="7" fill="#FFFFFF" rx="1.5"/>
+<path d="M1140.2 116 v-1.8 a2.8 2.8 0 0 1 5.6 0 v1.8" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1190" y="122" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>核定落稿</text>
+<rect x="1037.8" y="102" width="60.2" height="30" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="1067.9" y="121.5" font-size="12.5" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>导出  ▾</text>
+<path d="M981.8 110.5 L989.2 122.5 L974.3 122.5 Z" fill="none" stroke="#B7740A" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="981.8" y1="114.6" x2="981.8" y2="118.8" stroke="#B7740A" stroke-width="1.5"/>
+<circle cx="981.8" cy="121.1" r="0.8" fill="#B7740A"/>
+<text x="991.8" y="121.5" font-size="11.5" fill="#B7740A" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>警告 2</text>
+<circle cx="696.6" cy="117" r="5" fill="#FFFFFF" stroke="#7A766C" stroke-width="1.6"/>
+<text x="706.6" y="121" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>待复核 5</text>
+<circle cx="774.7" cy="117" r="5" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="1.6"/>
+<text x="784.7" y="121" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>通过 41</text>
+<circle cx="847.9" cy="117" r="5" fill="#2B5C9E" stroke="#2B5C9E" stroke-width="1.6"/>
+<text x="857.9" y="121" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已改 2</text>
+<circle cx="914.6" cy="117" r="5" fill="#B3402F" stroke="#B3402F" stroke-width="1.6"/>
+<text x="924.6" y="121" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>有异议 1</text>
+<rect x="0" y="140" width="224" height="732" fill="#F3F1EB"/>
+<line x1="224" y1="140" x2="224" y2="872" stroke="#D8D4CA" stroke-width="1"/>
+<text x="16" y="162" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>篇目</text>
+<text x="208" y="162" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>17 篇 · 466 段</text>
+<text x="14" y="190" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>▾  佛法生活</text>
+<circle cx="26" cy="214" r="6" fill="#2E7D4F"/>
+<path d="M22.8 214.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="218.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>1  序</text>
+<circle cx="26" cy="241" r="6" fill="#2E7D4F"/>
+<path d="M22.8 241.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="245.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>2  因缘际会</text>
+<circle cx="26" cy="268" r="6" fill="#2E7D4F"/>
+<path d="M22.8 268.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="272.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>3  学佛动机</text>
+<circle cx="26" cy="295" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<path d="M26 289.2 A5.8 5.8 0 1 1 22 299.2" fill="none" stroke="#2B5C9E" stroke-width="2.2" stroke-linecap="round"/>
+<text x="40" y="299.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>4  轮回中的我们</text>
+<text x="208" y="299.5" font-size="10.5" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>62%</text>
+<circle cx="26" cy="322" r="6" fill="#2E7D4F"/>
+<path d="M22.8 322.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="326.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>5  走进自己的心</text>
+<circle cx="26" cy="349" r="6" fill="#2E7D4F"/>
+<path d="M22.8 349.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="353.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>6  痛苦的根源——瞋恨</text>
+<circle cx="26" cy="376" r="6" fill="#2E7D4F"/>
+<path d="M22.8 376.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="380.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>7  真实的思维观察</text>
+<circle cx="26" cy="403" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="407.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>8  佛法可以带给我们的改变</text>
+<circle cx="26" cy="430" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="434.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>9  佛法即是活法</text>
+<circle cx="26" cy="457" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="461.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>10  无伪的心胸</text>
+<rect x="8" y="473" width="208" height="25" fill="#E4EAF5" rx="6"/>
+<rect x="8" y="473" width="3" height="25" fill="#3D5A8F"/>
+<circle cx="26" cy="484" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="488.5" font-size="12.5" fill="#3D5A8F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>11  如法修行</text>
+<text x="208" y="488.5" font-size="11" fill="#3D5A8F" text-anchor="end" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>45 / 49</text>
+<circle cx="26" cy="511" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="515.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>12  佛法是心灵的镜子</text>
+<circle cx="26" cy="538" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="542.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>13  自在的走过——临终关怀</text>
+<circle cx="26" cy="565" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="569.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>14  忏悔</text>
+<circle cx="26" cy="592" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="596.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>15  累积福德的妙方——回向</text>
+<circle cx="26" cy="619" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="623.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>16  回向文</text>
+<circle cx="26" cy="646" r="5.8" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<text x="40" y="650.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>17  金刚乘十四根本戒</text>
+<line x1="14" y1="679" x2="210" y2="679" stroke="#D8D4CA" stroke-width="1"/>
+<text x="16" y="701" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>全书复核进度</text>
+<rect x="16" y="710" width="192" height="8" fill="#D6D2C8" rx="4"/>
+<rect x="16" y="710" width="131" height="8" fill="#2E7D4F"/>
+<rect x="147" y="710" width="4.9" height="8" fill="#2B5C9E"/>
+<rect x="152" y="710" width="1.6" height="8" fill="#B3402F"/>
+<rect x="153.6" y="710" width="54.4" height="8" fill="None"/>
+<text x="16" y="734" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已有结论 334 / 466 段 · 72%</text>
+<text x="16" y="752" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>可落稿篇目 0 / 17</text>
+<text x="16" y="769" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>覆盖率须达 100%</text>
+<text x="248" y="162" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>中文原文</text>
+<rect x="312" y="148" width="35" height="18" fill="#E9E6DF" rx="9"/>
+<text x="329.5" y="160.8" font-size="10.5" fill="#9B968B" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>只读</text>
+<text x="598" y="162" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>英文译文</text>
+<rect x="654" y="148" width="45.5" height="18" fill="#E2EBF8" rx="9"/>
+<text x="676.8" y="160.8" font-size="10.5" fill="#2B5C9E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>可编辑</text>
+<text x="1028" y="162" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>下划线 = AI 相对 step3 的改动</text>
+<line x1="224" y1="174" x2="1052" y2="174" stroke="#D8D4CA" stroke-width="1"/>
+<g transform="translate(0,0)" clip-path="url(#clip3)">
+<line x1="580" y1="174" x2="580" y2="872" stroke="#D8D4CA" stroke-width="1" stroke-dasharray="2 5"/>
+<rect x="224" y="174" width="828" height="62" fill="#F4F0E6"/>
+<text x="248" y="194" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>标题</text>
+<text x="248" y="221" font-size="17" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>如法修行</text>
+<text x="598" y="194" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>英文标题</text>
+<text x="598" y="221" font-size="17" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"Times New Roman","Times",Georgia,serif'>Practicing the Dharma Properly</text>
+<circle cx="986" cy="215" r="6.5" fill="#2E7D4F"/>
+<path d="M982.8 215.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="998" y="219.5" font-size="11.5" fill="#2E7D4F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>通过</text>
+<rect x="224" y="236" width="828" height="200" fill="#FCFAF4"/>
+<rect x="224" y="236" width="3" height="200" fill="#3D5A8F"/>
+<line x1="224" y1="236" x2="1052" y2="236" stroke="#E7E3DA" stroke-width="1"/>
+<text x="248" y="254" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶1</text>
+<text x="274" y="254" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>P0001 · 1268b149be9a</text>
+<rect x="246.5" y="279" width="227" height="18" fill="#D5E4F6" rx="3"/>
+<rect x="596.5" y="279" width="388.6" height="18" fill="#D5E4F6" rx="3"/>
+<rect x="596.5" y="304" width="83.1" height="18" fill="#D5E4F6" rx="3"/>
+<text x="248" y="292" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>其实，出离心是「心出离世间」啊！在人世间有人</text>
+<text x="248" y="317" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>世间的因缘和责任，当然要好好的做人，好好的尽</text>
+<text x="248" y="342" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>责任！出离心只是教你的心不要执着世间，你仍然</text>
+<text x="248" y="367" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>要在人世间学会做人做事的道理，做好自己的本份！</text>
+<text x="598" y="292" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Actually, renunciation means letting the mind step free from worldly</text>
+<text x="598" y="317" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>entanglement!</text>
+<text x="678" y="309.5" font-size="9.5" fill="#E0682B" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①②</text>
+<text x="697" y="317" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'> Living in this world, we have our relationships and</text>
+<text x="598" y="342" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>responsibilities — of course we should be decent human beings and fulfill</text>
+<text x="598" y="367" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>our duties with care!</text>
+<text x="713.4" y="359.5" font-size="9.5" fill="#E0682B" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①</text>
+<text x="722.9" y="367" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'> Renunciation simply teaches you not to let your</text>
+<text x="598" y="392" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>mind cling to worldly things.</text>
+<text x="761" y="384.5" font-size="9.5" fill="#E0682B" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①②</text>
+<text x="780" y="392" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'> We still need to learn how to live and act</text>
+<text x="598" y="417" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>in this world, and to do our part well!</text>
+<text x="807.5" y="409.5" font-size="9.5" fill="#E0682B" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①②</text>
+<line x1="598" y1="295" x2="723.1" y2="295" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="673.4" y1="320" x2="678" y2="320" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="708.8" y1="370" x2="713.4" y2="370" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="846.2" y1="370" x2="994.3" y2="370" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="598" y1="395" x2="626.8" y2="395" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="757.5" y1="395" x2="761" y2="395" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="890.8" y1="373.5" x2="933.2" y2="373.5" stroke="#B7740A" stroke-width="1.8" stroke-dasharray="1.4 2.2"/>
+<line x1="968.6" y1="373.5" x2="994.3" y2="373.5" stroke="#B7740A" stroke-width="1.8" stroke-dasharray="1.4 2.2"/>
+<rect x="956" y="242" width="58" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="11"/>
+<rect x="965" y="249" width="11" height="8.5" fill="none" stroke="#6B675E" stroke-width="1.3" rx="2.5"/>
+<path d="M967.6 257.5 l-0.6 2.8 l2.8 -2.8" fill="none" stroke="#6B675E" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="982" y="259" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>7</text>
+<rect x="860" y="242" width="90" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="11"/>
+<path d="M-3.5 -1.5 L0 2 L3.5 -1.5" transform="translate(873,253)" fill="none" stroke="#9B968B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="883" y="259" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>句级对照</text>
+<rect x="798" y="242" width="56" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="11"/>
+<line x1="809" y1="247" x2="809" y2="258" stroke="#B3402F" stroke-width="1.5"/>
+<path d="M809 248 h6.5 l-2.2 2.6 l2.2 2.6 h-6.5 Z" fill="#B3402F"/>
+<text x="821" y="259" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>异议</text>
+<rect x="736" y="242" width="56" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="11"/>
+<text x="745" y="259" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>✎</text>
+<text x="759" y="259" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已改</text>
+<rect x="674" y="242" width="56" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="11"/>
+<text x="683" y="259" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>✓</text>
+<text x="697" y="259" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>通过</text>
+<rect x="224" y="436" width="828" height="271" fill="#FBFAF7"/>
+<line x1="224" y1="436" x2="1052" y2="436" stroke="#E7E3DA" stroke-width="1"/>
+<text x="248" y="454" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶2</text>
+<text x="274" y="454" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>P0002 · 573c44d5aed0</text>
+<rect x="540.5" y="475" width="17" height="18" fill="#EEE6F8" rx="3"/>
+<rect x="260.5" y="500" width="17" height="18" fill="#EEE6F8" rx="3"/>
+<rect x="372.5" y="500" width="31" height="18" fill="#EEE6F8" rx="3"/>
+<rect x="498.5" y="500" width="31" height="18" fill="#EEE6F8" rx="3"/>
+<rect x="274.5" y="575" width="31" height="18" fill="#EEE6F8" rx="3"/>
+<rect x="246.5" y="600" width="31" height="18" fill="#EEE6F8" rx="3"/>
+<rect x="484.5" y="625" width="31" height="18" fill="#EEE6F8" rx="3"/>
+<text x="248" y="488" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>出离心有什么重要呢？如果一个学佛的人，精通经</text>
+<text x="248" y="513" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>律论三藏，懂得很多佛法，学习了慈悲和智慧，又</text>
+<text x="248" y="538" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>可以很清净地守住戒律，纵使日日夜夜身口意很精</text>
+<text x="248" y="563" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>进的修法，可是如果对人世间还有执着，心不厌离</text>
+<text x="248" y="588" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>世间八法，心没有完全出离的话，终究还是在生死</text>
+<text x="248" y="613" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>轮回之中，虽然，他所修行的一切，对这一生有很</text>
+<text x="248" y="638" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>大的功德福报，但是还得不到后世究竟解脱之道喔！</text>
+<text x="598" y="488" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Why does renunciation matter so much? Consider someone who has</text>
+<text x="598" y="513" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>studied the Dharma deeply — well-versed in the Sutra, Vinaya, and</text>
+<text x="598" y="538" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Shastra, learned in compassion and wisdom, keeping the precepts with</text>
+<text x="598" y="563" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>purity, and practicing diligently in body, speech, and mind day and night.</text>
+<text x="598" y="588" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Yet if that person still clings to the world, if the mind has not turned away</text>
+<text x="598" y="613" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>from the eight worldly dharmas, if there is no genuine renunciation — then,</text>
+<text x="598" y="638" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>in the end, that person remains within samsara. All that practice will bring</text>
+<text x="598" y="663" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>great merit and good fortune in this life, yes, but it will not secure the path</text>
+<text x="598" y="688" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>to ultimate liberation in future lives.</text>
+<line x1="542" y1="490" x2="556" y2="490" stroke="#7A4FBF" stroke-width="1.2" stroke-dasharray="1 2.6"/>
+<line x1="262" y1="515" x2="276" y2="515" stroke="#7A4FBF" stroke-width="1.2" stroke-dasharray="1 2.6"/>
+<line x1="374" y1="515" x2="402" y2="515" stroke="#7A4FBF" stroke-width="1.2" stroke-dasharray="1 2.6"/>
+<line x1="500" y1="515" x2="528" y2="515" stroke="#7A4FBF" stroke-width="1.2" stroke-dasharray="1 2.6"/>
+<line x1="276" y1="590" x2="304" y2="590" stroke="#7A4FBF" stroke-width="1.2" stroke-dasharray="1 2.6"/>
+<line x1="248" y1="615" x2="276" y2="615" stroke="#7A4FBF" stroke-width="1.2" stroke-dasharray="1 2.6"/>
+<line x1="486" y1="640" x2="514" y2="640" stroke="#7A4FBF" stroke-width="1.2" stroke-dasharray="1 2.6"/>
+<line x1="662.5" y1="516" x2="707.6" y2="516" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<line x1="873.1" y1="516" x2="906.2" y2="516" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<line x1="598" y1="541" x2="642.7" y2="541" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<line x1="798.5" y1="541" x2="842.9" y2="541" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<line x1="628.7" y1="616" x2="775.2" y2="616" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<line x1="812.6" y1="641" x2="857.6" y2="641" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<line x1="661.8" y1="691" x2="715.5" y2="691" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<line x1="943.7" y1="591" x2="1012.4" y2="591" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="812.6" y1="641" x2="857.6" y2="641" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="733.4" y1="691" x2="796.7" y2="691" stroke="#C77D0A" stroke-width="1.5"/>
+<text x="1028" y="454" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>待复核 · 5 条意见 · 术语 7</text>
+<rect x="224" y="707" width="828" height="271" fill="#FBFAF7"/>
+<line x1="224" y1="707" x2="1052" y2="707" stroke="#E7E3DA" stroke-width="1"/>
+<text x="248" y="725" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶3</text>
+<text x="274" y="725" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>P0003 · 895b963f0771</text>
+<text x="248" y="759" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>当我们守了戒律，具足了菩提心，身口意常常很努</text>
+<text x="248" y="784" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>力的学佛，但是心没有出离世间的话，有没有福报</text>
+<text x="248" y="809" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>呢？当然有很多福报！因为你有真正的菩提心，有</text>
+<text x="248" y="834" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>守三昧耶，这些无漏的福报会成熟在有漏的因缘上</text>
+<text x="248" y="859" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>面，但是因为你没有想要出离这个世间，那么你整</text>
+<text x="248" y="884" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>个的心就执着在世间，你的福报会让你再来这个人</text>
+<text x="248" y="909" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>世，所有的这一切会颠倒成熟在世间法上，比如是</text>
+<text x="248" y="934" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>名利、钱财、财物等等，所修的这一切，会被世间</text>
+<text x="248" y="959" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>污染。</text>
+<text x="598" y="759" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Suppose we keep the precepts, hold bodhichitta, and practice earnestly in</text>
+<text x="598" y="784" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>body, speech, and mind — yet the mind has not renounced the world. Will</text>
+<text x="598" y="809" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>there be merit? Certainly, a great deal of it. Because genuine bodhichitta is</text>
+<text x="598" y="834" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>there, and the samaya is kept, those pure, uncontaminated merits will ripen</text>
+<text x="598" y="859" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>— but since we have no wish to leave samsara, the whole of our mind</text>
+<text x="598" y="884" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>remains entangled in the world. That merit will carry us back into human</text>
+<text x="598" y="909" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>life, and all of it will ripen — turned inside out — as worldly things: fame,</text>
+<text x="598" y="934" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>fortune, wealth, and possessions. Everything we have practiced will be</text>
+<text x="598" y="959" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>tainted by the world.</text>
+<line x1="748.9" y1="912" x2="878" y2="912" stroke="#C77D0A" stroke-width="1.5"/>
+<text x="1028" y="725" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>待复核 · 8 条意见</text>
+</g>
+<rect x="225" y="828" width="827" height="44" fill="url(#fade4)"/>
+<line x1="1052" y1="140" x2="1052" y2="872" stroke="#D8D4CA" stroke-width="1"/>
+<text x="1112.2" y="164" font-size="12.5" fill="#3D5A8F" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审核意见 7</text>
+<rect x="1076" y="176" width="72.5" height="2.5" fill="#3D5A8F"/>
+<text x="1169" y="164" font-size="12.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>版本</text>
+<text x="1208" y="164" font-size="12.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>术语</text>
+<text x="1247" y="164" font-size="12.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批注</text>
+<text x="1286" y="164" font-size="12.5" fill="#6B675E" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>历史</text>
+<line x1="1052" y1="178" x2="1360" y2="178" stroke="#D8D4CA" stroke-width="1"/>
+<rect x="1064" y="190" width="284" height="297" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<rect x="1074" y="201" width="38.7" height="19" fill="#F9E4DF" rx="9.5"/>
+<text x="1093.4" y="214.5" font-size="11" fill="#B3402F" text-anchor="middle" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>1.1.1</text>
+<text x="1120.7" y="214" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>原意完整性</text>
+<text x="1338" y="214" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>第 1 句</text>
+<text x="1074" y="240" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>第一层</text>
+<rect x="1113" y="227" width="33" height="18" fill="#F9E4DF" rx="9"/>
+<text x="1129.5" y="239.8" font-size="10.5" fill="#B3402F" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>红线</text>
+<text x="1156" y="240" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>问题片段</text>
+<rect x="1202" y="228" width="56" height="16" fill="#E0682B" rx="3" opacity="0.16"/>
+<text x="1204" y="240" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>at its heart</text>
+<text x="1074" y="266" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审前 G</text>
+<rect x="1145.4" y="269" width="55" height="16" fill="#FBE3D8" rx="3"/>
+<text x="1074" y="281" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Renunciation, at its heart, means letting the mind</text>
+<text x="1074" y="299" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>step free from worldly entanglement.</text>
+<text x="1074" y="317" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审后 H</text>
+<text x="1074" y="332" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Actually, renunciation means letting the mind step</text>
+<text x="1074" y="350" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>free from worldly entanglement!</text>
+<line x1="1074" y1="335" x2="1185.7" y2="335" stroke="#C77D0A" stroke-width="1.4"/>
+<line x1="1233.2" y1="353" x2="1237.3" y2="353" stroke="#C77D0A" stroke-width="1.4"/>
+<text x="1074" y="368" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>意见</text>
+<text x="1074" y="386" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①(1.1.1) 原文「其实」是纠正性副词，提示对方</text>
+<text x="1074" y="403" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>可能存在误解，译为「at its heart」（从本质上）</text>
+<text x="1074" y="420" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>变为中性阐释，失去纠正语气；建议改为「</text>
+<text x="1074" y="437" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>Actually」或「In fact」。</text>
+<rect x="1074" y="449" width="58.5" height="28" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="1103.2" y="467.1" font-size="11.5" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审前</text>
+<rect x="1164" y="449" width="58.5" height="28" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="1193.2" y="467.1" font-size="11.5" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审后</text>
+<rect x="1254" y="449" width="81.5" height="28" fill="none" rx="6"/>
+<text x="1294.8" y="467.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>标记已处理</text>
+<rect x="1064" y="497" width="284" height="263" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<rect x="1074" y="508" width="38.7" height="19" fill="#E4EAF5" rx="9.5"/>
+<text x="1093.4" y="521.5" font-size="11" fill="#3D5A8F" text-anchor="middle" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>2.1.6</text>
+<text x="1120.7" y="521" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>感叹保留</text>
+<text x="1338" y="521" font-size="11" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>第 1 句</text>
+<text x="1074" y="547" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>第二层</text>
+<text x="1113" y="547" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>问题片段</text>
+<rect x="1159" y="535" width="116.4" height="16" fill="#E0682B" rx="3" opacity="0.16"/>
+<text x="1161" y="547" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>worldly entanglement.</text>
+<text x="1074" y="573" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审前 G</text>
+<rect x="1145.7" y="594" width="115.4" height="16" fill="#FBE3D8" rx="3"/>
+<text x="1074" y="588" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Renunciation, at its heart, means letting the mind</text>
+<text x="1074" y="606" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>step free from worldly entanglement.</text>
+<text x="1074" y="624" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审后 H</text>
+<text x="1074" y="639" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Actually, renunciation means letting the mind step</text>
+<text x="1074" y="657" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>free from worldly entanglement!</text>
+<line x1="1233.2" y1="660" x2="1237.3" y2="660" stroke="#C77D0A" stroke-width="1.4"/>
+<text x="1074" y="675" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>意见</text>
+<text x="1074" y="693" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>②(2.1.6) 原文「啊！」是强感叹收尾，译文以句</text>
+<text x="1074" y="710" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>号代替，丢失感叹语气；建议改为感叹号。</text>
+<rect x="1074" y="722" width="58.5" height="28" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="1103.2" y="740.1" font-size="11.5" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审前</text>
+<rect x="1164" y="722" width="58.5" height="28" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="1193.2" y="740.1" font-size="11.5" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审后</text>
+<rect x="1254" y="722" width="81.5" height="28" fill="none" rx="6"/>
+<text x="1294.8" y="740.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>标记已处理</text>
+<rect x="1064" y="772" width="284" height="30" fill="#F3F1EB" rx="8"/>
+<path d="M-3.5 -1.5 L0 2 L3.5 -1.5" transform="translate(1080,787)" fill="none" stroke="#9B968B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1092" y="791.5" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>还有 5 条意见 · 第 2–4 句</text>
+<text x="1066" y="828" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>本段术语：未命中术语表　·　质检：1 条警告</text>
+<rect x="0" y="872" width="1360" height="28" fill="#F3F1EB"/>
+<line x1="0" y1="872" x2="1360" y2="872" stroke="#D8D4CA" stroke-width="1"/>
+<text x="20" y="891" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>第 1 / 48 段   ·   P0001   ·   草稿已保存 10:32:11</text>
+<text x="1340" y="891" font-size="11.5" fill="#6B675E" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>↑↓ 切段   Enter 编辑   A 通过   X 异议   C 批注   S 句级对照   ? 全部快捷键</text>
+</g>
+<rect x="80" y="1237" width="1360" height="900" fill="none" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<g transform="translate(80,1237)">
+<circle cx="722.6" cy="67" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="722.6" y="71.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>1</text>
+<circle cx="981.9" cy="60" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="981.9" y="64.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<circle cx="528.6" cy="117" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="528.6" y="121.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+<circle cx="208" cy="190" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="208" y="194.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>4</text>
+<circle cx="580" cy="430" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="580" y="434.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>5</text>
+<circle cx="659" cy="253" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="659" y="257.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>6</text>
+<circle cx="580" cy="286" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="580" y="290.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>7</text>
+<circle cx="580" cy="361" r="10" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="580" y="365.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>8</text>
+<circle cx="238" cy="286" r="10" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="238" y="290.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>9</text>
+<circle cx="1066" cy="164" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1066" y="168.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>10</text>
+<circle cx="1054" cy="202" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1054" y="206.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>11</text>
+<circle cx="1032" cy="253" r="10" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1032" y="257.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>12</text>
+<circle cx="700" cy="886" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="700" y="890.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>13</text>
+<circle cx="1113" cy="117" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1113" y="121.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>14</text>
+<circle cx="580" cy="192" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="580" y="196.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>15</text>
+</g>
+<circle cx="91" cy="2166" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="2170.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>1</text>
+<text x="110" y="2170" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>上下文切换</text>
+<text x="110" y="2189" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>书目、批次、篇目、候选四个下拉。候选是整章切换，不做逐段混搭。</text>
+<circle cx="91" cy="2227" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="2231.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<text x="110" y="2231" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>稿件状态徽标</text>
+<text x="110" y="2250" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>来自基础设施：批准之前始终显示『AI 修订稿』。有未落稿草稿时追加蓝</text>
+<text x="110" y="2267" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>色标签，但不改变稿件状态。</text>
+<circle cx="91" cy="2305" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="2309.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+<text x="110" y="2309" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>搜索与筛选</text>
+<text x="110" y="2328" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>按中文或英文全文搜索；按复核状态、有无 AI 意见、有无质检、红线等条</text>
+<text x="110" y="2345" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>件筛选。</text>
+<circle cx="91" cy="2383" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="2387.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>4</text>
+<text x="110" y="2387" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>篇目大纲</text>
+<text x="110" y="2406" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>每篇的状态与进度。勾 = 全部有结论；圆环 = 进行中；空心圆 = 未开始。底</text>
+<text x="110" y="2423" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>部是全书进度和可落稿篇目数。</text>
+<circle cx="91" cy="2461" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="2465.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>5</text>
+<text x="110" y="2465" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>对照行</text>
+<text x="110" y="2484" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>一行就是一段：左格中文（只读），右格英文（可编辑），行高取两格里较</text>
+<text x="110" y="2501" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>高的那个。对齐由结构保证，不需要滚动同步。</text>
+<circle cx="543" cy="2166" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="543" y="2170.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>6</text>
+<text x="562" y="2170" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>段头与状态操作</text>
+<text x="562" y="2189" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>段序号、段身份（source_id）、通过 / 已改 / 异议三个动作。身份来自基础</text>
+<text x="562" y="2206" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>设施，不按行号定位。</text>
+<circle cx="543" cy="2244" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="543" y="2248.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>7</text>
+<text x="562" y="2248" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>AI 改动下划线</text>
+<text x="562" y="2267" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>琥珀色实线 = 当前正文相对 step3 改过的地方，直接来自 step4 的 &lt;u&gt; 标记。</text>
+<circle cx="543" cy="2305" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="543" y="2309.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>8</text>
+<text x="562" y="2309" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>质检提示</text>
+<text x="562" y="2328" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>琥珀点线 = 警告，红色波浪 = 错误。悬停出说明和操作；错误级阻断落稿。</text>
+<circle cx="543" cy="2366" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="543" y="2370.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>9</text>
+<text x="562" y="2370" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>句级联动</text>
+<text x="562" y="2389" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>悬停或选中某个英文句，对应中文句（句组）同步高亮浅蓝。没有有效句组</text>
+<text x="562" y="2406" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>映射的段不联动并明确标注。</text>
+<circle cx="543" cy="2444" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="543" y="2448.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>10</text>
+<text x="562" y="2448" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>右侧栏标签</text>
+<text x="562" y="2467" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审核意见 / 版本 / 术语 / 批注 / 历史。可折叠，给对照区让出宽度。</text>
+<circle cx="995" cy="2166" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="995" y="2170.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>11</text>
+<text x="1014" y="2170" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>意见卡</text>
+<text x="1014" y="2189" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>V6 编码、层级、红线；审前 G、审后 H，改动处下划线；问题片段高亮。『</text>
+<text x="1014" y="2206" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审前 / 用审后』一键换句。</text>
+<circle cx="995" cy="2244" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="995" y="2248.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>12</text>
+<text x="1014" y="2248" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>句级展开</text>
+<text x="1014" y="2267" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>把审核表的中文句、审前、审后、意见按段摊开，红线置顶。见下一页『细</text>
+<text x="1014" y="2284" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>节』。</text>
+<circle cx="995" cy="2322" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="995" y="2326.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>13</text>
+<text x="1014" y="2326" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>状态栏</text>
+<text x="1014" y="2345" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>当前位置、段身份、草稿保存时间；常用快捷键一览。</text>
+<circle cx="995" cy="2383" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="995" y="2387.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>14</text>
+<text x="1014" y="2387" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>核定落稿</text>
+<text x="1014" y="2406" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>整章每段都有明确结论后可用。点击进入五步向导，见第 4 页。</text>
+<circle cx="995" cy="2444" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="995" y="2448.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>15</text>
+<text x="1014" y="2448" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>栏宽拖柄</text>
+<text x="1014" y="2467" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>拖动调整中英两栏比例，偏好会被记住；双击恢复默认。</text>
+<rect x="80" y="2548" width="40" height="40" fill="#3D5A8F" rx="10"/>
+<text x="100" y="2577" font-size="21" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+<text x="136" y="2569" font-size="21" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>细节与图例</text>
+<text x="136" y="2590" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>句级展开、编辑态、质检与术语提示；以及整套高亮和段状态的图例。</text>
+<rect x="83" y="2621" width="1360" height="850" fill="#000000" rx="16" opacity="0.07"/>
+<rect x="80" y="2612" width="1360" height="850" fill="#FBFAF7" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<g transform="translate(80,2612)">
+<text x="24" y="40" font-size="17" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>A · 句级展开</text>
+<text x="24" y="62" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>按 S 或点『句级对照』，在该段下方展开：把审核表的中文句 / 审前 G / 审后 H / 意见按段摊开，红线置顶。</text>
+<rect x="24" y="78" width="852" height="32" fill="#F3F1EB" rx="6"/>
+<text x="38" y="99" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶1  P0001 · 1268b149be9a</text>
+<text x="240" y="99" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>4 个英文句 · 7 条意见 · 中文 3 句 ↔ 英文 4 句</text>
+<text x="862" y="99" font-size="11.5" fill="#6B675E" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>收起  ⌃</text>
+<rect x="24" y="110" width="852" height="30" fill="#E9E6DF"/>
+<text x="34" y="130" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>中文句（S）</text>
+<text x="166" y="130" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审前 G · step3</text>
+<line x1="156" y1="110" x2="156" y2="140" stroke="#FFFFFF" stroke-width="1"/>
+<text x="392" y="130" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>审后 H · AI 建议</text>
+<line x1="382" y1="110" x2="382" y2="140" stroke="#FFFFFF" stroke-width="1"/>
+<text x="618" y="130" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>意见</text>
+<line x1="608" y1="110" x2="608" y2="140" stroke="#FFFFFF" stroke-width="1"/>
+<text x="722" y="130" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>应用状态 · 操作</text>
+<line x1="712" y1="110" x2="712" y2="140" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="24" y="140" width="852" height="70" fill="#FCFAF4"/>
+<line x1="156" y1="140" x2="156" y2="210" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="382" y1="140" x2="382" y2="210" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="608" y1="140" x2="608" y2="210" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="712" y1="140" x2="712" y2="210" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="237.4" y="149" width="55" height="16" fill="#FBE3D8" rx="3"/>
+<text x="166" y="161.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Renunciation, at its heart, means letting</text>
+<text x="166" y="179.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>the mind step free from worldly</text>
+<text x="166" y="197.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>entanglement.</text>
+<text x="392" y="161.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Actually, renunciation means letting the</text>
+<text x="392" y="179.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>mind step free from worldly</text>
+<text x="392" y="197.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>entanglement!</text>
+<line x1="392" y1="164.5" x2="503.7" y2="164.5" stroke="#C77D0A" stroke-width="1.4"/>
+<line x1="459.2" y1="200.5" x2="463.4" y2="200.5" stroke="#C77D0A" stroke-width="1.4"/>
+<text x="618" y="161.5" font-size="11.5" fill="#B3402F" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①  1.1.1</text>
+<text x="618" y="180.5" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>②  2.1.6</text>
+<text x="722" y="161.5" font-size="11.5" fill="#2E7D4F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>● 已应用</text>
+<rect x="722" y="173" width="57" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="750.5" y="188" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审前</text>
+<rect x="786" y="173" width="57" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="814.5" y="188" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审后</text>
+<line x1="24" y1="210" x2="876" y2="210" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="24" y="210" width="852" height="101" fill="#FBFAF7"/>
+<line x1="156" y1="210" x2="156" y2="311" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="382" y1="210" x2="382" y2="311" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="608" y1="210" x2="608" y2="311" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="712" y1="210" x2="712" y2="311" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="221.4" y="273" width="136.6" height="16" fill="#FBE3D8" rx="3"/>
+<text x="166" y="231.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Living in this world, we have our</text>
+<text x="166" y="249.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>relationships and responsibilities — of</text>
+<text x="166" y="267.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>course we should be decent human</text>
+<text x="166" y="285.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>beings and fulfill our duties with care.</text>
+<text x="392" y="231.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Living in this world, we have our</text>
+<text x="392" y="249.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>relationships and responsibilities — of</text>
+<text x="392" y="267.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>course we should be decent human</text>
+<text x="392" y="285.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>beings and fulfill our duties with care!</text>
+<line x1="579.4" y1="288.5" x2="583.5" y2="288.5" stroke="#C77D0A" stroke-width="1.4"/>
+<text x="618" y="231.5" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①  2.1.6</text>
+<text x="722" y="231.5" font-size="11.5" fill="#2E7D4F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>● 已应用</text>
+<rect x="722" y="243" width="57" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="750.5" y="258" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审前</text>
+<rect x="786" y="243" width="57" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="814.5" y="258" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审后</text>
+<line x1="24" y1="311" x2="876" y2="311" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="24" y="311" width="852" height="64" fill="#FCFAF4"/>
+<line x1="156" y1="311" x2="156" y2="375" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="382" y1="311" x2="382" y2="375" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="608" y1="311" x2="608" y2="375" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="712" y1="311" x2="712" y2="375" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="271.4" y="320" width="46.3" height="16" fill="#FBE3D8" rx="3"/>
+<rect x="317.9" y="320" width="47" height="16" fill="#FBE3D8" rx="3"/>
+<text x="166" y="332.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Renunciation simply asks that the mind</text>
+<text x="166" y="350.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>not cling to worldly things.</text>
+<text x="392" y="332.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Renunciation simply teaches you not to</text>
+<text x="392" y="350.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>let your mind cling to worldly things.</text>
+<line x1="498.9" y1="335.5" x2="589.5" y2="335.5" stroke="#C77D0A" stroke-width="1.4"/>
+<line x1="392" y1="353.5" x2="459.3" y2="353.5" stroke="#C77D0A" stroke-width="1.4"/>
+<text x="618" y="332.5" font-size="11.5" fill="#B3402F" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①  1.1.1</text>
+<text x="618" y="351.5" font-size="11.5" fill="#B3402F" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>②  1.1.1</text>
+<text x="722" y="332.5" font-size="11.5" fill="#2E7D4F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>● 已应用</text>
+<rect x="722" y="344" width="57" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="750.5" y="359" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审前</text>
+<rect x="786" y="344" width="57" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="814.5" y="359" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审后</text>
+<line x1="24" y1="375" x2="876" y2="375" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="24" y="375" width="852" height="78" fill="#FBFAF7"/>
+<line x1="156" y1="375" x2="156" y2="453" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="382" y1="375" x2="382" y2="453" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="608" y1="375" x2="608" y2="453" stroke="#E7E3DA" stroke-width="1"/>
+<line x1="712" y1="375" x2="712" y2="453" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="182.2" y="402" width="35.6" height="16" fill="#FBE3D8" rx="3"/>
+<rect x="321.5" y="402" width="35.3" height="16" fill="#FBE3D8" rx="3"/>
+<rect x="164.5" y="420" width="50.2" height="16" fill="#FBE3D8" rx="3"/>
+<text x="166" y="396.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>We still need to learn how to live and</text>
+<text x="166" y="414.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>act wisely in this world, and to do our</text>
+<text x="166" y="432.5" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>part well.</text>
+<text x="392" y="396.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>We still need to learn how to live and</text>
+<text x="392" y="414.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>act in this world, and to do our part well!</text>
+<line x1="592.7" y1="417.5" x2="596.9" y2="417.5" stroke="#C77D0A" stroke-width="1.4"/>
+<text x="618" y="396.5" font-size="11.5" fill="#B3402F" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①  1.1.1</text>
+<text x="618" y="415.5" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>②  2.1.6</text>
+<text x="722" y="396.5" font-size="11.5" fill="#2E7D4F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>● 已应用</text>
+<rect x="722" y="408" width="57" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="750.5" y="423" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审前</text>
+<rect x="786" y="408" width="57" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="814.5" y="423" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>用审后</text>
+<text x="722" y="444" font-size="10.5" fill="#B7740A" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>⚠ 质检警告 you / your（见 E3）</text>
+<line x1="24" y1="453" x2="876" y2="453" stroke="#E7E3DA" stroke-width="1"/>
+<text x="146" y="157" font-size="10.5" fill="#3D5A8F" text-anchor="end" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>S1</text>
+<text x="34" y="173.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>其实，出离心是「</text>
+<text x="34" y="191.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>心出离世间」啊！</text>
+<text x="146" y="227" font-size="10.5" fill="#3D5A8F" text-anchor="end" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>S2</text>
+<text x="34" y="243.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>在人世间有人世间</text>
+<text x="34" y="261.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>的因缘和责任，当</text>
+<text x="34" y="279.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>然要好好的做人，</text>
+<text x="34" y="297.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>好好的尽责任！</text>
+<text x="146" y="328" font-size="10.5" fill="#3D5A8F" text-anchor="end" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>S3</text>
+<text x="34" y="344.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>出离心只是教你的</text>
+<text x="34" y="362.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>心不要执着世间，</text>
+<text x="34" y="380.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>你仍然要在人世间</text>
+<text x="34" y="398.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>学会做人做事的道</text>
+<text x="34" y="416.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>理，做好自己的本</text>
+<text x="34" y="434.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>份！</text>
+<line x1="150.5" y1="317" x2="150.5" y2="447" stroke="#3D5A8F" stroke-width="2"/>
+<text x="24" y="475" font-size="11.5" fill="#3D5A8F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>S3 ↔ E3–E4：中文一句对应英文两句（1 对多句组），中文格跨两行。</text>
+<text x="24" y="493" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>只有当前正文仍等于已知基线时，『用审前 / 用审后』才可用；否则提示先手动合并。</text>
+<text x="904" y="40" font-size="17" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>B · 编辑态与提示</text>
+<text x="904" y="62" font-size="12.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>双击英文格或按 Enter 进入编辑；全页始终只有一个编辑器实例。</text>
+<rect x="904" y="78" width="432" height="217" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<rect x="904" y="78" width="432" height="30" fill="#F1EEE6" rx="10"/>
+<rect x="904" y="98" width="432" height="10" fill="#F1EEE6"/>
+<text x="918" y="98" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>B1 · 编辑态</text>
+<text x="1000" y="98" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶4  P0004 · fb5e4366da67</text>
+<rect x="1148" y="83" width="45.5" height="19" fill="#E2EBF8" rx="9.5"/>
+<text x="1170.8" y="96.3" font-size="10.5" fill="#2B5C9E" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>编辑中</text>
+<text x="1322" y="98" font-size="10.5" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已保存 10:32:11</text>
+<text x="918" y="128" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>↶ 撤销</text>
+<text x="972" y="128" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>↷ 重做</text>
+<line x1="1020" y1="114" x2="1020" y2="132" stroke="#D8D4CA" stroke-width="1"/>
+<rect x="1032" y="116" width="13" height="13" fill="#3D5A8F" rx="3"/>
+<path d="M1035 122.5 l2.4 2.6 l4.6 -5.6" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1051" y="127" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>显示我的修订</text>
+<rect x="1152" y="116" width="13" height="13" fill="#3D5A8F" rx="3"/>
+<path d="M1155 122.5 l2.4 2.6 l4.6 -5.6" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1171" y="127" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>显示 AI 改动</text>
+<line x1="904" y1="138" x2="1336" y2="138" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="905" y="145" width="430" height="120" fill="#FFFDF7" stroke="#C9D5EC" stroke-width="1"/>
+<rect x="983.4" y="158" width="107.5" height="19" fill="#F6DDD8" rx="3"/>
+<rect x="1091.3" y="158" width="107" height="19" fill="#CFE8D2" rx="3"/>
+<line x1="984.9" y1="167.5" x2="1089.3" y2="167.5" stroke="#B83224" stroke-width="1.3"/>
+<line x1="1078.2" y1="225" x2="1123.3" y2="225" stroke="#C77D0A" stroke-width="1.5"/>
+<line x1="1278.8" y1="225" x2="1315.3" y2="225" stroke="#C77D0A" stroke-width="1.5"/>
+<text x="918" y="172" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>So whether </text>
+<text x="984.9" y="172" font-size="14" fill="#B83224" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>one is a newcomer</text>
+<text x="1089.3" y="172" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'> we are newcomers to the Dharma or a</text>
+<text x="918" y="197" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>long-time practitioner, whether a layperson or an ordained teacher,</text>
+<text x="918" y="222" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation is of the utmost, utmost importance throughout the course</text>
+<text x="918" y="247" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>of practice.</text>
+<rect x="1196.9" y="157" width="1.8" height="18" fill="#3D5A8F"/>
+<text x="918" y="266" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>绿色 = 人工新增　　红色删除线 = 人工删除（可关）</text>
+<text x="918" y="283" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>琥珀下划线 = AI 相对 step3 的改动，照常显示</text>
+<text x="904" y="317" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>B2 · 质检悬停说明</text>
+<rect x="904" y="329" width="432" height="190" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<text x="918" y="353" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶1 · 第 3 句（当前正文）</text>
+<text x="918" y="377" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>Renunciation simply teaches you not to let your mind cling to worldly things.</text>
+<line x1="1070.5" y1="380.5" x2="1090" y2="380.5" stroke="#B7740A" stroke-width="1.6" stroke-dasharray="1.6 2.3"/>
+<line x1="1142.6" y1="380.5" x2="1166.5" y2="380.5" stroke="#B7740A" stroke-width="1.6" stroke-dasharray="1.6 2.3"/>
+<line x1="1166.5" y1="383" x2="1166.5" y2="393" stroke="#B7740A" stroke-width="1.2"/>
+<rect x="918" y="393" width="404" height="112" fill="#FFFCF3" stroke="#E6CE9C" stroke-width="1" rx="8"/>
+<rect x="918" y="393" width="4" height="112" fill="#B7740A" rx="2"/>
+<path d="M940 408.5 L947.5 420.5 L932.5 420.5 Z" fill="none" stroke="#B7740A" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="940" y1="412.6" x2="940" y2="416.8" stroke="#B7740A" stroke-width="1.5"/>
+<circle cx="940" cy="419.1" r="0.8" fill="#B7740A"/>
+<text x="954" y="419" font-size="12.5" fill="#B7740A" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>Q012 · 警告 · 疑似 you / one</text>
+<text x="936" y="441" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>规范：无主句尽量用第一人称；不得改为说教性的</text>
+<text x="936" y="458" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>you / one。这一处是 AI 修订自己引入的。</text>
+<text x="936" y="475" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>本批同类 9 处</text>
+<rect x="934" y="475" width="68" height="22" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="968" y="490" font-size="11" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>定位到句</text>
+<rect x="1010" y="475" width="68" height="22" fill="none" rx="6"/>
+<text x="1044" y="490" font-size="11" fill="#6B675E" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>忽略本条</text>
+<rect x="1084" y="475" width="68" height="22" fill="none" rx="6"/>
+<text x="1118" y="490" font-size="11" fill="#6B675E" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>查看规范</text>
+<text x="904" y="541" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>B3 · 术语命中提示</text>
+<rect x="904" y="553" width="432" height="170" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<text x="918" y="577" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶2 · 术语表第 172 条</text>
+<text x="918" y="601" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>…if the mind has not turned away from the eight worldly dharmas…</text>
+<line x1="1127.3" y1="604" x2="1263.3" y2="604" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<rect x="918" y="617" width="404" height="92" fill="#FBF8FE" stroke="#D9CBEF" stroke-width="1" rx="8"/>
+<rect x="918" y="617" width="4" height="92" fill="#7A4FBF" rx="2"/>
+<text x="936" y="643" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif'>八风 / 八法</text>
+<text x="1020" y="643" font-size="13" fill="#9B968B" text-anchor="middle" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>→</text>
+<text x="1032" y="643" font-size="14" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>the eight worldly dharmas</text>
+<text x="936" y="663" font-size="11.5" fill="#7A4FBF" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已落实 · 全书出现 12 处，译法 1 种</text>
+<text x="936" y="680" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>术语表只读。要改译名，请走规范同步流程。</text>
+<line x1="24" y1="511" x2="876" y2="511" stroke="#D8D4CA" stroke-width="1"/>
+<text x="24" y="531" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>高亮含义（每种都有形状差异，不只靠颜色区分）</text>
+<text x="24" y="565" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<line x1="24" y1="568" x2="91.5" y2="568" stroke="#C77D0A" stroke-width="1.5"/>
+<text x="116" y="565" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>AI 改动（相对 step3）</text>
+<rect x="448.5" y="552.5" width="70.5" height="16" fill="#CFE8D2" rx="3"/>
+<text x="450" y="565" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<text x="542" y="565" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>人工新增</text>
+<rect x="22.5" y="590.5" width="70.5" height="16" fill="#F6DDD8" rx="3"/>
+<text x="24" y="603" font-size="13.5" fill="#B83224" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<line x1="24" y1="598.5" x2="91.5" y2="598.5" stroke="#B83224" stroke-width="1.3"/>
+<text x="116" y="603" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>人工删除（可关）</text>
+<text x="450" y="603" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<path d="M450 606.5 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0" fill="none" stroke="#D23B2E" stroke-width="1.4" stroke-linecap="round"/>
+<text x="542" y="603" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>质检错误</text>
+<text x="24" y="641" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<line x1="24" y1="644.5" x2="91.5" y2="644.5" stroke="#B7740A" stroke-width="1.8" stroke-dasharray="1.4 2.2"/>
+<text x="116" y="641" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>质检警告</text>
+<text x="450" y="641" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<line x1="450" y1="644" x2="517.5" y2="644" stroke="#7A4FBF" stroke-width="1.3" stroke-dasharray="1 2.6"/>
+<text x="542" y="641" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>术语已落实</text>
+<text x="24" y="679" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<line x1="24" y1="682" x2="91.5" y2="682" stroke="#7A4FBF" stroke-width="2"/>
+<path d="M24 682.5 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0 q2 -3.2 4 0 q2 3.2 4 0" fill="none" stroke="#D23B2E" stroke-width="1.2" stroke-linecap="round"/>
+<text x="116" y="679" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>术语未落实</text>
+<rect x="448.5" y="666.5" width="70.5" height="16" fill="#D5E4F6" rx="3"/>
+<text x="450" y="679" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<text x="542" y="679" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>句组联动</text>
+<rect x="22.5" y="704.5" width="70.5" height="16" fill="#FFF0A0" rx="3"/>
+<text x="24" y="717" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<text x="116" y="717" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>搜索命中</text>
+<text x="450" y="717" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"Times New Roman","Times",Georgia,serif'>renunciation</text>
+<line x1="450" y1="720" x2="517.5" y2="720" stroke="#E0682B" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<text x="519.5" y="702" font-size="9.5" fill="#E0682B" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>①②</text>
+<text x="542" y="717" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>意见锚点</text>
+<text x="24" y="765" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>段状态</text>
+<rect x="94" y="750" width="70.8" height="24" fill="#F3F1EB" rx="12"/>
+<text x="129.4" y="766.3" font-size="12" fill="#7A766C" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>●  待复核</text>
+<rect x="174.8" y="750" width="58.8" height="24" fill="#F3F1EB" rx="12"/>
+<text x="204.2" y="766.3" font-size="12" fill="#2E7D4F" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>●  通过</text>
+<rect x="243.6" y="750" width="58.8" height="24" fill="#F3F1EB" rx="12"/>
+<text x="273" y="766.3" font-size="12" fill="#2B5C9E" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>●  已改</text>
+<rect x="312.4" y="750" width="70.8" height="24" fill="#F3F1EB" rx="12"/>
+<text x="347.8" y="766.3" font-size="12" fill="#B3402F" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>●  有异议</text>
+<rect x="393.2" y="750" width="70.8" height="24" fill="#F3F1EB" rx="12"/>
+<text x="428.6" y="766.3" font-size="12" fill="#3A3833" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>●  已核定</text>
+<text x="24" y="797" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>有异议的段不计入落稿覆盖率，须由裁决人改为通过或已改。</text>
+<text x="24" y="819" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>快捷键（非编辑状态）：↑↓ 切段　Enter 编辑　A 通过　X 异议　C 批注　S 句级对照　[ ] 上一个 / 下一个问题　? 帮助</text>
+<text x="24" y="837" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>进入编辑后，单键快捷键全部停用，避免打字误触。</text>
+</g>
+<rect x="80" y="2612" width="1360" height="850" fill="none" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<rect x="80" y="3492" width="40" height="40" fill="#3D5A8F" rx="10"/>
+<text x="100" y="3521" font-size="21" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>4</text>
+<text x="136" y="3513" font-size="21" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>核定落稿向导</text>
+<text x="136" y="3534" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>范围 → 检查结果 → 变更预览 → 执行 → 结果。写入前必须通过七项检查。</text>
+<rect x="83" y="3565" width="1360" height="840" fill="#000000" rx="16" opacity="0.07"/>
+<rect x="80" y="3556" width="1360" height="840" fill="#FBFAF7" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<g transform="translate(80,3556)">
+<rect x="27" y="31" width="812" height="716" fill="#000000" rx="14" opacity="0.1"/>
+<rect x="24" y="22" width="812" height="716" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<text x="48" y="58" font-size="18" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>核定落稿</text>
+<text x="134" y="58" font-size="13" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>佛法生活 / 如法修行 · 单候选</text>
+<text x="812" y="58" font-size="15" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>✕</text>
+<circle cx="62" cy="94" r="11" fill="#2E7D4F"/>
+<path d="M58.8 94.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="98.5" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>✓</text>
+<text x="82" y="98.5" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>范围</text>
+<line x1="117" y1="94" x2="171" y2="94" stroke="#2E7D4F" stroke-width="1.5"/>
+<circle cx="195" cy="94" r="12" fill="#3D5A8F"/>
+<text x="195" y="98.5" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<text x="215" y="98.5" font-size="12.5" fill="#3D5A8F" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>检查结果</text>
+<line x1="275" y1="94" x2="329" y2="94" stroke="#D8D4CA" stroke-width="1.5"/>
+<circle cx="353" cy="94" r="11" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="353" y="98.3" font-size="12" fill="#9B968B" text-anchor="middle" font-weight="400" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+<text x="373" y="98.5" font-size="12.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>变更预览</text>
+<line x1="433" y1="94" x2="487" y2="94" stroke="#D8D4CA" stroke-width="1.5"/>
+<circle cx="511" cy="94" r="11" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="511" y="98.3" font-size="12" fill="#9B968B" text-anchor="middle" font-weight="400" font-family='"Helvetica Neue",Arial,sans-serif'>4</text>
+<text x="531" y="98.5" font-size="12.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>执行</text>
+<line x1="566" y1="94" x2="620" y2="94" stroke="#D8D4CA" stroke-width="1.5"/>
+<circle cx="644" cy="94" r="11" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="644" y="98.3" font-size="12" fill="#9B968B" text-anchor="middle" font-weight="400" font-family='"Helvetica Neue",Arial,sans-serif'>5</text>
+<text x="664" y="98.5" font-size="12.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>结果</text>
+<line x1="24" y1="118" x2="836" y2="118" stroke="#E7E3DA" stroke-width="1"/>
+<text x="48" y="148" font-size="13.5" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>七项前置检查</text>
+<text x="144" y="148" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>任何一项不过就不会写盘</text>
+<circle cx="57" cy="180" r="8.5" fill="#2E7D4F"/>
+<path d="M53.8 180.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="184" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>环境绑定</text>
+<text x="74" y="201" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>批次位于 7-成果输出/ 内；本书未启用台账，无需隔离台账目录</text>
+<circle cx="57" cy="230" r="8.5" fill="#2E7D4F"/>
+<path d="M53.8 230.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="234" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>只读目录</text>
+<text x="74" y="251" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>不在 _archive/ 下，未带 SHA256SUMS.txt</text>
+<circle cx="57" cy="280" r="8.5" fill="#2E7D4F"/>
+<path d="M53.8 280.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="284" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>覆盖率</text>
+<text x="74" y="301" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>49 / 49 段已有结论（通过 44 · 已改 5 · 异议 0）</text>
+<circle cx="57" cy="330" r="8.5" fill="#FBF0DA" stroke="#B7740A" stroke-width="1.4"/>
+<text x="57" y="334.5" font-size="12" fill="#B7740A" text-anchor="middle" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>!</text>
+<text x="74" y="334" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>质检</text>
+<text x="74" y="351" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>0 错误 · 2 警告：需在右侧逐条确认</text>
+<circle cx="57" cy="380" r="8.5" fill="#2E7D4F"/>
+<path d="M53.8 380.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="384" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>基底未变</text>
+<text x="74" y="401" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>step4、step3、证书的指纹与草稿基底一致</text>
+<circle cx="57" cy="430" r="8.5" fill="#2E7D4F"/>
+<path d="M53.8 430.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="434" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>流水线空闲</text>
+<text x="74" y="451" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>同一输出根上没有活动写入者，没有未过期的单元租约</text>
+<circle cx="57" cy="480" r="8.5" fill="#2E7D4F"/>
+<path d="M53.8 480.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="484" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>无重复作业</text>
+<text x="74" y="501" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>同一单元和候选没有进行中的落稿作业</text>
+<rect x="488" y="132" width="324" height="232" fill="#FFFCF3" stroke="#E6CE9C" stroke-width="1" rx="10"/>
+<text x="502" y="156" font-size="13" fill="#B7740A" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>需确认的警告（2）</text>
+<rect x="502" y="172" width="14" height="14" fill="#FFFFFF" stroke="#9B968B" stroke-width="1" rx="3"/>
+<text x="524" y="184" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>Q012 · 疑似 you/one</text>
+<text x="524" y="202" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶1 第 3 句：you、your</text>
+<text x="798" y="184" font-size="10.5" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>勾选『已知悉』</text>
+<rect x="502" y="222" width="14" height="14" fill="#FFFFFF" stroke="#9B968B" stroke-width="1" rx="3"/>
+<text x="524" y="234" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>Q016 · 句级对齐待核验</text>
+<text x="524" y="252" font-size="11" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>¶17：没有有效句组映射，按段显示</text>
+<text x="798" y="234" font-size="10.5" fill="#9B968B" text-anchor="end" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>勾选『已知悉』</text>
+<text x="502" y="284" font-size="11" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>确认记录会写进下方的 basis，随清单进入证书。</text>
+<text x="488" y="392" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>basis 草稿（下一步可改）</text>
+<rect x="488" y="404" width="324" height="92" fill="#F3F1EB" rx="8"/>
+<text x="500" y="423" font-size="11.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>工作台逐段复核：佛法生活·如法修行·单候选，49/49 段确</text>
+<text x="500" y="440" font-size="11.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>认（通过 44、修改 5），批注 3 条，接受警告 2 条；复核</text>
+<text x="500" y="457" font-size="11.5" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>人 负责人；2026-11-27</text>
+<text x="488" y="522" font-size="12.5" fill="#2B2A26" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>将写入</text>
+<circle cx="492" cy="539" r="2.5" fill="#3D5A8F"/>
+<text x="502" y="543" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>step4 审后 md：只改 5 段，其余 44 段字节不变</text>
+<circle cx="492" cy="559" r="2.5" fill="#3D5A8F"/>
+<text x="502" y="563" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>证书 .alignment.json：含完整人工核定记录</text>
+<circle cx="492" cy="579" r="2.5" fill="#3D5A8F"/>
+<text x="502" y="583" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>核定清单 _work/workbench/如法修行-….json</text>
+<circle cx="492" cy="599" r="2.5" fill="#3D5A8F"/>
+<text x="502" y="603" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>备份 _work/workbench/backup/（写前备份）</text>
+<line x1="24" y1="674" x2="836" y2="674" stroke="#E7E3DA" stroke-width="1"/>
+<rect x="676.8" y="690" width="135.2" height="30" fill="#3D5A8F" rx="6"/>
+<text x="744.4" y="709.5" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>下一步：变更预览  →</text>
+<rect x="552.5" y="690" width="61.5" height="30" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="583.2" y="709.5" font-size="12.5" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>上一步</text>
+<rect x="487" y="690" width="49" height="30" fill="none" rx="6"/>
+<text x="511.5" y="709.5" font-size="12.5" fill="#6B675E" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>取消</text>
+<text x="48" y="710" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>本步只读，不写任何文件。</text>
+<text x="862" y="36" font-size="15" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>④ 执行（作业实时进度）</text>
+<rect x="862" y="50" width="474" height="400" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<text x="878" y="76" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>作业 #c-20261127-0142 · 运行中</text>
+<rect x="1255.9" y="61" width="64.1" height="20" fill="#E4EAF5" rx="10"/>
+<text x="1288" y="74.8" font-size="10.5" fill="#3D5A8F" text-anchor="middle" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>第 5 / 7 步</text>
+<circle cx="888" cy="104" r="7.5" fill="#2E7D4F"/>
+<path d="M884.8 104.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="888" y1="113" x2="888" y2="134" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="906" y="104" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>1  备份 step4 md</text>
+<text x="906" y="120" font-size="10.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>0.1 秒</text>
+<circle cx="888" cy="144" r="7.5" fill="#2E7D4F"/>
+<path d="M884.8 144.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="888" y1="153" x2="888" y2="174" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="906" y="144" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>2  写入新正文（临时文件 + 原子替换）</text>
+<text x="906" y="160" font-size="10.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>改写 5 段，其余 44 段字节不变</text>
+<circle cx="888" cy="184" r="7.5" fill="#2E7D4F"/>
+<path d="M884.8 184.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="888" y1="193" x2="888" y2="214" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="906" y="184" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>3  manual_revision.py prepare</text>
+<text x="906" y="200" font-size="10.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>1.2 秒 · 导出未确认清单</text>
+<circle cx="888" cy="224" r="7.5" fill="#2E7D4F"/>
+<path d="M884.8 224.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="888" y1="233" x2="888" y2="254" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="906" y="224" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>4  填写核定清单</text>
+<text x="906" y="240" font-size="10.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>reviewer、basis、title_confirmed、每段 confirmed</text>
+<circle cx="888" cy="264" r="7.5" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.4"/>
+<path d="M888 256.5 A7.5 7.5 0 1 1 880.9 266.3" fill="none" stroke="#3D5A8F" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="888" y1="273" x2="888" y2="294" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="906" y="264" font-size="12" fill="#3D5A8F" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>5  manual_revision.py apply</text>
+<text x="906" y="280" font-size="10.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>备份旧证书，写入含人工核定记录的新证书</text>
+<circle cx="888" cy="304" r="7.5" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="906" y="304" font-size="12" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>6  manual_revision.py refresh</text>
+<text x="906" y="320" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>离线刷新合订本 md 与中英对照 docx</text>
+<circle cx="888" cy="344" r="7.5" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5"/>
+<text x="906" y="344" font-size="12" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>7  复核</text>
+<text x="906" y="360" font-size="10.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>证书指纹 = 文件指纹；段数守恒</text>
+<rect x="878" y="378" width="442" height="60" fill="#1F2429" rx="6"/>
+<text x="890" y="398" font-size="10.5" fill="#C9D1D9" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>$ manual_revision.py prepare --volume 佛法生活 --chapter 如法修行 …</text>
+<text x="890" y="415" font-size="10.5" fill="#7EE787" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>已导出未确认清单：…核定清单.json；须人工核对标题和每段后填写确认、核定人、依据。</text>
+<text x="890" y="432" font-size="10.5" fill="#C9D1D9" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>$ manual_revision.py apply（同上选项）▌</text>
+<text x="862" y="476" font-size="15" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>⑤ 结果</text>
+<rect x="862" y="490" width="474" height="324" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="10"/>
+<rect x="876" y="504" width="446" height="62" fill="#E2F0E6" rx="8"/>
+<circle cx="898" cy="528" r="9" fill="#2E7D4F"/>
+<path d="M894.8 528.3 l2.2 2.4 l4.3 -5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="916" y="525" font-size="13.5" fill="#2E7D4F" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已核定 · 稿件状态变为「人工裁决稿」</text>
+<text x="916" y="546" font-size="11.5" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>尚未批准，不是正式交付物。</text>
+<text x="878" y="590" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>新证书</text>
+<text x="938" y="590" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>如法修行-第4步-AI初审-20261114.md.alignment.json</text>
+<text x="878" y="616" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>已刷新</text>
+<text x="938" y="616" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>合订本 md · 中英对照 docx · 清单重签</text>
+<text x="878" y="642" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>备份</text>
+<text x="938" y="642" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>_work/workbench/backup/（step4 与旧证书）</text>
+<text x="878" y="668" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>段状态</text>
+<text x="938" y="668" font-size="12" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>49 段 → 已核定（只读）</text>
+<rect x="876" y="698" width="446" height="68" fill="#FBF0DA" rx="8"/>
+<text x="890" y="722" font-size="11.5" fill="#B7740A" text-anchor="start" font-weight="600" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>下一步仍在命令行，工作台不代替人做：</text>
+<text x="890" y="742" font-size="11" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>release_gate.py approve --approver … --basis …</text>
+<text x="890" y="757" font-size="11" fill="#2B2A26" text-anchor="start" font-weight="400" font-family='"SF Mono",Menlo,Consolas,"Courier New",monospace'>run.py 佛法生活 --release-check  →  md2docx.py</text>
+<rect x="878" y="778" width="70" height="26" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1" rx="6"/>
+<text x="913" y="795.1" font-size="11.5" fill="#2B2A26" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>打开单元</text>
+<rect x="966" y="778" width="93" height="26" fill="none" rx="6"/>
+<text x="1012.5" y="795.1" font-size="11.5" fill="#6B675E" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>查看作业日志</text>
+<rect x="1273" y="778" width="47" height="26" fill="#3D5A8F" rx="6"/>
+<text x="1296.5" y="795.1" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="500" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>完成</text>
+</g>
+<rect x="80" y="3556" width="1360" height="840" fill="none" stroke="#D8D4CA" stroke-width="1" rx="12"/>
+<g transform="translate(80,3556)">
+<circle cx="832" cy="26" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="832" y="30.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>1</text>
+<circle cx="1084" cy="31" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1084" y="35.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<circle cx="936" cy="471" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="936" y="475.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+</g>
+<circle cx="91" cy="4425" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="4429.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>1</text>
+<text x="110" y="4429" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>左：第 2 步「检查结果」</text>
+<text x="110" y="4448" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>七项前置检查逐项显示；警告必须在右侧逐条勾选『已知悉』，确认记录写进 basis。复核人在下一步还能修改 basis。</text>
+<circle cx="91" cy="4486" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="91" y="4490.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>2</text>
+<text x="110" y="4490" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>右上：第 4 步「执行」</text>
+<text x="110" y="4509" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>七个作业步骤与手工执行 prepare / apply / refresh 完全相同，每步有备份、有日志。失败时按方案 5.4.3 的表告诉你</text>
+<text x="110" y="4526" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>现在处于哪个状态、下一步怎么做。</text>
+<circle cx="771" cy="4425" r="11" fill="#1F3B70" stroke="#FFFFFF" stroke-width="2"/>
+<text x="771" y="4429.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family='"Helvetica Neue",Arial,sans-serif'>3</text>
+<text x="790" y="4429" font-size="13" fill="#2B2A26" text-anchor="start" font-weight="700" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>右下：第 5 步「结果」</text>
+<text x="790" y="4448" font-size="12" fill="#6B675E" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>落稿后稿件进入『人工裁决稿』。发布批准和转 Word 仍由人在命令行完成，工作台不代替人做批准决定。</text>
+<line x1="80" y1="4579" x2="1440" y2="4579" stroke="#D8D4CA" stroke-width="1"/>
+<text x="80" y="4607" font-size="11.5" fill="#9B968B" text-anchor="start" font-weight="400" font-family='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif'>translation-workflow-gui-v2 · design/ · 文字均为矢量文本，可直接在编辑器里修改。</text>
+</svg>

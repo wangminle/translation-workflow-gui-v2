@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="960" viewBox="0 0 1536 960"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">网页版中英翻译编辑工作区</title>
+  <desc id="description">桌面网页布局。左侧是章节目录，上方可在对照和通读视图间切换。中间并排展示中文原文与英文工作稿。第十二段处于编辑状态，原文和英译的批注位置同步高亮，右侧展示该段的复核意见和修改建议。</desc>
+
+  <defs>
+    <clipPath id="window"><rect x="28" y="26" width="1480" height="908" rx="16"/></clipPath>
+    <filter id="shadow" x="-6%" y="-8%" width="112%" height="120%">
+      <feDropShadow dx="0" dy="9" stdDeviation="15" flood-color="#303b48" flood-opacity=".13"/>
+    </filter>
+    <style>
+      text { font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+             fill: #2c3036; font-size: 15px; }
+      .heading { font-size: 29px; font-weight: 650; }
+      .panel-title { font-size: 19px; font-weight: 650; }
+      .strong { font-weight: 650; }
+      .label { font-size: 14px; font-weight: 550; }
+      .small { font-size: 13px; }
+      .meta { font-size: 12px; }
+      .muted { fill: #59636f; }
+      .accent { fill: #395861; }
+      .success { fill: #475f53; }
+      .warning { fill: #755630; }
+      .nav { fill: #333b45; }
+      .nav-muted { fill: #5c6570; }
+      .white { fill: #fcfcfb; }
+      .mono { font-family: "Menlo", "Consolas", monospace; font-size: 12px; }
+      .source { font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif; font-size: 22px; }
+      .english { font-family: "Georgia", "Times New Roman", serif; font-size: 21px; }
+      .book-title { font-size: 26px; font-weight: 600; }
+      .rule { stroke: #e0e4e9; }
+      .icon { fill: none; stroke: currentColor; stroke-width: 1.65;
+              stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <symbol id="book" viewBox="0 0 20 20">
+      <path class="icon" d="M10 4.5C7.5 3.1 5 3.1 2.8 3.9v11.8c2.2-.9 4.7-.8 7.2.5 2.5-1.3 5-1.4 7.2-.5V3.9c-2.2-.8-4.7-.8-7.2.6Zm0 0v11.7"/>
+    </symbol>
+    <symbol id="columns" viewBox="0 0 20 20">
+      <rect class="icon" x="3" y="4" width="14" height="12" rx="2"/>
+      <path class="icon" d="M10 4v12"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 20 20">
+      <circle class="icon" cx="8.6" cy="8.6" r="4.6"/>
+      <path class="icon" d="m12 12 4.1 4.1"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 20 20">
+      <path class="icon" d="m6 8 4 4 4-4"/>
+    </symbol>
+    <symbol id="arrow-up" viewBox="0 0 20 20">
+      <path class="icon" d="m5.5 9 4.5-4.5L14.5 9M10 4.5v11"/>
+    </symbol>
+    <symbol id="arrow-down" viewBox="0 0 20 20">
+      <path class="icon" d="m5.5 11 4.5 4.5 4.5-4.5M10 4.5v11"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 20 20">
+      <path class="icon" d="m4.5 10 3.4 3.4 7.5-7.5"/>
+    </symbol>
+    <symbol id="comment" viewBox="0 0 20 20">
+      <path class="icon" d="M4 4.5h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4.5 3v-3H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
+    </symbol>
+    <symbol id="file" viewBox="0 0 20 20">
+      <path class="icon" d="M5 2.8h6.2L15 6.6v10a.6.6 0 0 1-.6.6H5.6a.6.6 0 0 1-.6-.6Zm6.2 0v3.8H15M7.5 10h5m-5 3h5"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 20 20">
+      <path class="icon" d="m5.8 5.8 8.4 8.4m0-8.4-8.4 8.4"/>
+    </symbol>
+  </defs>
+
+  <rect width="1536" height="960" fill="#e9ebee"/>
+  <rect x="28" y="26" width="1480" height="908" rx="16" fill="#fcfcfb" filter="url(#shadow)"/>
+  <g clip-path="url(#window)">
+    <rect x="28" y="26" width="1480" height="908" fill="#fcfcfb"/>
+    <rect x="28" y="26" width="224" height="908" fill="#f3f4f5"/>
+
+    <path d="M252 26v908" stroke="#e0e4e9"/>
+
+    <!-- 章节目录 -->
+    <g id="navigation" aria-label="章节目录">
+      <rect x="51" y="45" width="32" height="32" rx="8" fill="#dce8e5"/>
+      <use href="#book" x="57" y="51" width="20" height="20" color="#385654"/>
+      <text x="95" y="67" class="nav strong" style="font-size:17px">翻译工作台</text>
+      <path d="M48 94h184" stroke="#dce0e4"/>
+
+      <text x="52" y="132" class="nav-muted small">章节目录</text>
+      <rect x="201" y="111" width="30" height="27" rx="5" fill="#e9ebee"/>
+      <path d="m218 118-5 6 5 6" fill="none" stroke="#566271" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <use href="#chevron" x="50" y="163" width="16" height="16" color="#66717e"/>
+      <text x="75" y="177" class="nav label">卷一</text>
+      <path d="M57 195v143" stroke="#dce0e4"/>
+      <text x="75" y="211" class="nav-muted label">序</text>
+      <text x="75" y="250" class="nav label">第一章  从日常开始</text>
+      <use href="#check" x="209" y="236" width="16" height="16" color="#536e60"/>
+
+      <rect id="current-chapter" x="46" y="266" width="186" height="44" rx="7" fill="#34494c"/>
+      <rect x="46" y="277" width="3" height="22" rx="1.5" fill="#b1c5bf"/>
+      <text x="70" y="293" class="label strong white">第二章  留意当下</text>
+      <circle cx="212" cy="288" r="4" fill="#d6ae76"/>
+      <text x="75" y="336" class="nav label">第三章  和他人相处</text>
+
+      <use href="#chevron" x="50" y="367" width="16" height="16" color="#66717e" transform="rotate(-90 58 375)"/>
+      <text x="75" y="381" class="nav label">卷二</text>
+
+      <path d="M48 871h184" stroke="#dce0e4"/>
+      <use href="#file" x="51" y="888" width="17" height="17" color="#66717e"/>
+      <text x="78" y="902" class="nav label">源稿与规范</text>
+    </g>
+
+    <!-- 顶栏与章节工具 -->
+    <g id="page-controls" aria-label="章节与稿本操作">
+      <rect x="252" y="26" width="1256" height="68" fill="#fafbfc"/>
+      <text x="282" y="66" class="muted label">项目</text>
+      <text x="322" y="66" class="muted label">/</text>
+      <text x="338" y="66" class="strong">日常练习</text>
+      <path d="M252 94h1256" class="rule"/>
+
+      <circle cx="1128" cy="61" r="9" fill="#e4ebe6"/>
+      <use href="#check" x="1121" y="54" width="14" height="14" color="#4d685a"/>
+      <text x="1144" y="66" class="success label">已保存</text>
+      <rect x="1212" y="43" width="74" height="36" rx="6" fill="#fcfcfb" stroke="#d7dce2"/>
+      <text x="1249" y="66" text-anchor="middle" class="label">预览</text>
+      <rect x="1296" y="43" width="80" height="36" rx="6" fill="#fcfcfb" stroke="#d7dce2"/>
+      <text x="1336" y="66" text-anchor="middle" class="label">交付</text>
+      <rect x="1386" y="43" width="96" height="36" rx="6" fill="#3b555b"/>
+      <text x="1434" y="66" text-anchor="middle" class="label white">提交复核</text>
+
+      <text x="282" y="127" class="label muted">卷一 / 第二章</text>
+      <text x="280" y="171" class="heading">留意当下</text>
+      <text x="1170" y="157" class="label muted">当前稿本</text>
+      <rect x="1245" y="132" width="237" height="39" rx="6" fill="#fcfcfb" stroke="#d5dae0"/>
+      <text x="1259" y="157" class="label strong">人工工作稿</text>
+      <text x="1341" y="157" class="small muted">基于 Step 4 · A</text>
+      <use href="#chevron" x="1452" y="144" width="17" height="17" color="#5b6570"/>
+
+      <rect x="252" y="192" width="1256" height="71" fill="#fafbfc"/>
+      <path d="M252 192h1256M252 263h1256" class="rule"/>
+      <rect x="282" y="209" width="321" height="37" rx="6" fill="#fcfcfb" stroke="#d7dce2"/>
+      <use href="#search" x="292" y="218" width="19" height="19" color="#5b6570"/>
+      <text x="318" y="232" class="label muted">搜索中英全文、术语或段号</text>
+      <rect x="618" y="209" width="142" height="37" rx="6" fill="#fcfcfb" stroke="#d7dce2"/>
+      <text x="632" y="232" class="label">全部状态</text>
+      <use href="#chevron" x="732" y="220" width="16" height="16" color="#5b6570"/>
+
+      <g id="view-mode" aria-label="视图切换，当前为对照">
+        <rect x="938" y="209" width="204" height="37" rx="7" fill="#edf0f2" stroke="#dce1e5"/>
+        <rect x="942" y="213" width="95" height="29" rx="5" fill="#fcfcfb" stroke="#cfd9de"/>
+        <use href="#columns" x="955" y="219" width="17" height="17" color="#395861"/>
+        <text x="982" y="232" class="label accent strong">对照</text>
+        <use href="#book" x="1056" y="219" width="17" height="17" color="#65707b"/>
+        <text x="1083" y="232" class="label muted">通读</text>
+      </g>
+
+      <rect x="1252" y="209" width="108" height="37" rx="6" fill="#fcfcfb" stroke="#d7dce2"/>
+      <use href="#arrow-up" x="1262" y="218" width="18" height="18" color="#5b6570"/>
+      <text x="1288" y="232" class="label">上一段</text>
+      <rect x="1374" y="209" width="108" height="37" rx="6" fill="#fcfcfb" stroke="#d7dce2"/>
+      <use href="#arrow-down" x="1384" y="218" width="18" height="18" color="#5b6570"/>
+      <text x="1410" y="232" class="label">下一段</text>
+    </g>
+
+    <!-- 中英按段对照 -->
+    <g id="comparison" aria-label="左中文原文，右英文工作稿">
+      <rect x="252" y="263" width="918" height="50" fill="#f3f5f7"/>
+      <rect id="current-paragraph" x="252" y="537" width="918" height="188" fill="#edf3f2"/>
+      <rect x="252" y="537" width="4" height="188" fill="#547974"/>
+      <path d="M252 313h918m-918 97h918m-918 127h918m-918 188h918m-918 151h918" class="rule"/>
+      <path d="M666 263v613" class="rule"/>
+      <rect x="657" y="279" width="18" height="18" rx="5" fill="#f3f5f7" stroke="#e0e4e9"/>
+      <path d="M664 284v8m4-8v8" stroke="#6b7683" stroke-width="1.3" stroke-linecap="round"/>
+
+      <text x="282" y="294" class="strong">中文原文</text>
+      <text x="691" y="294" class="strong">英文工作稿</text>
+
+      <text x="282" y="347" class="meta muted">章标题</text>
+      <text x="282" y="383" class="source book-title">留意当下</text>
+      <text x="691" y="383" class="english book-title" xml:lang="en">Paying Attention to the Present</text>
+
+      <text x="282" y="442" class="small muted">第 11 段 · 原件第 18 页</text>
+      <text x="282" y="481" class="source">
+        <tspan x="282">我们常常忙着想下一件事，</tspan>
+        <tspan x="282" dy="31">反而忘了此刻正在做什么。</tspan>
+      </text>
+      <rect x="691" y="426" width="78" height="25" rx="5" fill="#e9eee9"/>
+      <use href="#check" x="697" y="431" width="15" height="15" color="#4d685a"/>
+      <text x="717" y="443" class="meta success">复核通过</text>
+      <text x="691" y="481" class="english" xml:lang="en">
+        <tspan x="691">We often think ahead to the next thing</tspan>
+        <tspan x="691" dy="31">and forget what we are doing right now.</tspan>
+      </text>
+
+      <text x="282" y="571" class="small accent strong">第 12 段 · 原件第 18 页</text>
+      <rect id="source-review-anchor" x="279" y="597" width="73" height="24" rx="4" fill="#f1e4cc"/>
+      <text x="282" y="615" class="source">
+        <tspan x="282">静下来时，我们会留意到呼吸，</tspan>
+        <tspan x="282" dy="32">也会察觉念头来去。</tspan>
+      </text>
+      <use href="#chevron" x="282" y="669" width="17" height="17" color="#395861"/>
+      <text x="306" y="682" class="label accent">查看句组</text>
+
+      <text x="691" y="571" class="small accent strong">编辑中</text>
+      <text x="1141" y="571" text-anchor="end" class="small muted">修订 v7</text>
+      <rect x="687" y="581" width="458" height="92" rx="10" fill="#dce8e5"/>
+      <rect id="active-editor" x="690" y="584" width="452" height="86" rx="7" fill="#fcfcfb" stroke="#597a77" stroke-width="1.7"/>
+      <rect id="review-anchor" x="702" y="599" width="150" height="25" rx="4" fill="#efe0c3"/>
+      <text x="705" y="617" class="english" xml:lang="en">
+        <tspan x="705">When we pause, we notice our breath</tspan>
+        <tspan x="705" dy="33">and see how thoughts come and go.</tspan>
+      </text>
+      <path d="M1039 633v25" stroke="#3b555b" stroke-width="1.6"/>
+      <text x="691" y="706" class="small muted">自动保存开启</text>
+      <rect x="924" y="680" width="94" height="33" rx="5" fill="#fcfcfb" stroke="#cfd6de"/>
+      <text x="971" y="701" text-anchor="middle" class="small strong">版本差异</text>
+      <rect x="1028" y="680" width="114" height="33" rx="5" fill="#e1ece9" stroke="#c8d9d6"/>
+      <use href="#comment" x="1040" y="688" width="17" height="17" color="#395861"/>
+      <text x="1066" y="701" class="small accent strong">意见 2</text>
+
+      <text x="282" y="759" class="small muted">第 13 段 · 原件第 19 页</text>
+      <text x="282" y="799" class="source">
+        <tspan x="282">练习不只在坐垫上。起身走路、</tspan>
+        <tspan x="282" dy="32">倒一杯水，都可以从留意当下开始。</tspan>
+      </text>
+      <rect x="691" y="740" width="60" height="26" rx="5" fill="#f0ebe1"/>
+      <text x="721" y="758" text-anchor="middle" class="meta warning strong">待补译</text>
+      <text x="691" y="798" class="label muted">此段尚无英译。</text>
+      <text x="691" y="835" class="label accent strong">＋ 新建译文</text>
+    </g>
+
+    <!-- 当前段意见 -->
+    <g id="review-panel" aria-label="第十二段复核意见">
+      <rect x="1170" y="263" width="338" height="671" fill="#f7f8f9"/>
+      <path d="M1170 263v671" class="rule"/>
+      <text x="1194" y="302" class="panel-title">第 12 段</text>
+      <rect x="1452" y="280" width="30" height="29" rx="5" fill="#eceff2"/>
+      <use href="#close" x="1458" y="285" width="18" height="18" color="#596471"/>
+      <text x="1194" y="329" class="mono muted">U02-P0012</text>
+      <text x="1283" y="329" class="small muted">· 当前修订 v7</text>
+
+      <path d="M1194 386h288" class="rule"/>
+      <path d="M1194 385h57" stroke="#3b555b" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="1194" y="373" class="label accent strong">意见 2</text>
+      <text x="1279" y="373" class="label muted">术语</text>
+      <text x="1341" y="373" class="label muted">版本</text>
+
+      <rect x="1194" y="404" width="288" height="152" rx="8" fill="#fcfcfb" stroke="#e0e4e9"/>
+      <rect x="1194" y="420" width="3" height="28" rx="1.5" fill="#c49c67"/>
+      <text x="1210" y="432" class="label strong">复核意见</text>
+      <rect x="1403" y="416" width="63" height="23" rx="4" fill="#f1e6d3"/>
+      <text x="1434.5" y="432" text-anchor="middle" class="meta warning strong">待裁决</text>
+      <text x="1210" y="464" class="small muted">措辞 · 句组 01</text>
+      <text x="1210" y="493" class="label">
+        <tspan x="1210">“静下来”可再贴近原文，核对</tspan>
+        <tspan x="1210" dy="24">这里是否强调内心安静。</tspan>
+      </text>
+      <text x="1210" y="541" class="small accent strong">查看批注位置 →</text>
+
+      <rect x="1194" y="572" width="288" height="166" rx="8" fill="#fcfcfb" stroke="#e0e4e9"/>
+      <text x="1210" y="600" class="label strong">AI 审核建议</text>
+      <text x="1210" y="629" class="small muted">Step 4 · 候选 A</text>
+      <text x="1210" y="660" class="english" style="font-size:16px" xml:lang="en">“When we grow still, …”</text>
+      <rect x="1210" y="681" width="100" height="38" rx="5" fill="#fcfcfb" stroke="#d4d9e0"/>
+      <text x="1260" y="705" text-anchor="middle" class="label">比对建议</text>
+      <rect x="1320" y="681" width="146" height="38" rx="5" fill="#e5eeeb" stroke="#cddcd8"/>
+      <text x="1393" y="705" text-anchor="middle" class="label accent strong">使用 AI 建议</text>
+
+      <rect x="1194" y="827" width="288" height="40" rx="6" fill="#fcfcfb" stroke="#d4d9e0"/>
+      <text x="1338" y="852" text-anchor="middle" class="label strong accent">＋ 添加意见</text>
+    </g>
+
+    <!-- 章节进度 -->
+    <g id="chapter-progress" aria-label="章节复核进度">
+      <rect x="252" y="876" width="918" height="58" fill="#fafbfc"/>
+      <path d="M252 876h918" class="rule"/>
+      <text x="282" y="912" class="label strong">复核进度</text>
+      <rect x="354" y="902" width="112" height="7" rx="3.5" fill="#e5e9ee"/>
+      <rect x="354" y="902" width="84" height="7" rx="3.5" fill="#60827f"/>
+      <text x="477" y="912" class="label">18 / 24 段</text>
+      <circle cx="585" cy="906" r="4" fill="#987b50"/>
+      <text x="596" y="912" class="small warning">3 段有阻断问题</text>
+      <text x="1140" y="912" text-anchor="end" class="small muted">当前第 12 段，共 24 段</text>
+    </g>
+  </g>
+  <rect x="28.5" y="26.5" width="1479" height="907" rx="16" fill="none" stroke="#d0d5dc"/>
+</svg>
