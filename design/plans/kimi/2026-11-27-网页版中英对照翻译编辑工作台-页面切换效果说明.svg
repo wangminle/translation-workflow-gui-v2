@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" role="img" aria-labelledby="title desc">
+  <title id="title">网页版中英对照翻译编辑工作台——页面切换与状态反馈说明</title>
+  <desc id="desc">展示一级页面路由、工作区内部候选和版本切换、右侧抽屉、冲突弹窗、导出提示及交互原则。</desc>
+  <defs>
+    <style>
+      .ui { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; }
+      .t11 { font-size: 11px; } .t12 { font-size: 12px; } .t13 { font-size: 13px; }
+      .t14 { font-size: 14px; } .t15 { font-size: 15px; } .t16 { font-size: 16px; }
+      .t18 { font-size: 18px; } .t20 { font-size: 20px; } .t24 { font-size: 24px; } .t28 { font-size: 28px; }
+      .medium { font-weight: 500; } .semibold { font-weight: 600; } .bold { font-weight: 700; }
+      .primary { fill: #17233b; } .secondary { fill: #65718a; } .muted { fill: #8a94a8; }
+      .blue { fill: #2864dc; } .green { fill: #19875d; } .amber { fill: #a65c08; } .red { fill: #c33b45; }
+      .panel { fill: #ffffff; stroke: #dfe4ed; stroke-width: 1; }
+      .mini { fill: #ffffff; stroke: #d8dfeb; stroke-width: 1; }
+      .shadow { filter: url(#shadow); }
+      .arrow { fill: none; stroke: #7a96c8; stroke-width: 2; marker-end: url(#arrowhead); }
+      .dash { stroke-dasharray: 5 5; }
+    </style>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#17233b" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 z" fill="#7a96c8"/>
+    </marker>
+    <linearGradient id="headerGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#edf4ff"/><stop offset="0.65" stop-color="#f8faff"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1800" height="1280" fill="#f3f5f9"/>
+
+  <!-- 标题 -->
+  <g class="ui">
+    <rect x="0" y="0" width="1800" height="90" fill="url(#headerGlow)"/>
+    <rect x="40" y="22" width="42" height="42" rx="12" fill="#2864dc"/>
+    <path d="M52 34h8v19h-8a5 5 0 00-5 5V39a5 5 0 015-5zm19 0h-8v19h8a5 5 0 015 5V39a5 5 0 00-5-5z" fill="none" stroke="#fff" stroke-width="1.6"/>
+    <text x="100" y="41" class="t28 bold primary">页面切换与状态反馈说明</text>
+    <text x="100" y="66" class="t14 secondary">一级模块使用路由切换；候选、句组、版本和详情采用局部更新，保持工作上下文。</text>
+    <rect x="1590" y="26" width="166" height="34" rx="17" fill="#e7efff"/>
+    <text x="1673" y="48" text-anchor="middle" class="t13 blue semibold">图 2 / 2 · 交互原型</text>
+  </g>
+
+  <!-- 01 一级页面切换 -->
+  <g class="ui">
+    <rect x="28" y="112" width="1744" height="306" rx="14" class="panel"/>
+    <text x="52" y="147" class="t18 bold primary">01 · 一级页面切换</text>
+    <text x="260" y="147" class="t13 secondary">顶部导航切换路由，整页内容替换；返回工作区时恢复上次篇章、候选、筛选和滚动锚点。</text>
+    <rect x="1514" y="128" width="230" height="28" rx="14" fill="#f2f5fa"/>
+    <text x="1629" y="147" text-anchor="middle" class="t12 secondary">过渡：淡入 + 上移 6px · 180ms</text>
+
+    <!-- 卡片 1 书目总览 -->
+    <text x="52" y="184" class="t14 semibold primary">书目总览</text>
+    <rect x="50" y="196" width="300" height="194" rx="9" class="mini shadow"/>
+    <rect x="50" y="196" width="300" height="24" rx="9 9 0 0" fill="#182842"/>
+    <circle cx="64" cy="208" r="3" fill="#ff7272"/><circle cx="75" cy="208" r="3" fill="#f5c04e"/><circle cx="86" cy="208" r="3" fill="#55c98a"/>
+    <rect x="50" y="220" width="44" height="170" fill="#f0f3f8"/>
+    <rect x="60" y="234" width="24" height="5" rx="2" fill="#aebbd0"/><rect x="60" y="252" width="24" height="5" rx="2" fill="#aebbd0"/>
+    <text x="110" y="240" class="t12 semibold primary">快乐之源</text>
+    <rect x="254" y="226" width="76" height="18" rx="5" fill="#2864dc"/>
+    <text x="292" y="239" text-anchor="middle" class="t10" font-size="10" fill="#fff">继续工作</text>
+    <rect x="110" y="254" width="102" height="56" rx="6" fill="#eef4ff"/>
+    <rect x="222" y="254" width="108" height="56" rx="6" fill="#f7f9fc"/>
+    <text x="122" y="273" class="t10 secondary" font-size="10">验收通过</text><text x="122" y="298" class="t20 bold blue">38 / 61</text>
+    <text x="234" y="273" class="t10 secondary" font-size="10">待处理</text><text x="234" y="298" class="t20 bold amber">12</text>
+    <rect x="110" y="322" width="220" height="8" rx="4" fill="#e7ebf2"/><rect x="110" y="322" width="137" height="8" rx="4" fill="#4d7fea"/>
+    <rect x="110" y="344" width="220" height="7" rx="3" fill="#edf0f5"/><rect x="110" y="359" width="174" height="7" rx="3" fill="#edf0f5"/>
+    <text x="110" y="382" class="t10 muted" font-size="10">篇章完成度 · 问题任务 · 最近运行</text>
+
+    <path d="M358 292H390" class="arrow"/>
+    <text x="374" y="277" text-anchor="middle" class="t10 blue" font-size="10">进入篇章</text>
+
+    <!-- 卡片 2 对照工作区 -->
+    <text x="402" y="184" class="t14 semibold blue">对照工作区 · 当前</text>
+    <rect x="400" y="196" width="300" height="194" rx="9" fill="#fff" stroke="#6e9bee" stroke-width="1.5" class="shadow"/>
+    <rect x="400" y="196" width="300" height="24" rx="9 9 0 0" fill="#182842"/>
+    <rect x="400" y="220" width="44" height="170" fill="#f0f3f8"/>
+    <rect x="444" y="220" width="50" height="170" fill="#f8f9fc"/>
+    <rect x="451" y="236" width="35" height="15" rx="4" fill="#e5edfc"/>
+    <rect x="451" y="259" width="35" height="6" rx="3" fill="#d8dfeb"/><rect x="451" y="274" width="29" height="6" rx="3" fill="#d8dfeb"/>
+    <rect x="494" y="220" width="206" height="28" fill="#fafbfc"/>
+    <rect x="502" y="257" width="90" height="54" rx="4" fill="#f7faff" stroke="#86a9eb"/>
+    <rect x="602" y="257" width="90" height="54" rx="4" fill="#fff" stroke="#2864dc"/>
+    <path d="M510 271h66M510 282h60M510 293h65M610 271h68M610 282h61M610 293h67" stroke="#a9b6cb" stroke-width="3" stroke-linecap="round"/>
+    <rect x="502" y="321" width="90" height="42" rx="4" fill="#f8f9fc" stroke="#e1e6ef"/>
+    <rect x="602" y="321" width="90" height="42" rx="4" fill="#fff" stroke="#e1e6ef"/>
+    <text x="550" y="382" text-anchor="middle" class="t10 blue" font-size="10">左中文 · 右英文 · 块 ID 对齐</text>
+
+    <path d="M708 292H740" class="arrow"/>
+    <text x="724" y="277" text-anchor="middle" class="t10 blue" font-size="10">运行任务</text>
+
+    <!-- 卡片 3 运行中心 -->
+    <text x="752" y="184" class="t14 semibold primary">运行中心</text>
+    <rect x="750" y="196" width="300" height="194" rx="9" class="mini shadow"/>
+    <rect x="750" y="196" width="300" height="24" rx="9 9 0 0" fill="#182842"/>
+    <rect x="750" y="220" width="44" height="170" fill="#f0f3f8"/>
+    <text x="810" y="243" class="t12 semibold primary">RUN-20261127-019</text>
+    <rect x="948" y="228" width="82" height="18" rx="9" fill="#fff2df"/>
+    <text x="989" y="241" text-anchor="middle" class="t10 amber" font-size="10">Step4 执行中</text>
+    <rect x="810" y="258" width="220" height="8" rx="4" fill="#e7ebf2"/><rect x="810" y="258" width="164" height="8" rx="4" fill="#4d7fea"/>
+    <g class="t10 secondary" font-size="10">
+      <text x="812" y="292">✓ Step1 翻译</text><text x="812" y="318">✓ Step2 复核</text>
+      <text x="812" y="344">✓ Step3 易读性</text><text x="812" y="370">◷ Step4 · 18 / 24 块</text>
+    </g>
+    <rect x="952" y="280" width="78" height="76" rx="6" fill="#f7f9fc"/>
+    <text x="991" y="303" text-anchor="middle" class="t10 secondary" font-size="10">候选 A</text>
+    <text x="991" y="328" text-anchor="middle" class="t18 bold blue">75%</text>
+    <text x="991" y="347" text-anchor="middle" class="t10 green" font-size="10">主端点正常</text>
+
+    <path d="M1058 292H1090" class="arrow"/>
+    <text x="1074" y="277" text-anchor="middle" class="t10 blue" font-size="10">处理问题</text>
+
+    <!-- 卡片 4 复核中心 -->
+    <text x="1102" y="184" class="t14 semibold primary">复核中心</text>
+    <rect x="1100" y="196" width="300" height="194" rx="9" class="mini shadow"/>
+    <rect x="1100" y="196" width="300" height="24" rx="9 9 0 0" fill="#182842"/>
+    <rect x="1100" y="220" width="44" height="170" fill="#f0f3f8"/>
+    <rect x="1160" y="232" width="220" height="28" rx="5" fill="#f5f7fa"/>
+    <text x="1172" y="250" class="t10 secondary" font-size="10">待复核  3    阻断问题  1    待重看  2</text>
+    <rect x="1160" y="274" width="220" height="36" rx="5" fill="#fff8ed"/>
+    <text x="1172" y="289" class="t10 amber" font-size="10">U11-P0002 · 术语一致性</text>
+    <text x="1172" y="303" class="t10 secondary" font-size="10">负责人：周复核 · 今日到期</text>
+    <rect x="1160" y="320" width="220" height="28" rx="5" fill="#f7f9fc"/>
+    <rect x="1160" y="358" width="220" height="20" rx="5" fill="#f7f9fc"/>
+    <path d="M1172 334h142M1172 369h126" stroke="#c7cfdd" stroke-width="4" stroke-linecap="round"/>
+
+    <path d="M1408 292H1440" class="arrow"/>
+    <text x="1424" y="277" text-anchor="middle" class="t10 blue" font-size="10">生成产物</text>
+
+    <!-- 卡片 5 产物中心 -->
+    <text x="1452" y="184" class="t14 semibold primary">产物中心</text>
+    <rect x="1450" y="196" width="300" height="194" rx="9" class="mini shadow"/>
+    <rect x="1450" y="196" width="300" height="24" rx="9 9 0 0" fill="#182842"/>
+    <rect x="1450" y="220" width="44" height="170" fill="#f0f3f8"/>
+    <rect x="1510" y="232" width="220" height="40" rx="6" fill="#eef8f3"/>
+    <circle cx="1530" cy="252" r="10" fill="#d9f1e5"/><path d="M1525 252l3 3 6-7" fill="none" stroke="#19875d" stroke-width="1.5"/>
+    <text x="1548" y="249" class="t11 green semibold">正式交付 · PASS</text>
+    <text x="1548" y="264" class="t10 secondary" font-size="10">delivery.docx · 指纹已绑定</text>
+    <rect x="1510" y="284" width="220" height="34" rx="6" fill="#f7f9fc"/>
+    <text x="1522" y="305" class="t10 secondary" font-size="10">审核材料.xlsx · manifest.json</text>
+    <rect x="1510" y="330" width="220" height="34" rx="6" fill="#f7f9fc"/>
+    <text x="1522" y="351" class="t10 secondary" font-size="10">中英对照.docx · 阅读用途</text>
+    <text x="1510" y="382" class="t10 muted" font-size="10">批准、版本与产物集合一目了然</text>
+  </g>
+
+  <!-- 02 工作区内部切换 -->
+  <g class="ui">
+    <rect x="28" y="440" width="1744" height="368" rx="14" class="panel"/>
+    <text x="52" y="475" class="t18 bold primary">02 · 工作区内部切换</text>
+    <text x="302" y="475" class="t13 secondary">篇章树、顶部路由和中文源文保持稳定；仅替换目标区域，避免整页刷新和滚动位置丢失。</text>
+    <rect x="1506" y="456" width="238" height="28" rx="14" fill="#eef4ff"/>
+    <text x="1625" y="475" text-anchor="middle" class="t12 blue">局部数据更新 · 120–160ms</text>
+
+    <!-- 状态 A -->
+    <rect x="50" y="500" width="520" height="280" rx="10" fill="#fbfcfe" stroke="#dfe4ed"/>
+    <circle cx="72" cy="526" r="11" fill="#2864dc"/><text x="72" y="530" text-anchor="middle" class="t11" fill="#fff">A</text>
+    <text x="92" y="531" class="t15 semibold primary">默认编辑 · 候选 A</text>
+    <rect x="64" y="546" width="492" height="156" rx="7" class="mini"/>
+    <rect x="64" y="546" width="58" height="156" fill="#f1f4f8"/>
+    <rect x="122" y="546" width="434" height="27" fill="#f8f9fc"/>
+    <rect x="132" y="582" width="192" height="44" rx="4" fill="#f7faff" stroke="#9ab8ed"/>
+    <rect x="334" y="582" width="210" height="44" rx="4" fill="#fff" stroke="#2864dc"/>
+    <path d="M142 596h150M142 608h135M344 596h170M344 608h158" stroke="#afbacb" stroke-width="3" stroke-linecap="round"/>
+    <rect x="132" y="636" width="192" height="42" rx="4" fill="#fafbfc" stroke="#e0e5ee"/>
+    <rect x="334" y="636" width="210" height="42" rx="4" fill="#fff" stroke="#e0e5ee"/>
+    <text x="78" y="722" class="t12 secondary">保留：当前块、编辑焦点、草稿状态</text>
+    <text x="78" y="747" class="t12 blue">行为：点击 B/C 时先保存 A 草稿，再请求目标候选</text>
+    <text x="78" y="768" class="t11 muted">切换失败仍停留在 A，不清空编辑器。</text>
+
+    <path d="M580 630H630" class="arrow"/>
+    <text x="605" y="612" text-anchor="middle" class="t11 blue">比较候选</text>
+
+    <!-- 状态 B -->
+    <rect x="640" y="500" width="520" height="280" rx="10" fill="#fbfcfe" stroke="#dfe4ed"/>
+    <circle cx="662" cy="526" r="11" fill="#2864dc"/><text x="662" y="530" text-anchor="middle" class="t11" fill="#fff">B</text>
+    <text x="682" y="531" class="t15 semibold primary">候选比较 · A / B / C</text>
+    <rect x="654" y="546" width="492" height="156" rx="7" class="mini"/>
+    <rect x="654" y="546" width="492" height="29" fill="#f8f9fc"/>
+    <text x="670" y="565" class="t10 secondary" font-size="10">同一中文块</text>
+    <rect x="666" y="586" width="148" height="38" rx="4" fill="#eef4ff" stroke="#7ca2eb"/>
+    <rect x="824" y="586" width="148" height="38" rx="4" fill="#fff" stroke="#dfe4ed"/>
+    <rect x="982" y="586" width="148" height="38" rx="4" fill="#fff" stroke="#dfe4ed"/>
+    <text x="740" y="610" text-anchor="middle" class="t11 blue semibold">A · 已选定</text>
+    <text x="898" y="610" text-anchor="middle" class="t11 secondary">B · 次佳</text>
+    <text x="1056" y="610" text-anchor="middle" class="t11 secondary">C · 红线 1</text>
+    <path d="M678 644h120M836 644h120M994 644h120M678 658h112M836 658h116M994 658h105" stroke="#bcc6d5" stroke-width="4" stroke-linecap="round"/>
+    <rect x="974" y="670" width="156" height="22" rx="5" fill="#fff2df"/>
+    <text x="1052" y="685" text-anchor="middle" class="t10 amber" font-size="10">排名不等于质量结论</text>
+    <text x="668" y="722" class="t12 secondary">保留：中文块位置与比较上下文</text>
+    <text x="668" y="747" class="t12 blue">行为：查看候选不改变采用稿，显式选定才写命令</text>
+    <text x="668" y="768" class="t11 muted">默认单元级选定，并记录选择理由。</text>
+
+    <path d="M1170 630H1220" class="arrow"/>
+    <text x="1195" y="612" text-anchor="middle" class="t11 blue">查看版本</text>
+
+    <!-- 状态 C -->
+    <rect x="1230" y="500" width="520" height="280" rx="10" fill="#fbfcfe" stroke="#dfe4ed"/>
+    <circle cx="1252" cy="526" r="11" fill="#2864dc"/><text x="1252" y="530" text-anchor="middle" class="t11" fill="#fff">C</text>
+    <text x="1272" y="531" class="t15 semibold primary">版本差异 · v6 → v7</text>
+    <rect x="1244" y="546" width="492" height="156" rx="7" class="mini"/>
+    <rect x="1244" y="546" width="492" height="29" fill="#f8f9fc"/>
+    <rect x="1258" y="586" width="224" height="88" rx="5" fill="#fafbfc" stroke="#e0e5ee"/>
+    <rect x="1498" y="586" width="224" height="88" rx="5" fill="#fff" stroke="#e0e5ee"/>
+    <text x="1270" y="605" class="t10 secondary" font-size="10">v6 · Step4 AI 修订</text>
+    <text x="1510" y="605" class="t10 secondary" font-size="10">v7 · 人工版本</text>
+    <text x="1270" y="634" class="t12 red">… any true benefit.</text>
+    <rect x="1506" y="617" width="174" height="25" rx="4" fill="#e8f7f0"/>
+    <text x="1514" y="635" class="t12 green">… genuine benefit.</text>
+    <text x="1270" y="660" class="t11 muted">历史只读，不直接覆盖现稿</text>
+    <text x="1510" y="660" class="t11 blue">恢复 = 创建新草稿</text>
+    <text x="1258" y="722" class="t12 secondary">保留：当前采用版本与审计历史</text>
+    <text x="1258" y="747" class="t12 blue">行为：差异在目标区展开，返回后恢复原滚动锚点</text>
+    <text x="1258" y="768" class="t11 muted">旧意见绑定旧 output_version，并标记待重看。</text>
+  </g>
+
+  <!-- 03 覆盖层和反馈 -->
+  <g class="ui">
+    <rect x="28" y="830" width="1744" height="310" rx="14" class="panel"/>
+    <text x="52" y="865" class="t18 bold primary">03 · 抽屉、弹窗与状态反馈</text>
+    <text x="350" y="865" class="t13 secondary">轻量详情使用抽屉；必须决策的冲突使用模态框；后台完成使用非阻断通知。</text>
+
+    <!-- 抽屉 -->
+    <rect x="50" y="890" width="520" height="220" rx="10" fill="#fbfcfe" stroke="#dfe4ed"/>
+    <text x="68" y="918" class="t14 semibold primary">右侧详情抽屉</text>
+    <rect x="66" y="934" width="488" height="102" rx="7" class="mini"/>
+    <rect x="66" y="934" width="316" height="102" fill="#f5f7fa"/>
+    <path d="M84 956h130M84 972h180M84 988h155M216 956h130M216 972h125" stroke="#bec8d7" stroke-width="4" stroke-linecap="round"/>
+    <rect x="382" y="934" width="172" height="102" fill="#fff" stroke="#b8c8e2"/>
+    <rect x="382" y="934" width="4" height="102" fill="#2864dc"/>
+    <text x="398" y="956" class="t11 blue semibold">AI 与人工意见</text>
+    <rect x="398" y="968" width="138" height="24" rx="4" fill="#fff7e9"/>
+    <text x="398" y="1010" class="t10 secondary" font-size="10">意见 · 问题 · 句组 · 版本</text>
+    <path d="M370 985H386" class="arrow"/>
+    <text x="68" y="1063" class="t12 blue">右侧滑入 200ms · Esc 关闭 · 背景可继续滚动</text>
+    <text x="68" y="1087" class="t11 secondary">宽屏固定抽屉；窄屏覆盖显示。关闭后保留原块和编辑焦点。</text>
+
+    <!-- 冲突弹窗 -->
+    <rect x="640" y="890" width="520" height="220" rx="10" fill="#fbfcfe" stroke="#dfe4ed"/>
+    <text x="658" y="918" class="t14 semibold primary">版本冲突模态框</text>
+    <rect x="656" y="934" width="488" height="102" rx="7" fill="#e9edf3"/>
+    <rect x="710" y="940" width="380" height="90" rx="8" fill="#fff" stroke="#d9a3a8" class="shadow"/>
+    <circle cx="732" cy="961" r="9" fill="#fdecef"/><text x="732" y="965" text-anchor="middle" class="t12 red">!</text>
+    <text x="750" y="965" class="t12 red semibold">服务端已有新版本</text>
+    <rect x="724" y="977" width="158" height="22" rx="4" fill="#f7f9fc"/>
+    <rect x="896" y="977" width="178" height="22" rx="4" fill="#f7f9fc"/>
+    <rect x="950" y="1005" width="124" height="18" rx="4" fill="#2864dc"/>
+    <text x="1012" y="1018" text-anchor="middle" font-size="9" fill="#fff">打开三方差异</text>
+    <text x="658" y="1063" class="t12 blue">阻止误点 · 必须显式选择 · 不采用最后写入者覆盖</text>
+    <text x="658" y="1087" class="t11 secondary">展示基线、服务端版本与我的草稿；选择后生成新草稿或新版本。</text>
+
+    <!-- 导出与通知 -->
+    <rect x="1230" y="890" width="520" height="220" rx="10" fill="#fbfcfe" stroke="#dfe4ed"/>
+    <text x="1248" y="918" class="t14 semibold primary">后台任务与导出反馈</text>
+    <rect x="1246" y="934" width="488" height="102" rx="7" class="mini"/>
+    <rect x="1262" y="950" width="250" height="12" rx="6" fill="#e7ebf2"/>
+    <rect x="1262" y="950" width="250" height="12" rx="6" fill="#25a675"/>
+    <text x="1262" y="986" class="t11 green">发布检查 PASS · 产物已生成</text>
+    <rect x="1430" y="946" width="288" height="74" rx="8" fill="#17233b" class="shadow"/>
+    <circle cx="1452" cy="968" r="9" fill="#25a675"/>
+    <path d="M1448 968l3 3 5-6" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <text x="1470" y="971" class="t12" fill="#fff">delivery.docx 已就绪</text>
+    <text x="1470" y="994" class="t11" fill="#b8c5d9">查看产物</text>
+    <text x="1650" y="994" class="t11" fill="#8fb2f4">下载</text>
+    <text x="1248" y="1063" class="t12 blue">Toast 非阻断 · SSE 实时通知 · 断线后拉取当前快照</text>
+    <text x="1248" y="1087" class="t11 secondary">若文本随后变化，产物中心与通知同步显示“批准已失效”。</text>
+  </g>
+
+  <!-- 底部交互规则 -->
+  <g class="ui">
+    <rect x="28" y="1162" width="1744" height="90" rx="14" fill="#17233b"/>
+    <text x="52" y="1191" class="t13 semibold" fill="#aebbd0">交互原则</text>
+    <circle cx="58" cy="1220" r="4" fill="#6f9cff"/>
+    <text x="72" y="1225" class="t13" fill="#ffffff">一级页面才整页切换</text>
+    <circle cx="390" cy="1220" r="4" fill="#6f9cff"/>
+    <text x="404" y="1225" class="t13" fill="#ffffff">候选与版本只局部替换</text>
+    <circle cx="810" cy="1220" r="4" fill="#6f9cff"/>
+    <text x="824" y="1225" class="t13" fill="#ffffff">切换前保存草稿，失败不空屏</text>
+    <circle cx="1240" cy="1220" r="4" fill="#6f9cff"/>
+    <text x="1254" y="1225" class="t13" fill="#ffffff">始终恢复篇章、筛选与滚动锚点</text>
+    <text x="1744" y="1191" text-anchor="end" class="t11" fill="#7f91af">页面切换效果说明 · 1800 × 1280 · 2026-11-27</text>
+  </g>
+</svg>

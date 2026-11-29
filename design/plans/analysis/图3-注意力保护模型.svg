@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1050" viewBox="0 0 1700 1050" role="img" aria-labelledby="t d" xml:lang="zh-CN" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+<title id="t">图 3 · 注意力保护：判断单元与打断阶梯</title>
+<desc id="d">左侧是三圈判断单元，越靠外越安静；右侧是五级打断阶梯，强度递增、使用递减。每一级都标了取自哪张原型。</desc>
+<defs><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="1700" height="1050" fill="#ffffff"/>
+<text x="48.0" y="62.0" font-size="28" font-weight="700" fill="#1f2937" text-anchor="start">图 3 · 注意力保护：判断单元与打断阶梯</text>
+<text x="48.0" y="95.8" font-size="15" font-weight="400" fill="#64748b" text-anchor="start">聚焦 = 眼前恰好是做下一个判断所需的东西。保护 = 判断从形成到落地，不被挪走、不被打断、不被悄悄作废。</text>
+<rect x="40.0" y="140.0" width="760.0" height="840.0" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="64.0" y="178.0" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">判断单元 · 越靠外越安静</text>
+<rect x="72.0" y="190.0" width="696.0" height="430.0" rx="16" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="92.0" y="220.0" font-size="14" font-weight="700" fill="#64748b" text-anchor="start">第三圈 · 系统与后台 —— 安静地做，做完轻声说</text>
+<rect x="92.0" y="560.0" width="80.0" height="30.0" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="132.0" y="579.9" font-size="13.5" font-weight="500" fill="#64748b" text-anchor="middle">自动保存</text>
+<rect x="180.0" y="560.0" width="80.0" height="30.0" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="220.0" y="579.9" font-size="13.5" font-weight="500" fill="#64748b" text-anchor="middle">落稿作业</text>
+<rect x="268.0" y="560.0" width="53.0" height="30.0" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="294.5" y="579.9" font-size="13.5" font-weight="500" fill="#64748b" text-anchor="middle">体检</text>
+<rect x="329.0" y="560.0" width="53.0" height="30.0" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="355.5" y="579.9" font-size="13.5" font-weight="500" fill="#64748b" text-anchor="middle">门禁</text>
+<rect x="390.0" y="560.0" width="53.0" height="30.0" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="416.5" y="579.9" font-size="13.5" font-weight="500" fill="#64748b" text-anchor="middle">导出</text>
+<rect x="451.0" y="560.0" width="107.0" height="30.0" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="504.5" y="579.9" font-size="13.5" font-weight="500" fill="#64748b" text-anchor="middle">上游变更监视</text>
+<rect x="152.0" y="250.0" width="536.0" height="280.0" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+<text x="172.0" y="280.0" font-size="14" font-weight="700" fill="#0f766e" text-anchor="start">第二圈 · 按需上下文 —— 点了才来，Esc 即走</text>
+<rect x="172.0" y="470.0" width="80.0" height="30.0" rx="8" fill="#fff" stroke="#99f6e4" stroke-width="1"/>
+<text x="212.0" y="489.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">句组联动</text>
+<rect x="260.0" y="470.0" width="95.1" height="30.0" rx="8" fill="#fff" stroke="#99f6e4" stroke-width="1"/>
+<text x="307.6" y="489.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">审前 / 审后</text>
+<rect x="363.1" y="470.0" width="120.5" height="30.0" rx="8" fill="#fff" stroke="#99f6e4" stroke-width="1"/>
+<text x="423.4" y="489.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">术语与规定译法</text>
+<rect x="491.6" y="470.0" width="80.0" height="30.0" rx="8" fill="#fff" stroke="#99f6e4" stroke-width="1"/>
+<text x="531.6" y="489.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">版本差异</text>
+<rect x="579.6" y="470.0" width="66.5" height="30.0" rx="8" fill="#fff" stroke="#99f6e4" stroke-width="1"/>
+<text x="612.9" y="489.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">前后段</text>
+<rect x="172.0" y="508.0" width="80.0" height="30.0" rx="8" fill="#fff" stroke="#99f6e4" stroke-width="1"/>
+<text x="212.0" y="527.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">批注线程</text>
+<rect x="236.0" y="304.0" width="368.0" height="150.0" rx="16" fill="#fffbeb" stroke="#fde68a" stroke-width="1.4"/>
+<text x="420.0" y="336.0" font-size="15.5" font-weight="700" fill="#b45309" text-anchor="middle">第一圈 · 当前段（常驻）</text>
+<text x="420.0" y="384.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">中文原文（只读）  ｜  英文当前稿</text>
+<text x="420.0" y="420.0" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">＋ 本段待决事项（意见、术语、批注）</text>
+<text x="92.0" y="652.0" font-size="15.5" font-weight="700" fill="#1f2937" text-anchor="start">三条判据</text>
+<text x="92.0" y="692.0" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">相关性</text>
+<text x="160.0" y="686.4" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start">信息量随未决问题数增长，不随段落总数增长。已确认的段折叠成一行。</text>
+<text x="92.0" y="724.5" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">稳定性</text>
+<text x="160.0" y="718.9" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start">保存、刷新、折叠、后台完成，都不得移动读者正在看的位置；失效必须说明原因。</text>
+<text x="92.0" y="756.9" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">主动性</text>
+<text x="160.0" y="751.4" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start">AI 与后台只能提案和作废，不能落笔和放行。文字与状态的每次推进都由人发起。</text>
+<line x1="92.0" y1="771.4" x2="748.0" y2="771.4" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="92.0" y="803.4" font-size="15.5" font-weight="700" fill="#1f2937" text-anchor="start">试点期要量的四件事</text>
+<text x="92.0" y="827.4" font-size="13" font-weight="400" fill="#64748b" text-anchor="start">首屏里正文对照区占多少面积；从停在一段到给出结论用几次动作；读者没有预期的滚动位移有几次；没有被解释</text>
+<text x="92.0" y="847.9" font-size="13" font-weight="400" fill="#64748b" text-anchor="start">的状态失效有几次。gemini 方案把「主舞台不低于 60%」写成了原则；五张原型按同一口径量是 42%–55%。</text>
+<rect x="830.0" y="140.0" width="830.0" height="840.0" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="854.0" y="178.0" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">打断阶梯 · 强度递增，使用递减</text>
+<text x="1636.0" y="178.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">每一级都取自五张原型里已有的做法</text>
+<text x="856.0" y="206.0" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">级别与场合</text>
+<text x="1040.0" y="206.0" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">强度</text>
+<text x="1136.0" y="206.0" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">频率</text>
+<text x="1256.0" y="206.0" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">打断什么、怎么做</text>
+<rect x="850.0" y="222.0" width="790.0" height="116.0" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="866.0" y="250.0" font-size="15.5" font-weight="700" fill="#1f2937" text-anchor="start">① 行内标注</text>
+<text x="866.0" y="275.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">始终在场，不打断</text>
+<text x="866.0" y="304.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">glm 图例 · opus 术语波浪线</text>
+<text x="866.0" y="322.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">gemini 按 V6 层级配色的下划线</text>
+<rect x="1040.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1136.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1060.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1156.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1080.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1176.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1100.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1196.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1120.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1216.0" y="242.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="1077.0" y="284.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">低 → 高</text>
+<text x="1173.0" y="284.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">高 → 低</text>
+<text x="1256.0" y="260.0" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">波浪线、下划线、意见角标；悬停即解释</text>
+<rect x="850.0" y="348.0" width="790.0" height="116.0" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="866.0" y="376.0" font-size="15.5" font-weight="700" fill="#1f2937" text-anchor="start">② 段内展开</text>
+<text x="866.0" y="401.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">点开，原位，不跳走</text>
+<text x="866.0" y="430.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">glm 句级展开 · opus 段内操作条</text>
+<text x="866.0" y="448.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">gemini 被拦补丁一键展开救援</text>
+<rect x="1040.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1136.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1060.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1156.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1080.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1176.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1100.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1196.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1120.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1216.0" y="368.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1077.0" y="410.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">低 → 高</text>
+<text x="1173.0" y="410.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">高 → 低</text>
+<text x="1256.0" y="386.0" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">句级对照表、意见卡、段内操作条</text>
+<rect x="850.0" y="474.0" width="790.0" height="116.0" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="866.0" y="502.0" font-size="15.5" font-weight="700" fill="#1f2937" text-anchor="start">③ 侧边抽屉</text>
+<text x="866.0" y="527.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">点开，Esc 关，背景可滚</text>
+<text x="866.0" y="556.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">kimi 块详情 · opus 详情抽屉</text>
+<text x="866.0" y="574.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">gemini Inspector，点词句才唤醒</text>
+<rect x="1040.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1136.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1060.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1156.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1080.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1176.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1100.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1196.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1120.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1216.0" y="494.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1077.0" y="536.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">低 → 高</text>
+<text x="1173.0" y="536.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">高 → 低</text>
+<text x="1256.0" y="512.0" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">术语、版本历史、笔记</text>
+<rect x="850.0" y="600.0" width="790.0" height="116.0" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="866.0" y="628.0" font-size="15.5" font-weight="700" fill="#1f2937" text-anchor="start">④ 非阻断通知</text>
+<text x="866.0" y="653.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">后台做完才响</text>
+<text x="866.0" y="682.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">kimi Toast · opus「可继续审其他段」</text>
+<text x="866.0" y="700.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">gemini 作业进度与日志走 SSE</text>
+<rect x="1040.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1136.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1060.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1156.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1080.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1176.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1100.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1196.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1120.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1216.0" y="620.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1077.0" y="662.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">低 → 高</text>
+<text x="1173.0" y="662.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">高 → 低</text>
+<text x="1256.0" y="638.0" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">产物就绪；作业进度原地显示</text>
+<rect x="850.0" y="726.0" width="790.0" height="116.0" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="866.0" y="754.0" font-size="15.5" font-weight="700" fill="#1f2937" text-anchor="start">⑤ 模态框</text>
+<text x="866.0" y="779.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">只在冲突与不可逆处</text>
+<text x="866.0" y="808.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">kimi 冲突模态框 · glm 落稿向导</text>
+<text x="866.0" y="826.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">gemini 外部改动冲突的三方 Diff 弹窗</text>
+<rect x="1040.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1136.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<rect x="1060.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1156.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1080.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1176.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1100.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1196.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1120.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<rect x="1216.0" y="746.0" width="15.0" height="15.0" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1077.0" y="788.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">低 → 高</text>
+<text x="1173.0" y="788.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">高 → 低</text>
+<text x="1256.0" y="764.0" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">版本冲突三方对比；核定落稿确认</text>
+<rect x="850.0" y="858.0" width="790.0" height="104.0" rx="12" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="870.0" y="890.0" font-size="14" font-weight="700" fill="#b45309" text-anchor="start">检验法</text>
+<text x="870.0" y="912.4" font-size="13.5" font-weight="600" fill="#1f2937" text-anchor="start">屏幕上任何一个常驻元素，先问它服务于当前这一段的判断吗？不服务的降一级——从常驻降为按需，从按需降为通知。</text>
+<line x1="48.0" y1="996.0" x2="1652.0" y2="996.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="1020.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">左侧三圈回答「眼前该有什么」，右侧五级回答「什么时候可以打断」。两条合起来，才是对注意力的聚焦与保护。· 2026-11-27</text>
+</svg>

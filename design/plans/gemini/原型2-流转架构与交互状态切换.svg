@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1140" width="1680" height="1140">
+<defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+      </marker>
+      <filter id="card" x="-3%" y="-3%" width="106%" height="108%">
+        <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+      </filter>
+    </defs>
+<rect x="0" y="0" width="1680" height="1140" rx="0" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1680" height="44" rx="0" fill="#0F172A"/>
+<text x="24" y="27" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#F8FAFC" text-anchor="start">原型 ② · 系统架构边界、四视图交互流转与证据门禁闭环（零直接覆盖 · 双轨适配 · 同源交付）</text>
+<rect x="1444" y="10" width="212" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+<text x="1550.0" y="25.85" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="middle">架构原则：一核 · 三层 · 两边界</text>
+<text x="28" y="84" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">一、技术架构总览（浏览器表现层 ↔ FastAPI 应用服务层 ↔ Engine Gateway 唯一接缝 ↔ 20260623 基础设施）</text>
+<rect x="24" y="98" width="1632" height="286" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<g filter="url(#card)"><rect x="44" y="118" width="356" height="246" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/></g>
+<rect x="44" y="118" width="356" height="36" rx="10" fill="#3B82F6"/>
+<rect x="44" y="142" width="356" height="12" rx="0" fill="#3B82F6"/>
+<text x="58" y="141" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">1. 网页表现层（React 19 + TS）</text>
+<text x="58" y="176" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 左中右英虚拟滚动工作区（TanStack Virtual）</text>
+<text x="58" y="203" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 句组联动编辑器（S 源句 ↔ E 译句半开区间）</text>
+<text x="58" y="230" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 本地零成本实时体检（术语/we/平庸词/&lt;u&gt;）</text>
+<text x="58" y="257" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 按需 Inspector（AI 意见/三候选/PDF.js 原件）</text>
+<text x="58" y="284" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 离线草稿 IndexedDB 兜底 + 键盘流驱动</text>
+<rect x="54" y="330" width="336" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1" opacity="0.9"/>
+<text x="222.0" y="346" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">只与本地 FastAPI 通信（HTTP + SSE）</text>
+<g filter="url(#card)"><rect x="444" y="118" width="366" height="246" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/></g>
+<rect x="444" y="118" width="366" height="36" rx="10" fill="#16A34A"/>
+<rect x="444" y="142" width="366" height="12" rx="0" fill="#16A34A"/>
+<text x="458" y="141" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">2. 应用服务层（FastAPI + SQLite WAL）</text>
+<text x="458" y="176" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 读投影索引器：扫描台账/批次建立 FTS5 索引</text>
+<text x="458" y="203" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 草稿与乐观锁：绑定 block_id + output_version</text>
+<text x="458" y="230" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 三方冲突检测：落盘前重算磁盘 SHA-256</text>
+<text x="458" y="257" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 作业队列 + SSE：推送补译/刷新/导出进度</text>
+<text x="458" y="284" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 双向 Excel 适配：校验 loc_key &amp; row_check</text>
+<rect x="454" y="330" width="346" height="24" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1" opacity="0.9"/>
+<text x="627.0" y="346" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">SQLite 仅作草稿与加速缓存，绝不取代 SSOT</text>
+<g filter="url(#card)"><rect x="854" y="118" width="376" height="246" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/></g>
+<rect x="854" y="118" width="376" height="36" rx="10" fill="#D97706"/>
+<rect x="854" y="142" width="376" height="12" rx="0" fill="#D97706"/>
+<text x="868" y="141" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">3. Engine Gateway（唯一跨边界接缝）</text>
+<text x="868" y="176" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• Dual Adapter：LedgerAdapter + LegacyAdapter</text>
+<text x="868" y="203" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 统一领域模型：CanonicalUnit / Block / E-Span</text>
+<text x="868" y="230" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 白名单命令执行器：隔离 subprocess 防串书</text>
+<text x="868" y="257" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 环境变量清洗：剔除 ANTHROPIC_*，显式注参</text>
+<text x="868" y="284" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 端点防呆锁：默认 --test，正式端点二次确认</text>
+<rect x="864" y="330" width="356" height="24" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1" opacity="0.9"/>
+<text x="1042.0" y="346" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">隔离 book_config 全局状态；修补 BUG-371~376</text>
+<g filter="url(#card)"><rect x="1274" y="118" width="362" height="246" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/></g>
+<rect x="1274" y="118" width="362" height="36" rx="10" fill="#7C3AED"/>
+<rect x="1274" y="142" width="362" height="12" rx="0" fill="#7C3AED"/>
+<text x="1288" y="141" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">4. 20260623 基础设施资产（SSOT）</text>
+<text x="1288" y="176" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 1-待译文章/（权威原件：绝对只读红线）</text>
+<text x="1288" y="203" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 2-翻译规范/ &amp; 4-中间处理/（术语255+V6）</text>
+<text x="1288" y="230" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 源段台账：structure.rN / events.jsonl</text>
+<text x="1288" y="257" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 写盘命令：manual_revision / ledger_cli / run</text>
+<text x="1288" y="284" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="400" fill="#1E293B" text-anchor="start">• 发布闸门：delivery_format_check / release_gate</text>
+<rect x="1284" y="330" width="342" height="24" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1" opacity="0.9"/>
+<text x="1455.0" y="346" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">产物容器隔离：test→6-测试 / prod→7-成果输出</text>
+<line x1="400" y1="240" x2="442" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<line x1="810" y1="240" x2="852" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<line x1="1230" y1="240" x2="1272" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<text x="28" y="426" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">二、网页端四大核心视图切换与交互说明（按任务阶段切换，不把所有功能堆进同一屏）</text>
+<g filter="url(#card)"><rect x="24" y="442" width="390" height="312" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/></g>
+<rect x="24" y="442" width="390" height="38" rx="10" fill="#2563EB"/>
+<rect x="24" y="468" width="390" height="12" rx="0" fill="#2563EB"/>
+<text x="38" y="466" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start">视图 1：精审对照主工作区（日常 80% 停留）</text>
+<rect x="36" y="496" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="46" y="515" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">左中文 · 右英文主舞台</text>
+<text x="46" y="534" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">固定 44:56 比例（可拖拽），块顶对齐，句组联动高亮</text>
+<rect x="36" y="550" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="46" y="569" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">AI 意见内联下划线</text>
+<text x="46" y="588" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">按 V6 层级配色；点词直达右侧意见卡片</text>
+<rect x="36" y="604" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="46" y="623" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">被拦补丁救援流</text>
+<text x="46" y="642" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">guard_rejected 一键展开原始补丁与拦截原因</text>
+<rect x="36" y="658" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="46" y="677" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">发现漏译/错段</text>
+<text x="46" y="696" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">点击「开返工任务」或触发局部 --select 补译</text>
+<rect x="36" y="722" width="366" height="22" rx="4" fill="#F1F5F9"/>
+<text x="219.0" y="737" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="600" fill="#2563EB" text-anchor="middle">触发切换：点击顶栏「三候选」或「核定落稿」</text>
+<g filter="url(#card)"><rect x="438" y="442" width="390" height="312" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/></g>
+<rect x="438" y="442" width="390" height="38" rx="10" fill="#0891B2"/>
+<rect x="438" y="468" width="390" height="12" rx="0" fill="#0891B2"/>
+<text x="452" y="466" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start">视图 2：三候选 A/B/C 横向整章对比</text>
+<rect x="450" y="496" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="460" y="515" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">整章量化评分卡</text>
+<text x="460" y="534" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">展示总分、1.1.1/1.1.3 红线计数、step2 修订数、人工校准</text>
+<rect x="450" y="550" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="460" y="569" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">红线自动降档标示</text>
+<text x="460" y="588" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">红线未清零候选自动标灰「不得入最佳」</text>
+<rect x="450" y="604" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="460" y="623" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">逐块三列对照</text>
+<text x="460" y="642" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">左侧中文固定，右侧横向展开 A / B / C 译文与差异高亮</text>
+<rect x="450" y="658" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="460" y="677" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">整章选定 + 句法借鉴</text>
+<text x="460" y="696" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">选定整章候选（写 select_candidate）；可一键复制他路优句入草稿</text>
+<rect x="450" y="722" width="366" height="22" rx="4" fill="#F1F5F9"/>
+<text x="633.0" y="737" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="600" fill="#0891B2" text-anchor="middle">核心规则：整章定稿保文风，允许人工借鉴改写</text>
+<g filter="url(#card)"><rect x="852" y="442" width="390" height="312" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/></g>
+<rect x="852" y="442" width="390" height="38" rx="10" fill="#D97706"/>
+<rect x="852" y="468" width="390" height="12" rx="0" fill="#D97706"/>
+<text x="866" y="466" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start">视图 3：核定落稿向导（替代手工填 JSON）</text>
+<rect x="864" y="496" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="874" y="515" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">步骤 1 · 变更汇总 Diff</text>
+<text x="874" y="534" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">只列出本轮改动块与未确认块，标题+正文逐块预览</text>
+<rect x="864" y="550" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="874" y="569" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">步骤 2 · 冲突与指纹体检</text>
+<text x="874" y="588" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">重算磁盘 SHA-256，若被外部改动立即弹三方合并</text>
+<rect x="864" y="604" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="874" y="623" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">步骤 3 · 填写核定人/依据</text>
+<text x="874" y="642" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">录入 reviewer 与 basis，自动构造核定清单</text>
+<rect x="864" y="658" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="874" y="677" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">步骤 4 · 受控落盘与刷新</text>
+<text x="874" y="696" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">调 manual_revision apply+refresh 或 ledger review</text>
+<rect x="864" y="722" width="366" height="22" rx="4" fill="#F1F5F9"/>
+<text x="1047.0" y="737" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="600" fill="#D97706" text-anchor="middle">安全承诺：中途失败按 eid 事务回滚，不留脏证书</text>
+<g filter="url(#card)"><rect x="1266" y="442" width="390" height="312" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/></g>
+<rect x="1266" y="442" width="390" height="38" rx="10" fill="#059669"/>
+<rect x="1266" y="468" width="390" height="12" rx="0" fill="#059669"/>
+<text x="1280" y="466" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start">视图 4：发布门禁与正式交付面板</text>
+<rect x="1278" y="496" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1288" y="515" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">前置门禁矩阵</text>
+<text x="1288" y="534" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">四项绿灯：单元齐全 / 阻断清零 / 形式检查 / 采用链有效</text>
+<rect x="1278" y="550" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1288" y="569" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">WARN 显式处置</text>
+<text x="1288" y="588" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">所有 WARN（术语/人称/覆盖率）须逐条确认接受理由</text>
+<rect x="1278" y="604" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1288" y="623" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">责任人签收 Approve</text>
+<text x="1288" y="642" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">调用 release_gate approve 绑定当前精确文件 SHA-256</text>
+<rect x="1278" y="658" width="366" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1288" y="677" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">单文件导出正式 Word</text>
+<text x="1288" y="696" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">只对批准清单内唯一选定稿调 md2docx.py 导出并校验</text>
+<rect x="1278" y="722" width="366" height="22" rx="4" fill="#F1F5F9"/>
+<text x="1461.0" y="737" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="600" fill="#059669" text-anchor="middle">绝对禁令：门禁有 FAIL 置灰导出按钮，严禁绕过</text>
+<line x1="414" y1="596" x2="436" y2="596" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="828" y1="596" x2="850" y2="596" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="1242" y1="596" x2="1264" y2="596" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="28" y="808" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">三、块级状态流转与证据绑定链路（彻底分离“编辑草稿 / 核定生效 / 批准交付”三层语义）</text>
+<rect x="24" y="822" width="1632" height="294" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<g filter="url(#card)"><rect x="54" y="862" width="206" height="98" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/></g>
+<text x="157.0" y="887" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">① AI 修订稿就绪</text>
+<text x="157.0" y="909" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">step4 accepted / generated</text>
+<text x="157.0" y="927" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">带 V6 意见与 E 快照</text>
+<text x="157.0" y="948" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">不可对外交付</text>
+<g filter="url(#card)"><rect x="312" y="862" width="214" height="98" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/></g>
+<text x="419.0" y="887" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">② Web 人工草稿 (Draft)</text>
+<text x="419.0" y="909" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">落本地 SQLite 草稿表</text>
+<text x="419.0" y="927" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">绑定 block_id + ov</text>
+<text x="419.0" y="948" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">不触碰磁盘原始稿</text>
+<g filter="url(#card)"><rect x="578" y="862" width="226" height="98" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/></g>
+<text x="691.0" y="887" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">③ 核定落盘 (Applied)</text>
+<text x="691.0" y="909" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">manual_revision apply /</text>
+<text x="691.0" y="927" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">ledger human_review 事件</text>
+<text x="691.0" y="948" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">重签证书 · 生成新 ov</text>
+<g filter="url(#card)"><rect x="856" y="862" width="226" height="98" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/></g>
+<text x="969.0" y="887" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">④ 离线同源刷新 (Refreshed)</text>
+<text x="969.0" y="909" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">离线 refresh + batch commit</text>
+<text x="969.0" y="927" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">合订 MD/DOCX 同源校验</text>
+<text x="969.0" y="948" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="700" fill="#7C3AED" text-anchor="middle">清零阻断 + 形式检查</text>
+<g filter="url(#card)"><rect x="1134" y="862" width="222" height="98" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/></g>
+<text x="1245.0" y="887" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">⑤ 发布批准 (Approved)</text>
+<text x="1245.0" y="909" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">release_gate approve</text>
+<text x="1245.0" y="927" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">绑定精确文件 SHA-256</text>
+<text x="1245.0" y="948" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">责任人 + 依据不可改</text>
+<g filter="url(#card)"><rect x="1408" y="862" width="216" height="98" rx="10" fill="#065F46" stroke="#065F46" stroke-width="1.8"/></g>
+<text x="1516.0" y="887" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">⑥ 正式交付 Word</text>
+<text x="1516.0" y="909" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#D1FAE5" text-anchor="middle">md2docx.py 单文件导出</text>
+<text x="1516.0" y="927" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#D1FAE5" text-anchor="middle">核对批准指纹一致后生成</text>
+<text x="1516.0" y="948" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="10" font-weight="700" fill="#6EE7B7" text-anchor="middle">✓ 可对外正式交付</text>
+<line x1="260" y1="911" x2="310" y2="911" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<line x1="526" y1="911" x2="576" y2="911" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<line x1="804" y1="911" x2="854" y2="911" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<line x1="1082" y1="911" x2="1132" y2="911" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<line x1="1356" y1="911" x2="1406" y2="911" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="54" y="992" width="472" height="102" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="70" y="1016" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#B91C1C" text-anchor="start">异常分支 A · 发现漏译 / 错段 / 补丁被拦（触发局部返工）</text>
+<text x="70" y="1038" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">1. Web 登记 issue_open + task_open（supplement / retry_revision / retranslate）</text>
+<text x="70" y="1058" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">2. 调用 run.py --select ids=…（默认 --test 隔离台账；正式端点须二次授权）</text>
+<text x="70" y="1078" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">3. 新产物经 reverify + resolve 结案后回到①；旧意见自动标「待重看」不误挂</text>
+<rect x="560" y="992" width="522" height="102" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="576" y="1016" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#C2410C" text-anchor="start">异常分支 B · 外部 CLI 并发改动或源稿修订（乐观锁防覆盖）</text>
+<text x="576" y="1038" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">1. 落盘前校验磁盘 file_sha256 与 output_version，不匹配立即拦截并弹出三方 Diff</text>
+<text x="576" y="1058" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">2. 若源稿升版（rN→rN+1），旧草稿不强制覆盖；按 diff 分类提示 punct_edit / edited</text>
+<text x="576" y="1078" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">3. 若在⑤批准后修改任何正文，发布批准.json 指纹自动失效，强制退回③重新走门禁</text>
+<rect x="1116" y="992" width="508" height="102" rx="8" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.2"/>
+<text x="1132" y="1016" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700" fill="#0369A1" text-anchor="start">兼容分支 C · 既有 Excel / 外部审校 Word 双向互通</text>
+<text x="1132" y="1038" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">1. 导入义工填回的 20 列 Excel：逐行验 loc_key &amp; row_check，错配行拒收并出报告</text>
+<text x="1132" y="1058" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">2. 导入外部修订 Word：调用 docx_edited_to_md.py 抽取最终态与批注进草稿比对</text>
+<text x="1132" y="1078" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">3. 随时导出只读预览（左中右英对照 Word / 10或20列审核表），清晰标明“非交付稿”</text>
+<line x1="418" y1="960" x2="418" y2="990" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+<line x1="690" y1="960" x2="690" y2="990" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<line x1="1245" y1="960" x2="1245" y2="990" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+</svg>

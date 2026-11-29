@@ -1,0 +1,540 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1700" viewBox="0 0 1800 1700">
+<title>原型2 页面切换与交互状态说明 · 网页版中英对照翻译编辑工具（单人版 V1）</title>
+<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.18"/></filter><filter id="sh2" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.14"/></filter><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa" stop-opacity="0"/><stop offset="1" stop-color="#f4f6fa" stop-opacity="1"/></linearGradient><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="arwB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arwR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="arwP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="arwG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect x="0.0" y="0.0" width="1800.0" height="1700.0" fill="#f4f6fa"/>
+<text x="40.0" y="44.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="24" fill="#1f2937" font-weight="bold">原型 ②  页面切换与交互状态说明 · 单人版 V1</text>
+<text x="40.0" y="70.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#6b7280">A 为一级页面之间的切换；B 为对照工作区内不跳页的状态切换；C 为段落状态机；D 为《快乐之源》首批任务规划（假设数据）与后续协作版预留。</text>
+<text x="40.0" y="112.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#1f2937" font-weight="bold">A. 页面地图（一级页面切换）</text>
+<rect x="40.0" y="132.0" width="380.0" height="232.0" fill="#ffffff" rx="10" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<path d="M40,156 L40,142 Q40,132 50,132 L410,132 Q420,132 420,142 L420,156 Z" stroke="none" stroke-width="1" fill="#eef1f5"/>
+<circle cx="52.0" cy="144.0" r="3.6" fill="#ff5f57"/>
+<circle cx="64.0" cy="144.0" r="3.6" fill="#febc2e"/>
+<circle cx="76.0" cy="144.0" r="3.6" fill="#28c840"/>
+<text x="92.0" y="148.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151" font-weight="bold">首页 · 我的审校计划</text>
+<text x="56.0" y="182.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="bold">快乐之源</text>
+<text x="56.0" y="200.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">结构台账 r2 · 62 单元 · 705 段</text>
+<rect x="240.0" y="168.0" width="146.5" height="24.0" fill="#2563eb" rx="6"/>
+<text x="248.0" y="183.8" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#ffffff" font-weight="bold">继续：卷一·人生苦旅 §3 →</text>
+<text x="56.0" y="229.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">序</text>
+<rect x="96.0" y="221.0" width="200.0" height="9.0" fill="#e5e7eb" rx="4.5"/>
+<rect x="96.0" y="221.0" width="200.0" height="9.0" fill="#15803d" rx="4.5"/>
+<text x="306.0" y="229.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">9/9 段</text>
+<text x="56.0" y="249.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">卷一</text>
+<rect x="96.0" y="241.0" width="200.0" height="9.0" fill="#e5e7eb" rx="4.5"/>
+<rect x="96.0" y="241.0" width="9.0" height="9.0" fill="#2563eb" rx="4.5"/>
+<text x="306.0" y="249.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">6/134 段</text>
+<text x="56.0" y="269.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">卷二</text>
+<rect x="96.0" y="261.0" width="200.0" height="9.0" fill="#e5e7eb" rx="4.5"/>
+<text x="306.0" y="269.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">0/183 段</text>
+<text x="56.0" y="289.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">卷三</text>
+<rect x="96.0" y="281.0" width="200.0" height="9.0" fill="#e5e7eb" rx="4.5"/>
+<text x="306.0" y="289.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">0/168 段</text>
+<text x="56.0" y="309.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">卷四</text>
+<rect x="96.0" y="301.0" width="200.0" height="9.0" fill="#e5e7eb" rx="4.5"/>
+<text x="306.0" y="309.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">0/211 段</text>
+<rect x="52.0" y="324.0" width="356.0" height="30.0" fill="#f8fafc" rx="6" stroke="#d9dee7" stroke-width="1"/>
+<text x="62.0" y="343.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">今日（目标 12 段）：人生苦旅 余 5 段 · 苦从何来 10 段</text>
+<rect x="487.0" y="132.0" width="380.0" height="232.0" fill="#ffffff" rx="10" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<path d="M487,156 L487,142 Q487,132 497,132 L857,132 Q867,132 867,142 L867,156 Z" stroke="none" stroke-width="1" fill="#eef1f5"/>
+<circle cx="499.0" cy="144.0" r="3.6" fill="#ff5f57"/>
+<circle cx="511.0" cy="144.0" r="3.6" fill="#febc2e"/>
+<circle cx="523.0" cy="144.0" r="3.6" fill="#28c840"/>
+<text x="539.0" y="148.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151" font-weight="bold">对照工作区 · 卷一 › 人生苦旅 · 候选 A</text>
+<rect x="495.0" y="164.0" width="56.0" height="192.0" fill="#f1f5f9" rx="4"/>
+<rect x="501.0" y="174.0" width="40.0" height="6.0" fill="#cbd5e1" rx="3"/>
+<rect x="501.0" y="192.0" width="32.0" height="6.0" fill="#cbd5e1" rx="3"/>
+<rect x="501.0" y="210.0" width="24.0" height="6.0" fill="#cbd5e1" rx="3"/>
+<rect x="501.0" y="228.0" width="40.0" height="6.0" fill="#2563eb" rx="3"/>
+<rect x="501.0" y="246.0" width="32.0" height="6.0" fill="#cbd5e1" rx="3"/>
+<rect x="501.0" y="264.0" width="24.0" height="6.0" fill="#cbd5e1" rx="3"/>
+<rect x="501.0" y="282.0" width="40.0" height="6.0" fill="#cbd5e1" rx="3"/>
+<rect x="501.0" y="300.0" width="32.0" height="6.0" fill="#cbd5e1" rx="3"/>
+<rect x="501.0" y="318.0" width="24.0" height="6.0" fill="#cbd5e1" rx="3"/>
+<rect x="559.0" y="166.0" width="226.0" height="16.0" fill="#ffffff" rx="4" stroke="#d9dee7" stroke-width="1"/>
+<rect x="565.0" y="171.0" width="80.0" height="6.0" fill="#d1d5db" rx="3"/>
+<rect x="677.0" y="171.0" width="80.0" height="6.0" fill="#d1d5db" rx="3"/>
+<rect x="757.0" y="170.0" width="22.0" height="8.0" fill="#dcfce7" rx="4"/>
+<rect x="559.0" y="188.0" width="226.0" height="16.0" fill="#ffffff" rx="4" stroke="#d9dee7" stroke-width="1"/>
+<rect x="565.0" y="193.0" width="80.0" height="6.0" fill="#d1d5db" rx="3"/>
+<rect x="677.0" y="193.0" width="80.0" height="6.0" fill="#d1d5db" rx="3"/>
+<rect x="757.0" y="192.0" width="22.0" height="8.0" fill="#dcfce7" rx="4"/>
+<rect x="559.0" y="210.0" width="226.0" height="86.0" fill="#ffffff" rx="4" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="565.0" y="217.0" width="96.0" height="6.0" fill="#e3edff" rx="2"/>
+<rect x="677.0" y="217.0" width="100.0" height="6.0" fill="#e3edff" rx="2"/>
+<rect x="565.0" y="227.0" width="78.0" height="6.0" fill="#ffe9d6" rx="2"/>
+<rect x="677.0" y="227.0" width="86.0" height="6.0" fill="#ffe9d6" rx="2"/>
+<rect x="565.0" y="237.0" width="96.0" height="6.0" fill="#bcd3ff" rx="2"/>
+<rect x="677.0" y="237.0" width="72.0" height="6.0" fill="#bcd3ff" rx="2"/>
+<rect x="565.0" y="247.0" width="78.0" height="6.0" fill="#f1e4fb" rx="2"/>
+<rect x="677.0" y="247.0" width="100.0" height="6.0" fill="#f1e4fb" rx="2"/>
+<rect x="565.0" y="257.0" width="96.0" height="6.0" fill="#fff3c4" rx="2"/>
+<rect x="677.0" y="257.0" width="86.0" height="6.0" fill="#fff3c4" rx="2"/>
+<rect x="565.0" y="267.0" width="78.0" height="6.0" fill="#d9f2f5" rx="2"/>
+<rect x="677.0" y="267.0" width="72.0" height="6.0" fill="#d9f2f5" rx="2"/>
+<rect x="565.0" y="277.0" width="96.0" height="6.0" fill="#e3edff" rx="2"/>
+<rect x="677.0" y="277.0" width="100.0" height="6.0" fill="#e3edff" rx="2"/>
+<line x1="672.0" y1="214.0" x2="672.0" y2="292.0" stroke="#d9dee7" stroke-width="1"/>
+<rect x="559.0" y="302.0" width="226.0" height="52.0" fill="#ffffff" rx="4" stroke="#d9dee7" stroke-width="1"/>
+<rect x="565.0" y="309.0" width="96.0" height="6.0" fill="#e3edff" rx="2"/>
+<rect x="677.0" y="309.0" width="100.0" height="6.0" fill="#e3edff" rx="2"/>
+<rect x="565.0" y="319.0" width="78.0" height="6.0" fill="#ffe9d6" rx="2"/>
+<rect x="677.0" y="319.0" width="86.0" height="6.0" fill="#ffe9d6" rx="2"/>
+<rect x="565.0" y="329.0" width="96.0" height="6.0" fill="#ddf3e3" rx="2"/>
+<rect x="677.0" y="329.0" width="72.0" height="6.0" fill="#ddf3e3" rx="2"/>
+<rect x="565.0" y="339.0" width="78.0" height="6.0" fill="#f1e4fb" rx="2"/>
+<rect x="677.0" y="339.0" width="100.0" height="6.0" fill="#f1e4fb" rx="2"/>
+<line x1="672.0" y1="306.0" x2="672.0" y2="350.0" stroke="#d9dee7" stroke-width="1"/>
+<rect x="793.0" y="164.0" width="66.0" height="192.0" fill="#fbfcfe" rx="4" stroke="#d9dee7" stroke-width="1"/>
+<rect x="799.0" y="172.0" width="54.0" height="50.0" fill="#ffffff" rx="4" stroke="#f0c49a" stroke-width="1"/>
+<rect x="805.0" y="180.0" width="40.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="805.0" y="192.0" width="32.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="805.0" y="204.0" width="24.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="799.0" y="230.0" width="54.0" height="50.0" fill="#ffffff" rx="4" stroke="#d9dee7" stroke-width="1"/>
+<rect x="805.0" y="238.0" width="40.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="805.0" y="250.0" width="32.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="805.0" y="262.0" width="24.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="799.0" y="288.0" width="54.0" height="50.0" fill="#ffffff" rx="4" stroke="#d9dee7" stroke-width="1"/>
+<rect x="805.0" y="296.0" width="40.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="805.0" y="308.0" width="32.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="805.0" y="320.0" width="24.0" height="5.0" fill="#d1d5db" rx="2"/>
+<rect x="934.0" y="132.0" width="380.0" height="232.0" fill="#ffffff" rx="10" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<path d="M934,156 L934,142 Q934,132 944,132 L1304,132 Q1314,132 1314,142 L1314,156 Z" stroke="none" stroke-width="1" fill="#eef1f5"/>
+<circle cx="946.0" cy="144.0" r="3.6" fill="#ff5f57"/>
+<circle cx="958.0" cy="144.0" r="3.6" fill="#febc2e"/>
+<circle cx="970.0" cy="144.0" r="3.6" fill="#28c840"/>
+<text x="986.0" y="148.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151" font-weight="bold">核定落稿 · 卷一 › 人生苦旅 · 候选 A</text>
+<circle cx="974.0" cy="180.0" r="10" fill="#15803d"/>
+<text x="974.0" y="184.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#ffffff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="974.0" y="206.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle">预检</text>
+<line x1="986.0" y1="180.0" x2="1037.0" y2="180.0" stroke="#15803d" stroke-width="2"/>
+<circle cx="1049.0" cy="180.0" r="10" fill="#15803d"/>
+<text x="1049.0" y="184.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#ffffff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1049.0" y="206.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle">差异</text>
+<line x1="1061.0" y1="180.0" x2="1112.0" y2="180.0" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="1124.0" cy="180.0" r="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="1124.0" y="184.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#2563eb" font-weight="bold" text-anchor="middle">3</text>
+<text x="1124.0" y="206.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#1f2937" font-weight="bold" text-anchor="middle">依据</text>
+<line x1="1136.0" y1="180.0" x2="1187.0" y2="180.0" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="1199.0" cy="180.0" r="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1199.0" y="184.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#9ca3af" font-weight="bold" text-anchor="middle">4</text>
+<text x="1199.0" y="206.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle">执行</text>
+<line x1="1211.0" y1="180.0" x2="1262.0" y2="180.0" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="1274.0" cy="180.0" r="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1274.0" y="184.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#9ca3af" font-weight="bold" text-anchor="middle">5</text>
+<text x="1274.0" y="206.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle">检查</text>
+<rect x="946.0" y="216.0" width="356.0" height="98.0" fill="#f8fafc" rx="6" stroke="#d9dee7" stroke-width="1"/>
+<text x="956.0" y="234.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" font-weight="bold">依据（自动汇总，可修改）</text>
+<text x="956.0" y="251.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">AI 意见 26 条：采纳 19 · 部分采纳 3 · 不采纳 4（均有理由）；人</text>
+<text x="956.0" y="267.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">工标记 1 条已补译并确认；术语告警 2 条已处理。</text>
+<text x="956.0" y="304.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#6b7280">将执行：manual_revision prepare → apply → refresh（卷一）</text>
+<rect x="1124.0" y="324.0" width="53.0" height="26.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="1134.0" y="341.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">上一步</text>
+<rect x="1196.0" y="324.0" width="68.0" height="26.0" fill="#2563eb" rx="6"/>
+<text x="1208.0" y="341.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#ffffff" font-weight="bold">提交落稿</text>
+<rect x="1381.0" y="132.0" width="380.0" height="232.0" fill="#ffffff" rx="10" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<path d="M1381,156 L1381,142 Q1381,132 1391,132 L1751,132 Q1761,132 1761,142 L1761,156 Z" stroke="none" stroke-width="1" fill="#eef1f5"/>
+<circle cx="1393.0" cy="144.0" r="3.6" fill="#ff5f57"/>
+<circle cx="1405.0" cy="144.0" r="3.6" fill="#febc2e"/>
+<circle cx="1417.0" cy="144.0" r="3.6" fill="#28c840"/>
+<text x="1433.0" y="148.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151" font-weight="bold">发布门禁 · 卷一（P5）</text>
+<rect x="1395.0" y="168.0" width="44.1" height="18.0" fill="#dcfce7" rx="9.0"/>
+<text x="1403.0" y="180.6" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#15803d">PASS</text>
+<text x="1451.0" y="181.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">合订稿与审核表 H 列逐句一致</text>
+<rect x="1395.0" y="194.0" width="44.1" height="18.0" fill="#dcfce7" rx="9.0"/>
+<text x="1403.0" y="206.6" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#15803d">PASS</text>
+<text x="1451.0" y="207.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">Step4 证据覆盖 134/134 块</text>
+<rect x="1395.0" y="220.0" width="48.0" height="18.0" fill="#fef3c7" rx="9.0"/>
+<text x="1403.0" y="232.6" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#b45309">WARN</text>
+<text x="1451.0" y="233.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">疑似 you/one 口吻 2 处</text>
+<rect x="1395.0" y="246.0" width="44.1" height="18.0" fill="#dcfce7" rx="9.0"/>
+<text x="1403.0" y="258.6" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#15803d">PASS</text>
+<text x="1451.0" y="259.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">批准指纹与合订稿一致</text>
+<rect x="1451.0" y="268.0" width="294.0" height="24.0" fill="#ffffff" rx="5" stroke="#fcd34d" stroke-width="1"/>
+<text x="1459.0" y="284.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">WARN 接受理由：引文中的 you 为直接引语…</text>
+<text x="1395.0" y="318.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">批准人：本人（单人版）</text>
+<rect x="1547.0" y="304.0" width="46.0" height="26.0" fill="#15803d" rx="6"/>
+<text x="1559.0" y="321.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#ffffff" font-weight="bold">批准</text>
+<rect x="1609.0" y="304.0" width="94.8" height="26.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="1619.0" y="321.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">导出交付 Word</text>
+<text x="1747.0" y="356.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#9ca3af" text-anchor="end">（示意结果）</text>
+<text x="44.0" y="386.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">打开即进入计划页：按卷显示进度与今日目标，一键回到上次停留的段</text>
+<text x="44.0" y="404.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">落。</text>
+<text x="491.0" y="386.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">主要工作页（见原型 ①）。审校、编辑、意见决策、AI 补译、候选对</text>
+<text x="491.0" y="404.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">比都在此页内完成，不跳页。</text>
+<text x="938.0" y="386.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">本章全部段确认后进入：预检 → 差异预览 → 填写依据 → 后台执行流水</text>
+<text x="938.0" y="404.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">线命令 → 交付形式检查。</text>
+<text x="1385.0" y="386.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">整卷各章落稿后可用（P5）：展示 release_gate 结果，WARN 须写</text>
+<text x="1385.0" y="404.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">接受理由，批准后才可导出交付 Word。</text>
+<line x1="426.0" y1="248.0" x2="481.0" y2="248.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arwB)"/>
+<rect x="432.0" y="225.0" width="43.0" height="20.0" fill="#f4f6fa" rx="4"/>
+<text x="453.5" y="238.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb" font-weight="bold" text-anchor="middle">点单元</text>
+<line x1="873.0" y1="248.0" x2="928.0" y2="248.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arwB)"/>
+<rect x="873.5" y="225.0" width="54.0" height="20.0" fill="#f4f6fa" rx="4"/>
+<text x="900.5" y="238.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb" font-weight="bold" text-anchor="middle">核定落稿</text>
+<line x1="1320.0" y1="248.0" x2="1375.0" y2="248.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arwB)"/>
+<rect x="1320.5" y="225.0" width="54.0" height="20.0" fill="#f4f6fa" rx="4"/>
+<text x="1347.5" y="238.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb" font-weight="bold" text-anchor="middle">整卷落稿</text>
+<path d="M974,416 Q880.5,456 787,416" stroke="#dc2626" stroke-width="1.6" fill="none" stroke-dasharray="5,4" marker-end="url(#arwR)"/>
+<rect x="640.6" y="424.5" width="139.4" height="20.5" fill="#f4f6fa" rx="4"/>
+<text x="775.0" y="438.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#dc2626" font-weight="bold" text-anchor="end">预检不通过 → 回到问题段</text>
+<path d="M1421,416 Q1124.0,512 827,418" stroke="#dc2626" stroke-width="1.6" fill="none" stroke-dasharray="5,4" marker-end="url(#arwR)"/>
+<rect x="1045.6" y="469.0" width="156.8" height="20.5" fill="#f4f6fa" rx="4"/>
+<text x="1124.0" y="482.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#dc2626" font-weight="bold" text-anchor="middle">门禁 FAIL → 回到对应段修改</text>
+<text x="44.0" y="430.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b7280">状态栏「作业」可打开作业中心抽屉：</text>
+<text x="44.0" y="448.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b7280">落稿、补译、刷新、门禁检查的进度与日志。</text>
+<text x="40.0" y="512.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#1f2937" font-weight="bold">B. 对照工作区内的状态切换（同一页面，不跳转）</text>
+<rect x="40.0" y="532.0" width="553.0" height="318.0" fill="#ffffff" rx="12" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<rect x="54.0" y="545.0" width="30.4" height="22.0" fill="#0f172a" rx="6"/>
+<text x="61.0" y="560.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="bold">B1</text>
+<text x="86.4" y="561.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="bold">阅读 → 句组编辑</text>
+<rect x="426.6" y="546.0" width="152.4" height="20.0" fill="#eef4ff" rx="10.0"/>
+<text x="434.6" y="560.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb">触发：点击英文句组 / Enter</text>
+<line x1="54.0" y1="578.0" x2="579.0" y2="578.0" stroke="#eceff4" stroke-width="1"/>
+<rect x="41.0" y="788.0" width="551.0" height="61.0" fill="#f8fafc" rx="11"/>
+<line x1="41.0" y1="788.0" x2="592.0" y2="788.0" stroke="#eceff4" stroke-width="1"/>
+<text x="56.0" y="808.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">编辑只作用于当前句组，中英句组映射保持有效；拆句、并句改用「整段编辑」，保存后该段对齐</text>
+<text x="56.0" y="826.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">变为“待核验”。停止输入 2 秒自动保存，保存时统一引号、配平 &lt;u&gt;。</text>
+<rect x="68.5" y="592.7" width="164.0" height="18.4" fill="#bcd3ff" rx="2"/>
+<text x="56.0" y="605.5" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13.5" fill="#2f7a43" font-weight="bold">③</text>
+<text x="69.5" y="605.5" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13.5" fill="#1f2937">苦苦，就是前苦未尽，后苦</text>
+<rect x="55.0" y="614.7" width="83.0" height="18.4" fill="#bcd3ff" rx="2"/>
+<rect x="136.0" y="614.7" width="42.5" height="18.4" fill="#bcd3ff" rx="2"/>
+<rect x="176.5" y="614.7" width="69.5" height="18.4" fill="#bcd3ff" rx="2"/>
+<text x="56.0" y="627.5" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13.5" fill="#1f2937">又来的痛苦，</text>
+<text x="137.0" y="627.5" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13.5" fill="#1f2937">或说是</text>
+<line x1="137.0" y1="630.7" x2="177.5" y2="630.7" stroke="#ea580c" stroke-width="2"/>
+<text x="177.5" y="627.5" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13.5" fill="#1f2937">“得到了”</text>
+<rect x="55.0" y="636.7" width="177.5" height="18.4" fill="#bcd3ff" rx="2"/>
+<text x="56.0" y="649.5" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13.5" fill="#1f2937">就会感受到的苦，例如生病、</text>
+<rect x="55.0" y="658.7" width="123.5" height="18.4" fill="#bcd3ff" rx="2"/>
+<text x="56.0" y="671.5" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13.5" fill="#1f2937">遇上天灾人祸等等。</text>
+<line x1="244.0" y1="590.0" x2="244.0" y2="768.0" stroke="#d9dee7" stroke-width="1"/>
+<rect x="256.0" y="588.0" width="321.0" height="140.0" fill="#ffffff" rx="6" stroke="#2563eb" stroke-width="2"/>
+<text x="266.0" y="608.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">The suffering of pain means that before one pain ends,</text>
+<rect x="370.1" y="615.6" width="92.9" height="17.0" fill="#fee2e2" rx="2"/>
+<rect x="464.0" y="615.6" width="96.5" height="17.0" fill="#dcfce7" rx="2"/>
+<text x="266.0" y="627.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">another arrives, or</text>
+<text x="371.1" y="627.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#dc2626" text-decoration="line-through">we might say it’s</text>
+<text x="465.0" y="627.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937"> </text>
+<text x="465.0" y="627.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#166534">in other words, it</text>
+<rect x="265.0" y="634.6" width="11.0" height="17.0" fill="#dcfce7" rx="2"/>
+<text x="266.0" y="646.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#166534">is</text>
+<text x="278.0" y="646.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">the suffering we feel when we “gain something”—for</text>
+<text x="266.0" y="665.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">example, falling ill, encountering natural disasters or</text>
+<text x="266.0" y="684.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">man-made calamities.</text>
+<text x="260.0" y="746.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280">对比基准：AI 修订稿 ▾</text>
+<text x="260.0" y="766.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#15803d">● 已自动保存 19:52</text>
+<rect x="445.0" y="734.0" width="40.0" height="24.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="454.0" y="750.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">撤销</text>
+<rect x="491.0" y="734.0" width="62.5" height="24.0" fill="#2563eb" rx="6"/>
+<text x="500.0" y="750.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#ffffff" font-weight="bold">完成 Esc</text>
+<rect x="56.0" y="738.0" width="52.2" height="20.0" fill="#fff1e6" rx="10.0"/>
+<text x="64.0" y="752.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#ea580c">草稿 ✎</text>
+<rect x="623.0" y="532.0" width="553.0" height="318.0" fill="#ffffff" rx="12" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<rect x="637.0" y="545.0" width="30.4" height="22.0" fill="#0f172a" rx="6"/>
+<text x="644.0" y="560.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="bold">B2</text>
+<text x="669.4" y="561.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="bold">AI 意见决策</text>
+<rect x="1003.8" y="546.0" width="158.2" height="20.0" fill="#eef4ff" rx="10.0"/>
+<text x="1011.8" y="560.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb">触发：抽屉意见卡片 / A · R</text>
+<line x1="637.0" y1="578.0" x2="1162.0" y2="578.0" stroke="#eceff4" stroke-width="1"/>
+<rect x="624.0" y="788.0" width="551.0" height="61.0" fill="#f8fafc" rx="11"/>
+<line x1="624.0" y1="788.0" x2="1175.0" y2="788.0" stroke="#eceff4" stroke-width="1"/>
+<text x="639.0" y="808.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">每条 AI 意见都要有决定：采纳 / 部分采纳 / 不采纳（须写理由）/ 待定。红线意见（1.1.1、1.1.3）</text>
+<text x="639.0" y="826.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">未决定时，「确认本段」不可用。决定写入审核表 Q 列。</text>
+<rect x="639.0" y="590.0" width="262.0" height="176.0" fill="#ffffff" rx="8" stroke="#f0c49a" stroke-width="1"/>
+<text x="651.0" y="612.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#1f2937" font-weight="bold">①  2.1.1 第一人称保留</text>
+<text x="651.0" y="632.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280">句组 ③ · 问题片段：we might say</text>
+<text x="651.0" y="651.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">应为 “or it could be said” 或 “or in other</text>
+<text x="651.0" y="668.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">words”。</text>
+<rect x="651.0" y="682.0" width="71.0" height="24.0" fill="#2563eb" rx="6"/>
+<text x="659.0" y="698.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#ffffff" font-weight="bold">采纳并改写</text>
+<rect x="728.0" y="682.0" width="60.0" height="24.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="736.0" y="698.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">不采纳…</text>
+<rect x="651.0" y="714.0" width="60.0" height="24.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="659.0" y="730.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">部分采纳</text>
+<rect x="725.0" y="714.0" width="38.0" height="24.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="733.0" y="730.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">待定</text>
+<rect x="923.0" y="590.0" width="237.0" height="74.0" fill="#eef4ff" rx="8" stroke="#bfd3ff" stroke-width="1"/>
+<text x="933.0" y="607.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#1e3a8a">采纳并改写 → 跳到 B1 编辑态，句组 ③ 预</text>
+<text x="933.0" y="624.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#1e3a8a">填 “or in other words, it is”，意见标记</text>
+<text x="933.0" y="641.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#1e3a8a">“采纳”。</text>
+<rect x="923.0" y="678.0" width="237.0" height="88.0" fill="#ffffff" rx="8" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<text x="933.0" y="698.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="bold">不采纳理由（必填）</text>
+<rect x="933.0" y="706.0" width="217.0" height="26.0" fill="#ffffff" rx="5" stroke="#2563eb" stroke-width="1"/>
+<text x="939.0" y="723.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">保留 we，与全书第一人称口径一致</text>
+<rect x="1100.0" y="737.0" width="58.0" height="22.0" fill="#2563eb" rx="6"/>
+<text x="1108.0" y="751.8" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#ffffff" font-weight="bold">保存决定</text>
+<line x1="903.0" y1="694.0" x2="919.0" y2="628.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arwB)"/>
+<line x1="903.0" y1="694.0" x2="919.0" y2="718.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arwB)"/>
+<rect x="1206.0" y="532.0" width="553.0" height="318.0" fill="#ffffff" rx="12" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<rect x="1220.0" y="545.0" width="30.4" height="22.0" fill="#0f172a" rx="6"/>
+<text x="1227.0" y="560.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="bold">B3</text>
+<text x="1252.4" y="561.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="bold">标记问题 → AI 补译</text>
+<rect x="1573.6" y="546.0" width="171.4" height="20.0" fill="#eef4ff" rx="10.0"/>
+<text x="1581.6" y="560.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb">触发：⚑ 标记问题 → ✦ AI 补译</text>
+<line x1="1220.0" y1="578.0" x2="1745.0" y2="578.0" stroke="#eceff4" stroke-width="1"/>
+<rect x="1207.0" y="788.0" width="551.0" height="61.0" fill="#f8fafc" rx="11"/>
+<line x1="1207.0" y1="788.0" x2="1758.0" y2="788.0" stroke="#eceff4" stroke-width="1"/>
+<text x="1222.0" y="808.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">「AI 补译」只在人工标记问题后出现。模型只返回最小替换 old → new，old 须在英文中唯一出现；</text>
+<text x="1222.0" y="826.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">采用后成为草稿，仍需人工确认本段。默认测试端点，切正式端点须在作业设置里显式确认。</text>
+<text x="1222.0" y="602.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">① 人工标记</text>
+<text x="1399.7" y="602.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">② 补译作业</text>
+<text x="1577.3" y="602.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">③ 补丁预览</text>
+<rect x="1273.0" y="612.6" width="41.0" height="17.7" fill="#fecaca" rx="2"/>
+<text x="1222.0" y="625.0" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13" fill="#1f2937">放弃世间</text>
+<text x="1274.0" y="625.0" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13" fill="#991b1b" font-weight="bold">至上的</text>
+<line x1="1274.0" y1="628.2" x2="1313.0" y2="628.2" stroke="#dc2626" stroke-width="2"/>
+<text x="1313.0" y="625.0" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13" fill="#1f2937">权力与财富</text>
+<rect x="1222.0" y="644.0" width="165.7" height="96.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<text x="1232.0" y="662.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280">⚑ 标记问题 ▸</text>
+<rect x="1226.0" y="669.0" width="157.7" height="18.0" fill="#fee2e2" rx="4"/>
+<text x="1236.0" y="682.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#dc2626" font-weight="bold">漏译</text>
+<text x="1236.0" y="699.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">错译</text>
+<text x="1236.0" y="716.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">术语</text>
+<text x="1236.0" y="733.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">其他</text>
+<rect x="1399.7" y="612.0" width="72.7" height="26.0" fill="#7c3aed" rx="6"/>
+<text x="1409.7" y="629.1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#ffffff" font-weight="bold">✦ AI 补译</text>
+<rect x="1399.7" y="648.0" width="165.7" height="92.0" fill="#f5f3ff" rx="6" stroke="#ddd6fe" stroke-width="1"/>
+<text x="1409.7" y="668.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#7c3aed" font-weight="bold">作业运行中…</text>
+<text x="1409.7" y="686.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">测试端点 · 单段 · 1 次调用</text>
+<rect x="1409.7" y="698.0" width="145.7" height="6.0" fill="#ede9fe" rx="3"/>
+<rect x="1409.7" y="698.0" width="87.4" height="6.0" fill="#7c3aed" rx="3"/>
+<text x="1409.7" y="726.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">可继续审其他段</text>
+<rect x="1577.3" y="612.0" width="165.7" height="128.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="1585.3" y="629.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" font-weight="bold">old</text>
+<text x="1613.3" y="628.5" font-family="Georgia, Times New Roman, serif" font-size="11.5" fill="#dc2626" text-decoration="line-through">worldly power and</text>
+<text x="1613.3" y="644.5" font-family="Georgia, Times New Roman, serif" font-size="11.5" fill="#dc2626" text-decoration="line-through">wealth</text>
+<text x="1585.3" y="665.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" font-weight="bold">new</text>
+<rect x="1612.3" y="653.6" width="58.0" height="15.6" fill="#dcfce7" rx="2"/>
+<text x="1613.3" y="664.5" font-family="Georgia, Times New Roman, serif" font-size="11.5" fill="#166534">the highest</text>
+<text x="1672.1" y="664.5" font-family="Georgia, Times New Roman, serif" font-size="11.5" fill="#1f2937">worldly</text>
+<text x="1613.3" y="680.5" font-family="Georgia, Times New Roman, serif" font-size="11.5" fill="#1f2937">power and wealth</text>
+<text x="1585.3" y="702.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#15803d">✓ old 唯一出现</text>
+<rect x="1583.3" y="712.0" width="62.0" height="22.0" fill="#2563eb" rx="6"/>
+<text x="1589.3" y="726.6" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#ffffff" font-weight="bold">采用为草稿</text>
+<rect x="1649.3" y="712.0" width="32.0" height="22.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="1655.3" y="726.6" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#1f2937">放弃</text>
+<line x1="1379.7" y1="678.0" x2="1397.7" y2="625.0" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arwP)"/>
+<line x1="1566.3" y1="692.0" x2="1574.3" y2="692.0" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arwP)"/>
+<rect x="40.0" y="876.0" width="553.0" height="318.0" fill="#ffffff" rx="12" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<rect x="54.0" y="889.0" width="30.4" height="22.0" fill="#0f172a" rx="6"/>
+<text x="61.0" y="904.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="bold">B4</text>
+<text x="86.4" y="905.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="bold">候选对比 A | B</text>
+<rect x="420.0" y="890.0" width="159.0" height="20.0" fill="#eef4ff" rx="10.0"/>
+<text x="428.0" y="904.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb">触发：顶栏候选切到「对比」</text>
+<line x1="54.0" y1="922.0" x2="579.0" y2="922.0" stroke="#eceff4" stroke-width="1"/>
+<rect x="41.0" y="1132.0" width="551.0" height="61.0" fill="#f8fafc" rx="11"/>
+<line x1="41.0" y1="1132.0" x2="592.0" y2="1132.0" stroke="#eceff4" stroke-width="1"/>
+<text x="56.0" y="1152.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">右栏分成 A | B 两列并标出差异；可逐句借用另一候选的写法（成为草稿），或把整章选定为某一</text>
+<text x="56.0" y="1170.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">候选。</text>
+<rect x="68.0" y="936.6" width="132.0" height="17.7" fill="#bcd3ff" rx="2"/>
+<text x="56.0" y="949.0" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13" fill="#2f7a43" font-weight="bold">③</text>
+<text x="69.0" y="949.0" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13" fill="#1f2937">苦苦，就是前苦未尽，</text>
+<rect x="55.0" y="957.6" width="132.0" height="17.7" fill="#bcd3ff" rx="2"/>
+<text x="56.0" y="970.0" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13" fill="#1f2937">后苦又来的痛苦，或说</text>
+<rect x="55.0" y="978.6" width="132.0" height="17.7" fill="#bcd3ff" rx="2"/>
+<text x="56.0" y="991.0" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13" fill="#1f2937">是“得到了”就会感受</text>
+<rect x="55.0" y="999.6" width="54.0" height="17.7" fill="#bcd3ff" rx="2"/>
+<text x="56.0" y="1012.0" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" font-size="13" fill="#1f2937">到的苦…</text>
+<line x1="202.0" y1="932.0" x2="202.0" y2="1106.0" stroke="#d9dee7" stroke-width="1"/>
+<rect x="214.0" y="932.0" width="180.5" height="136.0" fill="#ffffff" rx="6" stroke="#d9dee7" stroke-width="1"/>
+<text x="224.0" y="951.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">候选 A</text>
+<text x="224.0" y="972.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">…another arrives, or</text>
+<text x="339.2" y="972.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">we</text>
+<line x1="339.2" y1="975.7" x2="354.5" y2="975.7" stroke="#ea580c" stroke-width="2"/>
+<text x="224.0" y="991.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">might say</text>
+<line x1="224.0" y1="994.7" x2="277.4" y2="994.7" stroke="#ea580c" stroke-width="2"/>
+<text x="280.4" y="991.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">it’s the suffering</text>
+<text x="224.0" y="1010.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">we feel when we “gain</text>
+<text x="224.0" y="1029.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">something”…</text>
+<rect x="400.5" y="932.0" width="180.5" height="136.0" fill="#f6fffa" rx="6" stroke="#d9dee7" stroke-width="1"/>
+<text x="410.5" y="951.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">候选 B</text>
+<rect x="495.7" y="938.0" width="75.3" height="18.0" fill="#dcfce7" rx="9.0"/>
+<text x="503.7" y="950.8" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#15803d">已规避 2.1.1</text>
+<text x="410.5" y="972.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">…another arrives, or the</text>
+<text x="410.5" y="991.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">suffering we feel when we</text>
+<text x="410.5" y="1010.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">“gain something”…</text>
+<rect x="214.0" y="1080.0" width="151.2" height="24.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="222.0" y="1096.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">借用 B 的此句（成为草稿）</text>
+<rect x="371.2" y="1080.0" width="151.2" height="24.0" fill="#ffffff" rx="6" stroke="#cfd5df" stroke-width="1"/>
+<text x="379.2" y="1096.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937">选定候选 B 为本章交付候选</text>
+<rect x="623.0" y="876.0" width="553.0" height="318.0" fill="#ffffff" rx="12" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<rect x="637.0" y="889.0" width="30.4" height="22.0" fill="#0f172a" rx="6"/>
+<text x="644.0" y="904.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="bold">B5</text>
+<text x="669.4" y="905.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="bold">版本历史与差异</text>
+<rect x="1036.0" y="890.0" width="126.0" height="20.0" fill="#eef4ff" rx="10.0"/>
+<text x="1044.0" y="904.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb">触发：抽屉「历史」页</text>
+<line x1="637.0" y1="922.0" x2="1162.0" y2="922.0" stroke="#eceff4" stroke-width="1"/>
+<rect x="624.0" y="1132.0" width="551.0" height="61.0" fill="#f8fafc" rx="11"/>
+<line x1="624.0" y1="1132.0" x2="1175.0" y2="1132.0" stroke="#eceff4" stroke-width="1"/>
+<text x="639.0" y="1152.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">同一段 step1 → step4 → 人工草稿 → 已落稿的时间线；任选两版做词级差异。落稿后旧版本仍可查</text>
+<text x="639.0" y="1170.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">看，不可直接编辑。</text>
+<line x1="649.0" y1="948.0" x2="649.0" y2="976.0" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="649.0" cy="948.0" r="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="663.0" y="952.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">step1 翻译</text>
+<text x="799.0" y="952.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end">11-12</text>
+<line x1="649.0" y1="976.0" x2="649.0" y2="1004.0" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="649.0" cy="976.0" r="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="663.0" y="980.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">step2 复核</text>
+<text x="799.0" y="980.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end">11-12</text>
+<line x1="649.0" y1="1004.0" x2="649.0" y2="1032.0" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="649.0" cy="1004.0" r="6" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+<text x="663.0" y="1008.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">step3 易读性</text>
+<text x="799.0" y="1008.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end">11-12</text>
+<line x1="649.0" y1="1032.0" x2="649.0" y2="1060.0" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="649.0" cy="1032.0" r="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="663.0" y="1036.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">step4 AI 修订</text>
+<text x="799.0" y="1036.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end">11-12</text>
+<line x1="649.0" y1="1060.0" x2="649.0" y2="1088.0" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="649.0" cy="1060.0" r="6" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+<text x="663.0" y="1064.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">人工草稿</text>
+<text x="799.0" y="1064.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end">今天 19:52</text>
+<circle cx="649.0" cy="1088.0" r="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="663.0" y="1092.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">已落稿</text>
+<text x="799.0" y="1092.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end">—</text>
+<rect x="819.0" y="934.0" width="341.0" height="176.0" fill="#ffffff" rx="6" stroke="#d9dee7" stroke-width="1"/>
+<text x="829.0" y="954.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">step3 ⇄ 人工草稿</text>
+<text x="829.0" y="976.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">The suffering of pain means that before one pain ends,</text>
+<rect x="933.1" y="983.6" width="92.9" height="17.0" fill="#fee2e2" rx="2"/>
+<rect x="1027.0" y="983.6" width="108.5" height="17.0" fill="#dcfce7" rx="2"/>
+<text x="829.0" y="995.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">another arrives, or</text>
+<text x="934.1" y="995.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#dc2626" text-decoration="line-through">we might say it’s</text>
+<text x="1028.0" y="995.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937"> </text>
+<text x="1028.0" y="995.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#166534">in other words, it is</text>
+<text x="1137.5" y="995.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937"> </text>
+<text x="829.0" y="1014.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">the suffering we feel when we “gain something”…</text>
+<text x="829.0" y="1098.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b7280">删除 4 词 · 新增 4 词</text>
+<rect x="1206.0" y="876.0" width="553.0" height="318.0" fill="#ffffff" rx="12" stroke="#cfd5df" stroke-width="1" filter="url(#sh2)"/>
+<rect x="1220.0" y="889.0" width="30.4" height="22.0" fill="#0f172a" rx="6"/>
+<text x="1227.0" y="904.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="bold">B6</text>
+<text x="1252.4" y="905.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="bold">视图切换</text>
+<rect x="1630.0" y="890.0" width="115.0" height="20.0" fill="#eef4ff" rx="10.0"/>
+<text x="1638.0" y="904.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb">触发：顶栏「视图」</text>
+<line x1="1220.0" y1="922.0" x2="1745.0" y2="922.0" stroke="#eceff4" stroke-width="1"/>
+<rect x="1207.0" y="1132.0" width="551.0" height="61.0" fill="#f8fafc" rx="11"/>
+<line x1="1207.0" y1="1132.0" x2="1758.0" y2="1132.0" stroke="#eceff4" stroke-width="1"/>
+<text x="1222.0" y="1152.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">视图只切换右栏显示的版本，不改数据；编辑始终作用于「当前稿」（= 已落稿正文 + 未落稿草稿）。</text>
+<text x="1222.0" y="1170.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b5563">「显示修订标记」开关控制 &lt;u&gt; 下划线是否可见。</text>
+<rect x="1222.0" y="934.0" width="252.0" height="26.0" fill="#f1f5f9" rx="6"/>
+<text x="1265.0" y="951.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">审前 step3</text>
+<text x="1348.0" y="951.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">AI 修订稿</text>
+<rect x="1391.0" y="937.0" width="80.0" height="20.0" fill="#ffffff" rx="5" stroke="#cfd5df" stroke-width="1"/>
+<text x="1431.0" y="951.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1f2937" font-weight="bold" text-anchor="middle">当前稿</text>
+<rect x="1609.0" y="937.0" width="28.0" height="16.0" fill="#2563eb" rx="8"/>
+<circle cx="1629.0" cy="945.0" r="6" fill="#ffffff"/>
+<text x="1643.0" y="950.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#374151">显示修订标记</text>
+<rect x="1222.0" y="974.0" width="521.0" height="42.0" fill="#ffffff" rx="6" stroke="#d9dee7" stroke-width="1"/>
+<text x="1232.0" y="999.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="bold">审前 step3</text>
+<text x="1306.0" y="992.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">…another arrives, or</text>
+<text x="1421.2" y="992.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">we might say it’s the suffering</text>
+<line x1="1421.2" y1="995.7" x2="1585.1" y2="995.7" stroke="#64748b" stroke-width="1.2"/>
+<text x="1588.1" y="992.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">we feel</text>
+<text x="1306.0" y="1010.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">when we “gain something”…</text>
+<rect x="1222.0" y="1022.0" width="521.0" height="42.0" fill="#ffffff" rx="6" stroke="#d9dee7" stroke-width="1"/>
+<text x="1232.0" y="1047.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="bold">AI 修订稿</text>
+<text x="1306.0" y="1040.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">…another arrives, or</text>
+<text x="1421.2" y="1040.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">we might say</text>
+<line x1="1421.2" y1="1043.7" x2="1492.9" y2="1043.7" stroke="#ea580c" stroke-width="2"/>
+<text x="1495.9" y="1040.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">it’s the suffering we feel</text>
+<text x="1306.0" y="1058.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">when we “gain something”…</text>
+<rect x="1222.0" y="1070.0" width="521.0" height="42.0" fill="#eef4ff" rx="6" stroke="#d9dee7" stroke-width="1"/>
+<text x="1232.0" y="1095.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="bold">当前稿</text>
+<text x="1306.0" y="1088.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">…another arrives, or</text>
+<text x="1421.2" y="1088.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">in other words, it is</text>
+<line x1="1421.2" y1="1091.7" x2="1527.8" y2="1091.7" stroke="#64748b" stroke-width="1.2"/>
+<text x="1530.8" y="1088.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">the suffering we feel</text>
+<text x="1306.0" y="1106.5" font-family="Georgia, Times New Roman, serif" font-size="12.5" fill="#1f2937">when we “gain something”…</text>
+<rect x="1669.0" y="1081.0" width="50.6" height="20.0" fill="#fff1e6" rx="10.0"/>
+<text x="1677.0" y="1094.8" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#ea580c">草稿 ✎</text>
+<text x="40.0" y="1244.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#1f2937" font-weight="bold">C. 段落状态机</text>
+<rect x="44.0" y="1314.0" width="160.0" height="56.0" fill="#f3f4f6" rx="10" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="124.0" y="1338.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="bold" text-anchor="middle">未处理</text>
+<text x="124.0" y="1357.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">尚无草稿与决定</text>
+<rect x="296.0" y="1314.0" width="160.0" height="56.0" fill="#fff7ed" rx="10" stroke="#fb923c" stroke-width="1.6"/>
+<text x="376.0" y="1338.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="bold" text-anchor="middle">处理中</text>
+<text x="376.0" y="1357.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">有草稿 / 意见待决定</text>
+<rect x="548.0" y="1314.0" width="160.0" height="56.0" fill="#ecfdf5" rx="10" stroke="#22c55e" stroke-width="1.6"/>
+<text x="628.0" y="1338.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="bold" text-anchor="middle">已确认</text>
+<text x="628.0" y="1357.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">意见全部有决定</text>
+<rect x="800.0" y="1314.0" width="160.0" height="56.0" fill="#eff6ff" rx="10" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="880.0" y="1338.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="bold" text-anchor="middle">已落稿</text>
+<text x="880.0" y="1357.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">写回 step4 并重签证书</text>
+<rect x="296.0" y="1464.0" width="160.0" height="56.0" fill="#f5f3ff" rx="10" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="376.0" y="1488.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="bold" text-anchor="middle">AI 补译预览</text>
+<text x="376.0" y="1507.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">补丁待采用</text>
+<rect x="800.0" y="1464.0" width="160.0" height="56.0" fill="#fef2f2" rx="10" stroke="#f87171" stroke-width="1.6"/>
+<text x="880.0" y="1488.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="bold" text-anchor="middle">需重新审核</text>
+<text x="880.0" y="1507.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">上游 step3 / 源段已变</text>
+<line x1="206.0" y1="1342.0" x2="292.0" y2="1342.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="217.1" y="1321.0" width="63.7" height="20.0" fill="#f4f6fa" rx="4"/>
+<text x="249.0" y="1334.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#475569" font-weight="bold" text-anchor="middle">编辑 / 决定</text>
+<line x1="458.0" y1="1342.0" x2="544.0" y2="1342.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="474.0" y="1321.0" width="54.0" height="20.0" fill="#f4f6fa" rx="4"/>
+<text x="501.0" y="1334.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#475569" font-weight="bold" text-anchor="middle">确认本段</text>
+<line x1="710.0" y1="1342.0" x2="796.0" y2="1342.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arwB)"/>
+<rect x="726.0" y="1321.0" width="54.0" height="20.0" fill="#f4f6fa" rx="4"/>
+<text x="753.0" y="1334.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb" font-weight="bold" text-anchor="middle">核定落稿</text>
+<path d="M628.0,1312 Q502.0,1254 386.0,1310" stroke="#dc2626" stroke-width="1.6" fill="none" stroke-dasharray="5,4" marker-end="url(#arwR)"/>
+<rect x="448.6" y="1261.5" width="111.7" height="20.0" fill="#f4f6fa" rx="4"/>
+<text x="504.5" y="1274.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#dc2626" font-weight="bold" text-anchor="middle">再改正文 → 确认失效</text>
+<line x1="346.0" y1="1372.0" x2="346.0" y2="1460.0" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arwP)"/>
+<text x="336.0" y="1421.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#7c3aed" font-weight="bold" text-anchor="end">✦ AI 补译</text>
+<line x1="406.0" y1="1462.0" x2="406.0" y2="1374.0" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arwP)"/>
+<text x="416.0" y="1421.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#7c3aed" font-weight="bold" text-anchor="start">采用为草稿 / 放弃</text>
+<line x1="880.0" y1="1372.0" x2="880.0" y2="1460.0" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arwR)"/>
+<text x="870.0" y="1421.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#dc2626" font-weight="bold" text-anchor="end">流水线重跑后指纹变化</text>
+<path d="M798,1492.0 L680,1492.0 L680,1404 L436.0,1404 L436.0,1375" stroke="#dc2626" stroke-width="1.6" fill="none" stroke-dasharray="5,4" marker-end="url(#arwR)"/>
+<text x="688.0" y="1484.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#dc2626" font-weight="bold" text-anchor="start">重新进入审校</text>
+<text x="1000.0" y="1244.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#1f2937" font-weight="bold">D. 首批任务规划：《快乐之源》（假设数据）</text>
+<rect x="1000.0" y="1266.0" width="760.0" height="30.0" fill="#e9edf3" rx="6"/>
+<text x="1010.0" y="1286.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151" font-weight="bold">顺序</text>
+<text x="1064.0" y="1286.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151" font-weight="bold">范围</text>
+<text x="1332.0" y="1286.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151" font-weight="bold">段数</text>
+<text x="1396.0" y="1286.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151" font-weight="bold">计划</text>
+<text x="1508.0" y="1286.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151" font-weight="bold">状态</text>
+<rect x="1000.0" y="1296.0" width="760.0" height="30.0" fill="#ffffff"/>
+<text x="1010.0" y="1316.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">0</text>
+<text x="1064.0" y="1316.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937">序</text>
+<text x="1332.0" y="1316.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">9</text>
+<text x="1396.0" y="1316.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">已完成</text>
+<rect x="1506.0" y="1301.0" width="107.2" height="20.0" fill="#dcfce7" rx="10.0"/>
+<text x="1514.0" y="1315.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#15803d">✓ 已落稿（示例）</text>
+<rect x="1000.0" y="1326.0" width="760.0" height="30.0" fill="#fafbfc"/>
+<text x="1010.0" y="1346.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">1</text>
+<text x="1064.0" y="1346.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937">卷一 我们的困惑：不快乐（12 单元）</text>
+<text x="1332.0" y="1346.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">134</text>
+<text x="1396.0" y="1346.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">第 1–3 周</text>
+<rect x="1506.0" y="1331.0" width="87.8" height="20.0" fill="#e0ebff" rx="10.0"/>
+<text x="1514.0" y="1345.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#2563eb">进行中 6 / 134</text>
+<rect x="1000.0" y="1356.0" width="760.0" height="30.0" fill="#ffffff"/>
+<text x="1010.0" y="1376.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">2</text>
+<text x="1064.0" y="1376.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937">卷二 寻找快乐并不难（15 单元）</text>
+<text x="1332.0" y="1376.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">183</text>
+<text x="1396.0" y="1376.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">第 4–6 周</text>
+<rect x="1506.0" y="1361.0" width="49.0" height="20.0" fill="#f3f4f6" rx="10.0"/>
+<text x="1514.0" y="1375.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280">未开始</text>
+<rect x="1000.0" y="1386.0" width="760.0" height="30.0" fill="#fafbfc"/>
+<text x="1010.0" y="1406.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">3</text>
+<text x="1064.0" y="1406.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937">卷三 快乐的真谛（12 单元）</text>
+<text x="1332.0" y="1406.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">168</text>
+<text x="1396.0" y="1406.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">第 7–9 周</text>
+<rect x="1506.0" y="1391.0" width="49.0" height="20.0" fill="#f3f4f6" rx="10.0"/>
+<text x="1514.0" y="1405.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280">未开始</text>
+<rect x="1000.0" y="1416.0" width="760.0" height="30.0" fill="#ffffff"/>
+<text x="1010.0" y="1436.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">4</text>
+<text x="1064.0" y="1436.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#1f2937">卷四 快乐前行（22 单元）</text>
+<text x="1332.0" y="1436.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">211</text>
+<text x="1396.0" y="1436.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">第 10–12 周</text>
+<rect x="1506.0" y="1421.0" width="49.0" height="20.0" fill="#f3f4f6" rx="10.0"/>
+<text x="1514.0" y="1435.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b7280">未开始</text>
+<line x1="1000.0" y1="1446.0" x2="1760.0" y2="1446.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1010.0" y="1468.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#6b7280">合计 705 段 · 按 12 段/天、每周 5 天估算约 12 周；每卷各章都确认后做一次整卷 refresh。</text>
+<rect x="1000.0" y="1486.0" width="760.0" height="132.0" fill="#ffffff" rx="10" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="1016.0" y="1512.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="bold">后续协作版（V2）预留 — V1 界面不显示这些入口</text>
+<text x="1020.0" y="1536.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">·  任务分发：按单元派给二审 / 三审，首页变为「我的任务」</text>
+<text x="1020.0" y="1556.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">·  角色与权限：二审只批注、三审改稿、裁决人落稿、批准人批准</text>
+<text x="1020.0" y="1576.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">·  段级软锁与心跳；他人正在编辑时只读并提示</text>
+<text x="1020.0" y="1596.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">·  批注流转与 @ 提醒；多人进度看板</text>
+<rect x="40.0" y="1646.0" width="1720.0" height="34.0" fill="#ffffff" rx="8" stroke="#d9dee7" stroke-width="1"/>
+<text x="56.0" y="1668.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#374151">快捷键：J / K 上下段 · Enter 编辑当前句组 · Esc 退出编辑 · A 采纳 · R 不采纳 · N 下一条未决定意见 · ⌘⇧↵ 确认本段 · / 搜索 · ⌘K 跳转单元</text>
+</svg>

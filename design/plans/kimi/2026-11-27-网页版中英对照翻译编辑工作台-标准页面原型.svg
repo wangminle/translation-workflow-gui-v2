@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+  <title id="title">网页版中英对照翻译编辑工作台——标准页面原型</title>
+  <desc id="desc">展示书目导航、篇章树、左中文右英文工作区、AI与人工意见抽屉、候选与版本状态。</desc>
+  <defs>
+    <style>
+      .ui { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; }
+      .cn { font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; fill: #25324a; }
+      .en { font-family: Georgia, "Times New Roman", serif; fill: #25324a; }
+      .t12 { font-size: 12px; } .t13 { font-size: 13px; } .t14 { font-size: 14px; }
+      .t15 { font-size: 15px; } .t16 { font-size: 16px; } .t18 { font-size: 18px; }
+      .t20 { font-size: 20px; } .t24 { font-size: 24px; }
+      .regular { font-weight: 400; } .medium { font-weight: 500; } .semibold { font-weight: 600; } .bold { font-weight: 700; }
+      .primary { fill: #17233b; } .secondary { fill: #65718a; } .muted { fill: #8a94a8; }
+      .blue { fill: #2864dc; } .green { fill: #19875d; } .amber { fill: #a65c08; } .red { fill: #c33b45; }
+      .card { fill: #ffffff; stroke: #dfe4ed; stroke-width: 1; }
+      .soft-shadow { filter: url(#shadow); }
+      .icon { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#17233b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4e8cff"/><stop offset="1" stop-color="#2455d6"/>
+    </linearGradient>
+    <linearGradient id="activeRow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5f9ff"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <symbol id="search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5" class="icon"/><path d="M15.5 15.5L21 21" class="icon"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24">
+      <path d="M8 10l4 4 4-4" class="icon"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 016.5 3H11v16H6.5A2.5 2.5 0 004 21.5zM20 5.5A2.5 2.5 0 0017.5 3H13v16h4.5a2.5 2.5 0 012.5 2.5z" class="icon"/>
+    </symbol>
+    <symbol id="columns" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="7" height="16" rx="1.5" class="icon"/><rect x="14" y="4" width="7" height="16" rx="1.5" class="icon"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" class="icon"/><path d="M12 7v5l3 2" class="icon"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" class="icon"/><path d="M8 12.5l2.5 2.5L16 9.5" class="icon"/>
+    </symbol>
+  </defs>
+
+  <rect width="1800" height="1120" fill="#f3f5f9"/>
+
+  <!-- 顶部应用栏 -->
+  <g class="ui">
+    <rect x="0" y="0" width="1800" height="64" fill="#ffffff"/>
+    <line x1="0" y1="64" x2="1800" y2="64" stroke="#dfe4ed"/>
+    <rect x="20" y="14" width="36" height="36" rx="10" fill="url(#logoGradient)"/>
+    <path d="M29 25h7v14h-7a4 4 0 00-4 4V29a4 4 0 014-4zm18 0h-7v14h7a4 4 0 014 4V29a4 4 0 00-4-4z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="68" y="30" class="t18 bold primary">译境</text>
+    <text x="68" y="47" class="t11 secondary" font-size="11">TRANSLATION STUDIO</text>
+    <line x1="226" y1="16" x2="226" y2="48" stroke="#e2e6ee"/>
+    <use href="#book" x="250" y="20" width="24" height="24" color="#65718a"/>
+    <text x="284" y="38" class="t15 medium primary">快乐之源</text>
+    <text x="365" y="38" class="t14 secondary">/ 卷一 / 第11篇</text>
+    <use href="#chevron" x="470" y="20" width="22" height="22" color="#8a94a8"/>
+
+    <rect x="585" y="18" width="92" height="28" rx="14" fill="#fff5e8"/>
+    <circle cx="601" cy="32" r="4" fill="#d57b16"/>
+    <text x="612" y="37" class="t12 amber medium">测试环境</text>
+    <rect x="689" y="18" width="112" height="28" rx="14" fill="#eef8f3"/>
+    <circle cx="705" cy="32" r="4" fill="#25a675"/>
+    <text x="716" y="37" class="t12 green medium">草稿已保存</text>
+    <text x="820" y="37" class="t12 muted">19:36:42</text>
+
+    <rect x="1328" y="15" width="116" height="34" rx="8" fill="#ffffff" stroke="#d9e0eb"/>
+    <circle cx="1348" cy="32" r="5" fill="#25a675"/>
+    <text x="1360" y="37" class="t13 secondary">引擎已连接</text>
+    <circle cx="1512" cy="32" r="17" fill="#eef2ff"/>
+    <path d="M1505 34h14M1512 27v14" stroke="#536dfe" stroke-width="1.5"/>
+    <circle cx="1560" cy="32" r="17" fill="#f3f4f8"/>
+    <path d="M1554 36h12M1556 31h8M1558 26h4" stroke="#65718a" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="1620" cy="32" r="18" fill="#e7edff"/>
+    <text x="1620" y="37" text-anchor="middle" class="t13 blue semibold">林</text>
+    <text x="1648" y="37" class="t14 medium primary">林编辑</text>
+    <use href="#chevron" x="1724" y="20" width="22" height="22" color="#8a94a8"/>
+  </g>
+
+  <!-- 全局导航 Rail -->
+  <g class="ui">
+    <rect x="0" y="64" width="64" height="1056" fill="#14213a"/>
+    <rect x="0" y="132" width="64" height="58" fill="#213659"/>
+    <rect x="0" y="132" width="3" height="58" fill="#6f9cff"/>
+    <g color="#aebbd0"><use href="#book" x="20" y="88" width="24" height="24"/></g>
+    <g color="#ffffff"><use href="#columns" x="20" y="149" width="24" height="24"/></g>
+    <g color="#aebbd0">
+      <path d="M22 230h20M25 223h14M28 237h8" class="icon"/>
+      <circle cx="32" cy="296" r="10" class="icon"/><path d="M27 296l3 3 7-7" class="icon"/>
+      <path d="M22 362h20v16H22zM26 358v4M38 358v4M26 370h12" class="icon"/>
+      <path d="M23 435h18M23 441h18M23 447h12" class="icon"/>
+    </g>
+    <circle cx="32" cy="1060" r="15" fill="#263b5d"/>
+    <text x="32" y="1065" text-anchor="middle" font-size="14" fill="#c8d4e7">?</text>
+  </g>
+
+  <!-- 篇章导航 -->
+  <g class="ui">
+    <rect x="64" y="64" width="244" height="1056" fill="#ffffff"/>
+    <line x1="308" y1="64" x2="308" y2="1120" stroke="#dfe4ed"/>
+    <text x="84" y="96" class="t13 semibold secondary">书目与篇章</text>
+    <text x="272" y="96" text-anchor="end" class="t12 blue">管理</text>
+    <rect x="80" y="112" width="212" height="36" rx="8" fill="#f5f7fa"/>
+    <use href="#search" x="90" y="121" width="18" height="18" color="#8a94a8"/>
+    <text x="116" y="135" class="t13 muted">搜索篇章或块 ID</text>
+    <text x="278" y="135" text-anchor="end" class="t12 muted">⌘K</text>
+
+    <rect x="80" y="162" width="212" height="34" rx="7" fill="#f7f9fc"/>
+    <text x="92" y="184" class="t13 secondary">全部状态</text>
+    <use href="#chevron" x="258" y="168" width="20" height="20" color="#8a94a8"/>
+    <text x="84" y="220" class="t12 muted">单元进度：已验收 / 全部</text>
+    <text x="280" y="220" text-anchor="end" class="t12 secondary">38 / 61</text>
+    <rect x="84" y="230" width="196" height="4" rx="2" fill="#e8ecf3"/>
+    <rect x="84" y="230" width="122" height="4" rx="2" fill="#4d7fea"/>
+
+    <path d="M88 259l4 4 4-4" fill="none" stroke="#65718a" stroke-width="1.5"/>
+    <text x="106" y="266" class="t14 semibold primary">卷一</text>
+    <text x="278" y="266" text-anchor="end" class="t12 secondary">12 篇</text>
+
+    <rect x="76" y="280" width="220" height="48" rx="8" fill="#eef4ff"/>
+    <rect x="76" y="280" width="3" height="48" rx="1.5" fill="#2864dc"/>
+    <circle cx="94" cy="298" r="8" fill="#2864dc"/>
+    <text x="94" y="302" text-anchor="middle" font-size="11" fill="#fff">11</text>
+    <text x="112" y="300" class="t14 blue semibold">如法修行</text>
+    <text x="112" y="318" class="t11 secondary" font-size="11">24 块 · 候选 A · 待复核 3</text>
+    <circle cx="278" cy="302" r="4" fill="#2864dc"/>
+
+    <g class="t14 primary">
+      <text x="112" y="354">人生苦旅</text><text x="112" y="398">苦从何来</text>
+      <text x="112" y="442">狂心如醉象</text><text x="112" y="486">秘密储藏室</text>
+      <text x="112" y="530">可怕的心浪</text><text x="112" y="574">自找苦吃</text>
+      <text x="112" y="618">冷漠你我</text><text x="112" y="662">身体中的宇宙</text>
+    </g>
+    <g font-size="11" class="secondary">
+      <text x="94" y="354">01</text><text x="94" y="398">02</text><text x="94" y="442">03</text>
+      <text x="94" y="486">04</text><text x="94" y="530">05</text><text x="94" y="574">06</text>
+      <text x="94" y="618">07</text><text x="94" y="662">08</text>
+    </g>
+    <g>
+      <circle cx="276" cy="349" r="8" fill="#e8f7f0"/><path d="M272 349l3 3 5-6" fill="none" stroke="#19875d" stroke-width="1.4"/>
+      <circle cx="276" cy="393" r="8" fill="#e8f7f0"/><path d="M272 393l3 3 5-6" fill="none" stroke="#19875d" stroke-width="1.4"/>
+      <circle cx="276" cy="437" r="8" fill="#fff2df"/><text x="276" y="441" text-anchor="middle" font-size="11" fill="#a65c08">2</text>
+      <circle cx="276" cy="481" r="8" fill="#e8f7f0"/><path d="M272 481l3 3 5-6" fill="none" stroke="#19875d" stroke-width="1.4"/>
+      <circle cx="276" cy="525" r="8" fill="#fff2df"/><text x="276" y="529" text-anchor="middle" font-size="11" fill="#a65c08">1</text>
+      <circle cx="276" cy="569" r="8" fill="#e8f7f0"/><path d="M272 569l3 3 5-6" fill="none" stroke="#19875d" stroke-width="1.4"/>
+      <circle cx="276" cy="613" r="8" fill="#e8f7f0"/><path d="M272 613l3 3 5-6" fill="none" stroke="#19875d" stroke-width="1.4"/>
+      <circle cx="276" cy="657" r="8" fill="#edf0f5"/><text x="276" y="661" text-anchor="middle" font-size="10" fill="#65718a">8</text>
+    </g>
+    <path d="M88 700l4 4 4-4" fill="none" stroke="#65718a" stroke-width="1.5"/>
+    <text x="106" y="707" class="t14 semibold primary">卷二</text>
+    <text x="278" y="707" text-anchor="end" class="t12 secondary">16 篇</text>
+    <path d="M88 741l4 4 4-4" fill="none" stroke="#65718a" stroke-width="1.5"/>
+    <text x="106" y="748" class="t14 semibold primary">卷三</text>
+    <text x="278" y="748" text-anchor="end" class="t12 secondary">15 篇</text>
+
+    <rect x="80" y="1000" width="212" height="84" rx="10" fill="#f7f9fc"/>
+    <text x="94" y="1025" class="t12 secondary">当前单元</text>
+    <text x="94" y="1048" class="t13 medium primary">Step4 已验收 · 21 / 24</text>
+    <text x="94" y="1070" class="t12 amber">3 块待人工复核</text>
+  </g>
+
+  <!-- 工作区标题 -->
+  <g class="ui">
+    <rect x="308" y="64" width="1492" height="126" fill="#ffffff"/>
+    <text x="332" y="94" class="t12 secondary">对照工作区 / 卷一 / 第11篇</text>
+    <text x="332" y="128" class="t24 bold primary">如法修行</text>
+    <rect x="446" y="107" width="68" height="25" rx="13" fill="#eef4ff"/>
+    <text x="480" y="124" text-anchor="middle" class="t12 blue medium">候选 A</text>
+    <text x="530" y="125" class="t12 secondary">结构 r3 · 24 块 · 当前采用稿</text>
+
+    <rect x="1174" y="96" width="116" height="36" rx="8" fill="#ffffff" stroke="#cfd7e5"/>
+    <path d="M1190 114h14M1197 107v14" stroke="#536dfe" stroke-width="1.5"/>
+    <text x="1213" y="119" class="t13 primary">运行任务</text>
+    <rect x="1302" y="96" width="116" height="36" rx="8" fill="#ffffff" stroke="#cfd7e5"/>
+    <path d="M1318 108v13M1313 113h10" stroke="#65718a" stroke-width="1.5"/>
+    <text x="1337" y="119" class="t13 primary">提交复核</text>
+    <rect x="1430" y="96" width="116" height="36" rx="8" fill="#2864dc"/>
+    <path d="M1447 108h12v14h-12zM1450 111h6M1450 115h6" fill="none" stroke="#fff" stroke-width="1.3"/>
+    <text x="1468" y="119" class="t13 medium" fill="#ffffff">生成产物</text>
+    <rect x="1558" y="96" width="202" height="36" rx="8" fill="#ffffff" stroke="#cfd7e5"/>
+    <text x="1574" y="119" class="t13 secondary">当前：人工编辑</text>
+    <use href="#chevron" x="1728" y="103" width="20" height="20" color="#65718a"/>
+
+    <text x="332" y="169" class="t14 blue semibold">对照编辑</text>
+    <text x="430" y="169" class="t14 secondary">阶段产物</text>
+    <text x="528" y="169" class="t14 secondary">版本历史</text>
+    <text x="626" y="169" class="t14 secondary">运行记录</text>
+    <line x1="328" y1="185" x2="402" y2="185" stroke="#2864dc" stroke-width="3"/>
+    <line x1="308" y1="188" x2="1800" y2="188" stroke="#e4e8f0"/>
+  </g>
+
+  <!-- 工具栏 -->
+  <g class="ui">
+    <rect x="308" y="189" width="1492" height="54" fill="#fafbfc"/>
+    <rect x="328" y="199" width="222" height="34" rx="7" fill="#ffffff" stroke="#dfe4ed"/>
+    <use href="#search" x="338" y="207" width="18" height="18" color="#8a94a8"/>
+    <text x="364" y="221" class="t13 muted">在当前篇搜索中英文</text>
+    <rect x="562" y="199" width="90" height="34" rx="7" fill="#ffffff" stroke="#dfe4ed"/>
+    <text x="578" y="221" class="t13 secondary">全部块</text><use href="#chevron" x="622" y="206" width="18" height="18" color="#8a94a8"/>
+    <rect x="664" y="199" width="88" height="34" rx="7" fill="#ffffff" stroke="#dfe4ed"/>
+    <text x="680" y="221" class="t13 secondary">句组视图</text>
+    <rect x="764" y="199" width="88" height="34" rx="7" fill="#ffffff" stroke="#dfe4ed"/>
+    <text x="780" y="221" class="t13 secondary">显示差异</text>
+    <rect x="864" y="199" width="108" height="34" rx="7" fill="#ffffff" stroke="#dfe4ed"/>
+    <text x="880" y="221" class="t13 secondary">候选比较</text>
+    <rect x="984" y="199" width="112" height="34" rx="7" fill="#eef4ff"/>
+    <circle cx="1001" cy="216" r="4" fill="#2864dc"/>
+    <text x="1012" y="221" class="t13 blue">同步滚动 开</text>
+    <text x="1130" y="221" class="t12 secondary">字号</text>
+    <text x="1170" y="221" class="t14 primary">A−</text><text x="1202" y="221" class="t16 primary">A＋</text>
+    <text x="1392" y="221" text-anchor="end" class="t12 secondary">21 / 24 已验收</text>
+    <circle cx="1410" cy="216" r="4" fill="#25a675"/>
+  </g>
+
+  <!-- 双栏标题 -->
+  <g class="ui">
+    <rect x="328" y="255" width="548" height="46" rx="9 9 0 0" fill="#f8f9fb" stroke="#dfe4ed"/>
+    <rect x="888" y="255" width="548" height="46" rx="9 9 0 0" fill="#f8f9fb" stroke="#dfe4ed"/>
+    <text x="346" y="284" class="t14 semibold primary">中文原文</text>
+    <rect x="428" y="265" width="48" height="22" rx="11" fill="#eceff4"/>
+    <text x="452" y="280" text-anchor="middle" class="t11 secondary" font-size="11">只读</text>
+    <text x="858" y="283" text-anchor="end" class="t12 muted">左栏 50%</text>
+    <text x="906" y="284" class="t14 semibold primary">English · 当前采用稿</text>
+    <rect x="1077" y="265" width="62" height="22" rx="11" fill="#e8f7f0"/>
+    <text x="1108" y="280" text-anchor="middle" class="t11 green" font-size="11">可编辑</text>
+    <text x="1418" y="283" text-anchor="end" class="t12 muted">右栏 50%</text>
+  </g>
+
+  <!-- 第一块：标题 -->
+  <g class="ui">
+    <rect x="328" y="310" width="548" height="92" rx="8" class="card"/>
+    <rect x="888" y="310" width="548" height="92" rx="8" class="card"/>
+    <text x="346" y="332" class="t11 muted" font-size="11">U11-P0001 · 章标题</text>
+    <text x="346" y="373" class="cn t24 bold">如法修行</text>
+    <text x="906" y="332" class="t11 muted" font-size="11">step4 · A · 已验收</text>
+    <text x="906" y="372" class="en t24 bold">Practicing the Dharma</text>
+    <circle cx="854" cy="350" r="9" fill="#e8f7f0"/><path d="M850 350l3 3 5-6" fill="none" stroke="#19875d" stroke-width="1.4"/>
+  </g>
+
+  <!-- 第二块：活动编辑 -->
+  <g class="ui">
+    <rect x="328" y="414" width="548" height="238" rx="8" fill="url(#activeRow)" stroke="#8fb2f4" stroke-width="1.2"/>
+    <rect x="888" y="414" width="548" height="238" rx="8" fill="#ffffff" stroke="#2864dc" stroke-width="1.6"/>
+    <rect x="328" y="414" width="3" height="238" rx="1.5" fill="#2864dc"/>
+    <text x="346" y="438" class="t11 muted" font-size="11">U11-P0002 · 正文 · 源文 p.41</text>
+    <rect x="755" y="423" width="48" height="21" rx="10" fill="#fff2df"/>
+    <text x="779" y="438" text-anchor="middle" class="t11 amber" font-size="11">术语 1</text>
+    <rect x="810" y="423" width="48" height="21" rx="10" fill="#fdecef"/>
+    <text x="834" y="438" text-anchor="middle" class="t11 red" font-size="11">问题 1</text>
+    <text x="346" y="474" class="cn t17" font-size="17">修行并不是一种形式，而是要认识</text>
+    <text x="346" y="502" class="cn t17" font-size="17">自己的心。若只在外表上模仿，却没有</text>
+    <text x="346" y="530" class="cn t17" font-size="17">改变内心的烦恼，就很难得到真正的</text>
+    <text x="346" y="558" class="cn t17" font-size="17">利益。</text>
+    <line x1="346" y1="586" x2="858" y2="586" stroke="#e5eaf2"/>
+    <text x="346" y="610" class="t12 secondary">句组：3 中文句 → 3 英文句</text>
+    <text x="346" y="633" class="t12 blue">查看来源与指纹</text>
+
+    <text x="906" y="438" class="t11 muted" font-size="11">ov_7F2A · human_review · 草稿 r8</text>
+    <rect x="1260" y="423" width="76" height="21" rx="10" fill="#e8f7f0"/>
+    <text x="1298" y="438" text-anchor="middle" class="t11 green" font-size="11">草稿已保存</text>
+    <rect x="1344" y="423" width="74" height="21" rx="10" fill="#eef4ff"/>
+    <text x="1381" y="438" text-anchor="middle" class="t11 blue" font-size="11">AI 意见 2</text>
+    <text x="906" y="474" class="en t16">Practice is not a matter of form; it is about</text>
+    <text x="906" y="500" class="en t16">coming to know our own mind. If we merely</text>
+    <text x="906" y="526" class="en t16">imitate the outer appearance without changing</text>
+    <text x="906" y="552" class="en t16">the afflictions within, it will be difficult to gain</text>
+    <text x="906" y="578" class="en t16">any true benefit.</text>
+    <rect x="1055" y="555" width="91" height="24" rx="4" fill="#fff2df" opacity="0.75"/>
+    <text x="906" y="610" class="t12 secondary">最后保存：林编辑 · 19:36:42</text>
+    <rect x="1285" y="599" width="133" height="34" rx="7" fill="#2864dc"/>
+    <text x="1351" y="621" text-anchor="middle" class="t13 medium" fill="#fff">提交为新版本</text>
+  </g>
+
+  <!-- 第三块：带警告 -->
+  <g class="ui">
+    <rect x="328" y="664" width="548" height="178" rx="8" class="card"/>
+    <rect x="888" y="664" width="548" height="178" rx="8" class="card"/>
+    <text x="346" y="688" class="t11 muted" font-size="11">U11-P0003 · 正文 · 源文 p.41</text>
+    <rect x="792" y="673" width="66" height="21" rx="10" fill="#fff2df"/>
+    <text x="825" y="688" text-anchor="middle" class="t11 amber" font-size="11">待复核 1</text>
+    <text x="346" y="725" class="cn t17" font-size="17">我们常常以为，痛苦来自外在的环境。</text>
+    <text x="346" y="753" class="cn t17" font-size="17">实际上，执著和分别才让痛苦不断增长。</text>
+    <text x="346" y="803" class="t12 blue">展开句组与历史意见</text>
+    <text x="906" y="688" class="t11 muted" font-size="11">ov_81BC · step4 · 已生成</text>
+    <rect x="1352" y="673" width="66" height="21" rx="10" fill="#fff2df"/>
+    <text x="1385" y="688" text-anchor="middle" class="t11 amber" font-size="11">待复核</text>
+    <text x="906" y="725" class="en t16">We often believe that suffering comes from our</text>
+    <text x="906" y="751" class="en t16">external circumstances. In reality, it is attachment</text>
+    <text x="906" y="777" class="en t16">and discrimination that allow it to keep growing.</text>
+    <text x="906" y="814" class="t12 amber">1 条人工意见待处理</text>
+  </g>
+
+  <!-- 第四块 -->
+  <g class="ui">
+    <rect x="328" y="854" width="548" height="158" rx="8" class="card"/>
+    <rect x="888" y="854" width="548" height="158" rx="8" class="card"/>
+    <text x="346" y="878" class="t11 muted" font-size="11">U11-P0004 · 正文 · 源文 p.42</text>
+    <text x="346" y="915" class="cn t17" font-size="17">因此，修行要从当下的一念开始，</text>
+    <text x="346" y="943" class="cn t17" font-size="17">在每一个境界中观察并调整自己的发心。</text>
+    <text x="346" y="986" class="t12 green">✓ 当前版本已验收</text>
+    <text x="906" y="878" class="t11 muted" font-size="11">ov_91D0 · human_review · 已验收</text>
+    <text x="906" y="915" class="en t16">Therefore, practice begins with the thought in</text>
+    <text x="906" y="941" class="en t16">this very moment. In every situation, we observe</text>
+    <text x="906" y="967" class="en t16">and adjust our motivation.</text>
+    <text x="906" y="994" class="t12 green">✓ 林复核 · 绑定当前版本</text>
+  </g>
+
+  <!-- 中间拖拽条 -->
+  <rect x="878" y="255" width="8" height="757" fill="#f3f5f9"/>
+  <rect x="880" y="594" width="4" height="76" rx="2" fill="#c5cede"/>
+  <circle cx="882" cy="614" r="1" fill="#fff"/><circle cx="882" cy="632" r="1" fill="#fff"/><circle cx="882" cy="650" r="1" fill="#fff"/>
+
+  <!-- 右侧详情抽屉 -->
+  <g class="ui">
+    <rect x="1450" y="255" width="330" height="757" rx="10" fill="#ffffff" stroke="#dfe4ed" class="soft-shadow"/>
+    <text x="1470" y="286" class="t16 semibold primary">块详情</text>
+    <rect x="1698" y="268" width="60" height="24" rx="12" fill="#eef4ff"/>
+    <text x="1728" y="284" text-anchor="middle" class="t11 blue" font-size="11">P0002</text>
+    <line x1="1450" y1="302" x2="1780" y2="302" stroke="#e4e8f0"/>
+    <text x="1470" y="329" class="t13 blue semibold">意见 3</text>
+    <text x="1540" y="329" class="t13 secondary">问题 1</text>
+    <text x="1610" y="329" class="t13 secondary">句组</text>
+    <text x="1670" y="329" class="t13 secondary">版本</text>
+    <line x1="1466" y1="345" x2="1518" y2="345" stroke="#2864dc" stroke-width="2.5"/>
+
+    <rect x="1466" y="362" width="298" height="230" rx="9" fill="#f8faff" stroke="#cfddf6"/>
+    <circle cx="1486" cy="384" r="10" fill="#e7efff"/>
+    <path d="M1482 384l3 3 6-7" fill="none" stroke="#2864dc" stroke-width="1.5"/>
+    <text x="1504" y="389" class="t13 blue semibold">AI 审核建议</text>
+    <rect x="1664" y="374" width="82" height="22" rx="11" fill="#fff2df"/>
+    <text x="1705" y="389" text-anchor="middle" class="t11 amber" font-size="11">L2 · 风格</text>
+    <text x="1482" y="420" class="t12 secondary">问题片段</text>
+    <rect x="1482" y="430" width="264" height="34" rx="6" fill="#fff7e9"/>
+    <text x="1492" y="452" class="en t13">“any true benefit”</text>
+    <text x="1482" y="487" class="t12 secondary">建议表达</text>
+    <text x="1482" y="510" class="en t14">“genuine benefit”</text>
+    <text x="1482" y="538" class="t12 secondary">理由：措辞更自然，避免口语化。</text>
+    <rect x="1482" y="552" width="96" height="28" rx="6" fill="#2864dc"/>
+    <text x="1530" y="571" text-anchor="middle" class="t12 medium" fill="#fff">采纳建议</text>
+    <rect x="1588" y="552" width="96" height="28" rx="6" fill="#ffffff" stroke="#cfd7e5"/>
+    <text x="1636" y="571" text-anchor="middle" class="t12 secondary">不采纳</text>
+
+    <rect x="1466" y="606" width="298" height="136" rx="9" fill="#ffffff" stroke="#dfe4ed"/>
+    <circle cx="1488" cy="630" r="12" fill="#e9edff"/>
+    <text x="1488" y="635" text-anchor="middle" class="t11 blue" font-size="11">周</text>
+    <text x="1508" y="628" class="t13 medium primary">周复核</text>
+    <text x="1508" y="646" class="t11 muted" font-size="11">19:21 · 绑定 ov_7F2A</text>
+    <text x="1482" y="677" class="t13 primary">请确认 benefit 的译法是否</text>
+    <text x="1482" y="699" class="t13 primary">与全书其他篇章保持一致。</text>
+    <text x="1482" y="725" class="t12 blue">回复 · 创建任务 · 查看上下文</text>
+
+    <rect x="1466" y="756" width="298" height="106" rx="9" fill="#fffaf1" stroke="#f0d8ac"/>
+    <circle cx="1486" cy="780" r="9" fill="#f2a43a"/>
+    <text x="1486" y="784" text-anchor="middle" class="t12" fill="#fff">!</text>
+    <text x="1504" y="785" class="t13 amber semibold">待处理任务 · TSK-0031</text>
+    <text x="1482" y="814" class="t12 secondary">核对“真实利益”的全书术语一致性</text>
+    <text x="1482" y="842" class="t12 amber">负责人：周复核 · 今日到期</text>
+
+    <rect x="1466" y="878" width="298" height="114" rx="9" fill="#f7f9fc"/>
+    <text x="1482" y="903" class="t12 semibold secondary">版本与证据</text>
+    <text x="1482" y="928" class="t11 muted" font-size="11">结构版本</text><text x="1738" y="928" text-anchor="end" class="t12 primary">r3 · 源文指纹匹配</text>
+    <text x="1482" y="951" class="t11 muted" font-size="11">英文版本</text><text x="1738" y="951" text-anchor="end" class="t12 primary">ov_7F2A / 草稿 r8</text>
+    <text x="1482" y="974" class="t11 muted" font-size="11">句组映射</text><text x="1738" y="974" text-anchor="end" class="t12 green">已核验</text>
+  </g>
+
+  <!-- 底部状态栏 -->
+  <g class="ui">
+    <rect x="308" y="1030" width="1492" height="90" fill="#ffffff"/>
+    <line x1="308" y1="1030" x2="1800" y2="1030" stroke="#dfe4ed"/>
+    <text x="332" y="1058" class="t12 secondary">第 1–4 / 24 块</text>
+    <circle cx="446" cy="1053" r="4" fill="#25a675"/>
+    <text x="458" y="1058" class="t12 secondary">所有可见草稿已保存</text>
+    <text x="650" y="1058" class="t12 secondary">同步滚动已开启</text>
+    <text x="850" y="1058" class="t12 secondary">当前单元：3 块待复核 · 1 个阻断问题</text>
+    <rect x="1518" y="1042" width="116" height="32" rx="7" fill="#ffffff" stroke="#cfd7e5"/>
+    <text x="1576" y="1063" text-anchor="middle" class="t12 secondary">上一待办</text>
+    <rect x="1644" y="1042" width="116" height="32" rx="7" fill="#eef4ff"/>
+    <text x="1702" y="1063" text-anchor="middle" class="t12 blue medium">下一待办 →</text>
+    <text x="332" y="1095" class="t11 muted" font-size="11">原型说明：中文源文默认只读；自动保存仅更新草稿，显式提交后才生成可供复核与导出引用的新版本。</text>
+    <text x="1760" y="1095" text-anchor="end" class="t11 muted" font-size="11">标准页面 · 1800 × 1120 · 2026-11-27</text>
+  </g>
+</svg>

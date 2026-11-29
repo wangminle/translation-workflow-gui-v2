@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1130" viewBox="0 0 1700 1130" role="img" aria-labelledby="t d" xml:lang="zh-CN" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+<title id="t">图 4 · 一个段落的状态：人推进，系统只作废</title>
+<desc id="d">合并 glm5.4 的复核状态、opus5.5 的段落状态机和 gemini 的返工分支。蓝色实线只能由人触发，红色虚线由系统触发。</desc>
+<defs><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="1700" height="1130" fill="#ffffff"/>
+<text x="48.0" y="62.0" font-size="28" font-weight="700" fill="#1f2937" text-anchor="start">图 4 · 一个段落的状态：人推进，系统只作废</text>
+<text x="48.0" y="95.8" font-size="15" font-weight="400" fill="#64748b" text-anchor="start">合并 glm5.4 的复核状态、opus5.5 的段落状态机和 gemini 的返工分支。蓝色实线只能由人触发；红色虚线由系统触发，并且必须告诉人为什么。</text>
+<rect x="40.0" y="140.0" width="1620.0" height="520.0" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="64.0" y="178.0" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">段落状态机</text>
+<text x="1636.0" y="178.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">蓝实线：人推进   ｜   红虚线：系统作废（并说明原因）</text>
+<rect x="80.0" y="230.0" width="220.0" height="92.0" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<text x="190.0" y="268.0" font-size="18" font-weight="700" fill="#64748b" text-anchor="middle">未处理</text>
+<text x="190.0" y="296.0" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">无草稿、无结论</text>
+<rect x="400.0" y="230.0" width="220.0" height="92.0" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<text x="510.0" y="268.0" font-size="18" font-weight="700" fill="#b45309" text-anchor="middle">处理中</text>
+<text x="510.0" y="296.0" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">有草稿、意见未决，或补丁被拦</text>
+<rect x="800.0" y="230.0" width="220.0" height="92.0" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+<text x="910.0" y="268.0" font-size="18" font-weight="700" fill="#15803d" text-anchor="middle">已确认</text>
+<text x="910.0" y="296.0" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">必决事项清零，绑定英文指纹</text>
+<rect x="1200.0" y="230.0" width="220.0" height="92.0" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1310.0" y="268.0" font-size="18" font-weight="700" fill="#2563eb" text-anchor="middle">已落稿</text>
+<text x="1310.0" y="296.0" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">写回 step4 并重签证书，只读</text>
+<rect x="400.0" y="480.0" width="220.0" height="92.0" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="510.0" y="518.0" font-size="18" font-weight="700" fill="#7c3aed" text-anchor="middle">等待答复</text>
+<text x="510.0" y="546.0" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">疑问挂在句上，段从待办队列挪出</text>
+<rect x="800.0" y="480.0" width="220.0" height="92.0" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="910.0" y="518.0" font-size="18" font-weight="700" fill="#dc2626" text-anchor="middle">需重新审校</text>
+<text x="910.0" y="546.0" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">上游变了，或返工出了新稿</text>
+<path d="M 300 276 H 400" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="350.0" y="266.0" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">编辑 / 做决定</text>
+<path d="M 620 276 H 800" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="710.0" y="266.0" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">确认本段 ⌘⏎</text>
+<path d="M 1020 276 H 1200" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="1110.0" y="266.0" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">核定落稿（整章）</text>
+<path d="M 480 322 V 480" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="470.0" y="406.0" font-size="13" font-weight="700" fill="#2563eb" text-anchor="end">提疑问</text>
+<path d="M 580 480 V 322" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="530.0" y="406.0" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">得到答复</text>
+<path d="M 610 322 V 400 H 850 V 480" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="730.0" y="392.0" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">登记返工，等新产物</text>
+<path d="M 910 572 V 620 H 340 V 296 H 400" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="625.0" y="614.0" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">人重看后继续</text>
+<path d="M 910 230 V 190 H 510 V 230" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr-red)"/>
+<text x="710.0" y="214.0" font-size="12.5" font-weight="600" fill="#dc2626" text-anchor="middle">再改正文 → 确认失效</text>
+<path d="M 910 322 V 480" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr-red)"/>
+<text x="898.0" y="350.0" font-size="12.5" font-weight="600" fill="#dc2626" text-anchor="end">上游指纹变化</text>
+<path d="M 1310 322 V 360 H 980 V 480" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr-red)"/>
+<text x="1145.0" y="352.0" font-size="12.5" font-weight="600" fill="#dc2626" text-anchor="middle">流水线重跑</text>
+<rect x="1080.0" y="392.0" width="540.0" height="208.0" rx="12" fill="#fff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1098.0" y="424.0" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">「确认本段」的前置条件（处理中 → 已确认）</text>
+<text x="1098.0" y="458.0" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start">红线意见有决定 · 「不同意」批注有决定</text>
+<text x="1098.0" y="486.0" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start">无错误级质检 · 草稿已保存</text>
+<text x="1098.0" y="514.0" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">任一不满足：按钮置灰，并写明缺什么（opus 原型：「1 条意见未决定」）</text>
+<text x="1098.0" y="557.5" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">代价：一次击键；确认后这一段折叠成一行</text>
+<rect x="40.0" y="690.0" width="830.0" height="360.0" rx="14" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="58.0" y="726.0" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">一眼可答的五个问题（状态不清楚，人就得分心去核实）</text>
+<rect x="50.0" y="742.0" width="810.0" height="52.0" rx="8" fill="#f1f5f9"/>
+<text x="66.0" y="770.0" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">这是谁的文字？</text>
+<text x="262.0" y="770.0" font-size="13.5" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">视图标签「审前 step3 / AI 修订稿 / 当前稿」＋ 稿件状态徽标</text>
+<text x="66.0" y="824.0" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">存了没？</text>
+<text x="262.0" y="824.0" font-size="13.5" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">「草稿已保存 19:52」</text>
+<rect x="50.0" y="850.0" width="810.0" height="52.0" rx="8" fill="#f1f5f9"/>
+<text x="66.0" y="878.0" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">确认了没？</text>
+<text x="262.0" y="878.0" font-size="13.5" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">段尾「✓ 已确认」，或「1 条意见未决定」</text>
+<text x="66.0" y="932.0" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">落稿、批准了没？</text>
+<text x="262.0" y="932.0" font-size="13.5" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">「已落稿」「已批准稳定稿」徽标</text>
+<rect x="50.0" y="958.0" width="810.0" height="52.0" rx="8" fill="#f1f5f9"/>
+<text x="66.0" y="986.0" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">这段还差什么？</text>
+<text x="262.0" y="986.0" font-size="13.5" font-weight="400" fill="#64748b" text-anchor="start" font-family="'SF Mono',Menlo,Monaco,Consolas,'PingFang SC',monospace">「AI 意见 1 · 未决定 ｜ 术语 ⚠2 ｜ 待处理」</text>
+<rect x="900.0" y="690.0" width="760.0" height="360.0" rx="14" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="920.0" y="726.0" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">确认所绑定的证据</text>
+<rect x="920.0" y="744.0" width="80.0" height="30.0" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="960.0" y="763.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">结构版本</text>
+<rect x="1008.0" y="744.0" width="80.0" height="30.0" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="1048.0" y="763.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">源段指纹</text>
+<rect x="1096.0" y="744.0" width="107.0" height="30.0" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="1149.5" y="763.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">基底输出版本</text>
+<rect x="1211.0" y="744.0" width="80.0" height="30.0" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="1251.0" y="763.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">英文指纹</text>
+<rect x="1299.0" y="744.0" width="80.0" height="30.0" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="1339.0" y="763.9" font-size="13.5" font-weight="500" fill="#1f2937" text-anchor="middle">对齐快照</text>
+<line x1="1280.0" y1="786.0" x2="1280.0" y2="818.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-slate)"/>
+<text x="1294.0" y="808.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">任一项变化</text>
+<text x="920.0" y="848.0" font-size="14" font-weight="700" fill="#dc2626" text-anchor="start">→ 确认失效，并指出是哪一项变了、影响哪些段</text>
+<text x="920.0" y="878.0" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">manual_revision.py 只认段落级 confirmed，并要求除 confirmed 外的字段原样不动（163–169 行）。逐条 AI 意见的采纳情况</text>
+<text x="920.0" y="898.5" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">不在清单里，是工作台自己的证据——是否强制逐条裁决，是产品决定，不是流水线的要求。</text>
+<text x="920.0" y="932.0" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">落稿时，工作台只把人的确认结果填进 prepare 生成清单的 confirmed 字段，其余字段原样交回。</text>
+<line x1="48.0" y1="1076.0" x2="1652.0" y2="1076.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="1100.0" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">出处：状态取值合并自 glm5.4 方案 §6.3（pending / accepted / edited / flagged / locked / stale）、opus5.5 原型② C 区和 gemini 方案 §7.1 的返工分支。· 2026-11-27</text>
+</svg>
