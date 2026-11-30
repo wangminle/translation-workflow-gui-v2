@@ -19,7 +19,7 @@ from ..domain.state import block_state, project_stats
 from ..gateway.adapters import BatchRef, UnitRef, WorkspaceScanner, batch_id
 from ..gateway.cache import AssemblyCache
 from ..gateway.runner import EngineGateway, get_gateway
-from ..util import now_iso, sha256_text, today
+from ..util import now_iso, sha256_sentences, sha256_text, today
 
 
 class WorkspaceService:
@@ -29,7 +29,7 @@ class WorkspaceService:
         self.gateway = gateway or get_gateway()
         self.repo = repo or Repository(get_database())
         self.scanner = WorkspaceScanner(self.settings)
-        self.cache = AssemblyCache(self.settings.repo_root / "runtime" / "cache" / "assembled")
+        self.cache = AssemblyCache(self.settings.runtime_dir / "cache" / "assembled")
         # 同一批草稿文本在每次 unit() 装配时都会重切句；按文本指纹缓存，
         # 避免为每个草稿/每次刷新都启动一个桥接子进程。
         self._split_cache: dict[str, list[str]] = {}
@@ -276,6 +276,10 @@ class WorkspaceService:
                 output_version=raw.get("output_version") or "",
                 opinions=[Opinion(**op) for op in raw.get("opinions") or []],
             )
+            block._alignment_evidence = sha256_text(json.dumps([
+                block.cn_sentences, block.align_status,
+                [(group.cn_ids, group.en_ids) for group in block.groups],
+            ], ensure_ascii=False))
             blocks.append(block)
 
         decisions_rows = self.repo.list_decisions(ref.batch_id, ref.unit_id)
@@ -289,6 +293,8 @@ class WorkspaceService:
         parks = {row["block_id"] for row in self.repo.list_parks(ref.batch_id, ref.unit_id)}
         drafts = {row["block_id"]: row for row in
                   self.repo.list_drafts(ref.batch_id, ref.unit_id, status="active")}
+        overrides = {row["block_id"]: row for row in
+                     self.repo.list_alignment_overrides(ref.batch_id, ref.unit_id)}
 
         for block in blocks:
             for op in block.opinions:
@@ -309,6 +315,40 @@ class WorkspaceService:
             block.parked = block.id in parks
             block.has_draft = draft is not None
             block.draft_rev = int(draft["rev"]) if draft else 0
+            draft_sentences: list[str] | None = None
+            if draft and block.kind == "body":
+                try:
+                    draft_sentences = self._split_en(draft["text"])
+                except Exception:  # noqa: BLE001
+                    draft_sentences = None
+            # 生效句列：有草稿按草稿切句，否则按磁盘 Step4。句组覆盖、句组确认与
+            # 对齐编辑器都只认这一列，三处口径一致。
+            en_now = draft_sentences if draft_sentences is not None else list(block.en_sentences)
+            block.effective_en_sentences = list(en_now)
+            override_applied = False
+            override = overrides.get(block.id)
+            if override:
+                # 即使正文不变，上游句组证据刷新后也不能自动沿用旧覆盖；即使句数不变，
+                # 英文句列变了（对调、改句界）也不能沿用——旧句组会按旧 E 号配错英文句。
+                if (override["baseline_evidence"] == block._alignment_evidence
+                        and len(en_now) == int(override["en_count"])
+                        and override["en_sha256"] == sha256_sentences(en_now)):
+                    cn_sents = list(block.cn_sentences)
+                    block.groups = [SentenceGroup(
+                        cn_ids=list(g["cn_ids"]), en_ids=list(g["en_ids"]),
+                        cn_text="".join(cn_sents[i - 1] for i in g["cn_ids"] if 0 < i <= len(cn_sents)),
+                        en_text=" ".join(en_now[i - 1] for i in g["en_ids"] if 0 < i <= len(en_now)),
+                        status="grouped" if len(g["cn_ids"]) > 1 and len(g["en_ids"]) > 1 else "exact",
+                        ratio=f"{len(g['cn_ids'])}:{len(g['en_ids'])}",
+                    ) for g in override["groups"]]
+                    block.align_status = "ok"
+                    block.align_reason = None
+                    override_applied = True
+                else:
+                    block.align_status = "pending"
+                    block.align_reason = ("英文句列已变化，句级对齐待核验"
+                                          if override["baseline_evidence"] == block._alignment_evidence
+                                          else "句组证据已变化，句级对齐待核验")
             state, reasons = block_state(
                 block, confirmed=valid_conf, parked=block.parked,
                 decisions=decision_map, has_draft=block.has_draft,
@@ -320,14 +360,13 @@ class WorkspaceService:
                 label = {"draft_changed": "因草稿修改导致原确认失效",
                          "superseded": "原确认已被新确认取代"}.get(reason, f"原确认失效（{reason}）")
                 reasons.append(label + "，需要重新确认")
-            if draft and block.kind == "body":
-                current_sentences: list[str] | None = None
-                try:
-                    current_sentences = self._split_en(draft["text"])
-                except Exception:  # noqa: BLE001
-                    current_sentences = None
-                if (current_sentences is not None
-                        and len(current_sentences) != len(block.en_sentences)):
+            if override and not override_applied and block.align_reason:
+                reasons.append(block.align_reason)
+            # 有覆盖但没套上时，上面已经给出了确切原因（证据或英文句列变了）；
+            # 不再用「整段编辑句数变化」覆盖它，那句话在这种情况下并不属实。
+            if draft and block.kind == "body" and not override_applied and not override:
+                if (draft_sentences is not None
+                        and len(draft_sentences) != len(block.en_sentences)):
                     block.align_status = "pending"
                     block.align_reason = "整段编辑导致句数变化，句级对齐待核验"
                     reasons.append("句级对齐待核验：整段编辑后句数变化，需重切句")

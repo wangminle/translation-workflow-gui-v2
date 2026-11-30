@@ -1,6 +1,7 @@
 # 工作台运行配置（复制到 runtime/workbench.toml 后按本机路径修改）
 # 所有输出根都相对 pipeline_root；也可用环境变量覆盖：
 #   WORKBENCH_PIPELINE_ROOT / WORKBENCH_OUTPUT_ROOTS / WORKBENCH_DB / WORKBENCH_ALLOW_WRITE
+#   WORKBENCH_ALLOW_PRODUCTION_WRITE / WORKBENCH_RUNTIME_DIR / WORKBENCH_AUDIT_DIR
 
 pipeline_root = "/absolute/path/to/translation-workflow-20260623"
 
@@ -13,8 +14,16 @@ pipeline_version = "V0.3.2"
 # 是否允许落稿等写操作；真实批次首次使用建议先 false 演练
 allow_write = true
 
+# 生产写入闸门（WBS 3.8）：默认 false。即便改为 true，正式批次落稿/回滚/刷新/
+# 发布批准仍须在界面手输确认短语「解锁生产写入」、填写理由并领取有时限的解锁。
+allow_production_write = false
+
 db_path = "runtime/workbench.db"
 exports_dir = "runtime/exports"
+
+# 工作台自身运行数据根（作业快照、装配缓存、AI 缓存、上传件）；默认是仓库下的 runtime/。
+# 一次性测试实例或别名部署可指到别处；指到别处后上面两项未显式写出时也会跟着走。
+# runtime_dir = "runtime"
 
 # 每日数据库备份保留份数
 backup_keep = 30

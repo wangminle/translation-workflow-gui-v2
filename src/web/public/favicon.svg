@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="翻译工作台">
+  <rect width="64" height="64" rx="14" fill="#f3e8cf"/>
+  <path d="M17 17h12a4 4 0 0 1 4 4v28a7 7 0 0 0-7-7H17z" fill="#8a6a35"/>
+  <path d="M47 17H35a4 4 0 0 0-4 4v28a7 7 0 0 1 7-7h9z" fill="#b08b4f"/>
+  <path d="M32 21v24" stroke="#f3e8cf" stroke-width="2"/>
+</svg>

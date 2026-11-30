@@ -84,6 +84,7 @@ class PreflightService:
         confirmations = {row["block_id"]: row for row in
                          self.repo.active_confirmations(wid, req.unit_id)}
         parks = {row["block_id"] for row in self.repo.list_parks(wid, req.unit_id)}
+        pending_alignment = sorted(block.id for block in ws.blocks if block.align_status == "pending")
         missing: list[str] = []
         for block in ws.blocks:
             conf = confirmations.get(block.id)
@@ -103,13 +104,15 @@ class PreflightService:
             if op.apply_result == "guard_rejected"
             and (op.decision is None or op.decision.action not in REDLINE_ACTIONS)
         ]
-        gaps = sorted(set(missing))
+        gaps = sorted(set(missing).union(pending_alignment))
         coverage_ok = not gaps and not redlines and not guards
         checks.append(PreflightCheck(
             key="coverage", label="100% 确认覆盖率", ok=coverage_ok,
             message=("全部 %d 块已人工确认" % len(ws.blocks)) if coverage_ok
-            else f"缺口：{len(gaps)} 块未确认/已失效，红线未决 {len(redlines)}，被拦补丁未决 {len(guards)}",
-            details={"gaps": gaps[:200], "redlines": len(redlines), "guards": len(guards)},
+            else f"缺口：{len(missing)} 块确认不满足，句级对齐待核验 {len(pending_alignment)} 块，"
+                 f"红线未决 {len(redlines)}，被拦补丁未决 {len(guards)}",
+            details={"gaps": gaps[:200], "pending_alignment": pending_alignment,
+                     "redlines": len(redlines), "guards": len(guards)},
         ))
 
         # 4. 质检门禁：零错误级；警告须逐条知悉
@@ -212,7 +215,7 @@ class PreflightService:
         return PreflightReport(
             workspace_id=wid, unit_id=req.unit_id,
             ok=all(c.ok for c in checks if c.blocking), checks=checks,
-            confirmed=len(ws.blocks) - len(gaps), total=len(ws.blocks),
+            confirmed=len(ws.blocks) - len(missing), total=len(ws.blocks),
             gaps=gaps, warnings=warnings, generated_at=now_iso(),
         )
 

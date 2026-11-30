@@ -12,10 +12,11 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import get_settings
-from .db import get_database
+from .db import Repository, get_database
 from .domain.errors import WorkbenchError
 from .gateway.runner import get_gateway
-from .routers import commit, editing, system, workspaces
+from .routers import ai, attention, commit, editing, exchange, release, system, workspaces
+from . import __version__
 
 logger = logging.getLogger("workbench")
 
@@ -36,6 +37,17 @@ async def lifespan(app: FastAPI):
             logger.info("已生成当日数据库备份")
     except Exception as exc:  # noqa: BLE001
         logger.warning("数据库初始化/备份失败：%s", exc)
+    # WBS 3.13：启动时核对审计哈希链与 JSONL 镜像；只告警，不阻断启动。
+    try:
+        repo = Repository(get_database())
+        chain = repo.verify_audit_chain()
+        mirror = repo.verify_audit_mirror()
+        if not chain["ok"]:
+            logger.warning("审计哈希链断裂：%s", chain.get("first_break"))
+        if not mirror["ok"]:
+            logger.warning("审计 JSONL 镜像不一致：%s", mirror.get("first_issue"))
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("审计完整性检查失败：%s", exc)
     status = get_gateway().doctor(force=True)
     logger.info("引擎状态：available=%s version=%s readonly=%s reason=%s",
                 status.available, status.version, status.readonly, status.reason)
@@ -49,7 +61,7 @@ async def lifespan(app: FastAPI):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="网页版中英对照翻译编辑工作台", version="0.8.0",
+    app = FastAPI(title="网页版中英对照翻译编辑工作台", version=__version__,
                   lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
@@ -84,6 +96,10 @@ def create_app() -> FastAPI:
     app.include_router(workspaces.router, prefix=api)
     app.include_router(editing.router, prefix=api)
     app.include_router(commit.router, prefix=api)
+    app.include_router(release.router, prefix=api)
+    app.include_router(ai.router, prefix=api)
+    app.include_router(exchange.router, prefix=api)
+    app.include_router(attention.router, prefix=api)
 
     dist = Path(__file__).resolve().parents[1] / "web" / "dist"
     if dist.exists():

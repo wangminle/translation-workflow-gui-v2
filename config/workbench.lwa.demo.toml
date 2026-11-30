@@ -1,0 +1,19 @@
+# LWA 容器部署配置（可写演示）。
+# 只挂 6-测试和对比，生产目录 7-成果输出 不进入工作区列表；
+# 用于演示“编辑/确认/提交”全链路，不要把本模式指向生产批次。
+
+pipeline_root = "/pipeline"
+pipeline_version = "V0.3.2"
+pipeline_python = "/usr/local/bin/python"
+output_roots = ["/pipeline/6-测试和对比"]
+allow_write = true
+# 演示模式只挂 6-测试和对比；生产写入闸门保持关闭（无生产路径可写）。
+allow_production_write = false
+
+db_path = "runtime/data/workbench.db"
+exports_dir = "runtime/data/exports"
+backup_dir = "runtime/data/backups"
+logs_dir = "runtime/data/logs"
+audit_dir = "runtime/data/audit"
+backup_keep = 7
+max_upload_mb = 20

@@ -49,7 +49,22 @@ def _book_catalog(root: Path) -> list[dict]:
     return books
 
 
-def _review_payload(block_ids: list[str], *, guard: bool) -> dict:
+def long_bodies(count: int) -> tuple[list[str], list[str], list[str]]:
+    """前 3 段沿用常量，其余按序号合成唯一句子（块 ID / 指纹不重复），用于长章压测。"""
+    cn, en, step3 = list(BODY_CN), list(BODY_EN), list(STEP3_EN)
+    for i in range(len(cn) + 1, count + 1):
+        cn.append(f"第{i}段说明压测用的第{i}个要点，包含术语「观点{i}」与数字{i * 7}，并保持句子完整。")
+        en.append(f"Paragraph {i} explains stress-test point number {i} with the term viewpoint {i} "
+                  f"and the number {i * 7}, keeping the sentence complete.")
+        step3.append(f"Paragraph {i} explains stress test point number {i} with the term viewpoint {i} "
+                     f"and the number {i * 7}, and keeps the sentence complete.")
+    return cn, en, step3
+
+
+def _review_payload(block_ids: list[str], *, guard: bool,
+                    body_cn: list[str] | None = None, body_en: list[str] | None = None,
+                    step3_en: list[str] | None = None) -> dict:
+    body_cn, body_en, step3_en = list(body_cn or BODY_CN), list(body_en or BODY_EN), list(step3_en or STEP3_EN)
     reviews = [{
         "para": 1, "part": "title", "id": block_ids[0],
         "cn": "章一", "en": "Chapter One",
@@ -76,10 +91,10 @@ def _review_payload(block_ids: list[str], *, guard: bool) -> dict:
                          "note": "①(2.2.1) 保持自然。"} ]
         reviews.append({
             "para": idx + 1, "part": "body", "id": block_id,
-            "cn": BODY_CN[idx - 1], "en": BODY_EN[idx - 1],
+            "cn": body_cn[idx - 1], "en": body_en[idx - 1],
             "sentences": [{
-                "sent": 1, "en_step3": STEP3_EN[idx - 1],
-                "en_revised": BODY_EN[idx - 1], "opinions": opinions,
+                "sent": 1, "en_step3": step3_en[idx - 1],
+                "en_revised": body_en[idx - 1], "opinions": opinions,
             }],
             "output_version": f"ov-{idx}",
         })
@@ -94,9 +109,10 @@ def _review_payload(block_ids: list[str], *, guard: bool) -> dict:
 def _workspace(*, step4: Path, step3: Path, cert: Path, review: Path,
                block_ids: list[str], candidate: str = "", track: str = "ledger",
                book: str = "demo", body_en: list[str] | None = None,
-               step3_en: list[str] | None = None) -> dict:
+               step3_en: list[str] | None = None, body_cn: list[str] | None = None) -> dict:
     body_en = list(body_en or BODY_EN)
     step3_en = list(step3_en or STEP3_EN)
+    body_cn = list(body_cn or BODY_CN)
     opinions = []
     for idx, block_id in enumerate(block_ids[1:], start=1):
         if idx == 1:
@@ -142,16 +158,16 @@ def _workspace(*, step4: Path, step3: Path, cert: Path, review: Path,
         block_ops = [op for op in opinions if op["block_id"] == block_id]
         blocks.append({
             "id": block_id,
-            "source_id": f"[[P{idx:04d}:{sha256_text(BODY_CN[idx-1])[:12]}]]",
+            "source_id": f"[[P{idx:04d}:{sha256_text(body_cn[idx-1])[:12]}]]",
             "seq": idx, "kind": "body",
-            "cn": BODY_CN[idx - 1], "en_step3": step3_en[idx - 1], "en": body_en[idx - 1],
+            "cn": body_cn[idx - 1], "en_step3": step3_en[idx - 1], "en": body_en[idx - 1],
             "en_spans": [],
-            "cn_sentences": [BODY_CN[idx - 1]],
+            "cn_sentences": [body_cn[idx - 1]],
             "en_sentences": [body_en[idx - 1]],
-            "groups": [{"cn_ids": [1], "en_ids": [1], "cn_text": BODY_CN[idx - 1],
+            "groups": [{"cn_ids": [1], "en_ids": [1], "cn_text": body_cn[idx - 1],
                         "en_text": step3_en[idx - 1], "status": "exact", "ratio": "1:1"}],
             "align_status": "ok", "align_reason": None,
-            "origin_page": idx + 1, "fingerprint": sha256_text(BODY_CN[idx-1])[:12],
+            "origin_page": idx + 1, "fingerprint": sha256_text(body_cn[idx-1])[:12],
             "output_version": f"ov-{idx}", "opinions": block_ops,
         })
     file_sha = sha256_text(step4.read_text(encoding="utf-8"))
@@ -168,7 +184,7 @@ def _workspace(*, step4: Path, step3: Path, cert: Path, review: Path,
             "human_review": bool(cert_obj.get("human_review")),
             "output_version": "ov-title", "title": "Chapter One",
         },
-        "source": {"sha256": cert_obj.get("source_sha256", ""), "paragraphs": 3,
+        "source": {"sha256": cert_obj.get("source_sha256", ""), "paragraphs": len(body_cn),
                    "current_sha256": cert_obj.get("source_sha256", "")},
         "blocks": blocks,
         "opinions": opinions,
@@ -186,8 +202,11 @@ def _workspace(*, step4: Path, step3: Path, cert: Path, review: Path,
 
 
 def build_scenario(root: Path, *, with_candidates: bool = False,
-                   with_sha_sums: bool = False) -> dict:
-    """在 root 下生成一套可读写的完整夹具批次，返回工作区数据与路径。"""
+                   with_sha_sums: bool = False, body_count: int = 3) -> dict:
+    """在 root 下生成一套可读写的完整夹具批次，返回工作区数据与路径。
+
+    body_count > 3 时按 long_bodies 合成更长的章（千块压测用）；默认行为不变。
+    """
     pipeline = root
     (pipeline / "3-基础设施" / "src").mkdir(parents=True, exist_ok=True)
     (pipeline / "3-基础设施" / "books").mkdir(parents=True, exist_ok=True)
@@ -204,9 +223,11 @@ def build_scenario(root: Path, *, with_candidates: bool = False,
     unit_dir.mkdir(parents=True, exist_ok=True)
     (batch / "json").mkdir(parents=True, exist_ok=True)
 
-    block_ids = ["U01-P0001", "U01-P0002", "U01-P0003", "U01-P0004"]
+    body_cn, body_en_base, step3_texts = long_bodies(body_count)
+    # P0001 是标题，其后 body_count 个正文块；默认 3 段时与最初的 P0001–P0004 完全一致。
+    block_ids = [f"U01-P{i:04d}" for i in range(1, body_count + 2)]
     step3 = unit_dir / "章一-第3步-易读性-20261101.md"
-    step3_text = "# Chapter One\n\n" + "\n\n".join(STEP3_EN) + "\n"
+    step3_text = "# Chapter One\n\n" + "\n\n".join(step3_texts) + "\n"
     atomic_write_text(step3, step3_text)
 
     candidates = ("A", "B", "C") if with_candidates else ("",)
@@ -215,7 +236,7 @@ def build_scenario(root: Path, *, with_candidates: bool = False,
     for cand in candidates:
         suffix = f"-{cand}" if cand else ""
         step4 = unit_dir / f"章一-第4步-AI初审{suffix}-20261101.md"
-        body_en = list(BODY_EN)
+        body_en = list(body_en_base)
         if cand:
             body_en[0] = body_en[0] + f" (candidate {cand})"
         body = ("# Chapter One\n\n" + "\n\n".join(body_en)
@@ -223,8 +244,8 @@ def build_scenario(root: Path, *, with_candidates: bool = False,
                   "- **审前**：simple English\n- **审后**：plain English\n")
         atomic_write_text(step4, body)
         cert = Path(str(step4) + ".alignment.json")
-        source_ids = [f"[[P{i:04d}:{sha256_text(BODY_CN[i-1])[:12]}]]" for i in range(1, 4)]
-        source_sha = sha256_text(json.dumps(BODY_CN, ensure_ascii=False, separators=(",", ":")))
+        source_ids = [f"[[P{i:04d}:{sha256_text(body_cn[i-1])[:12]}]]" for i in range(1, body_count + 1)]
+        source_sha = sha256_text(json.dumps(body_cn, ensure_ascii=False, separators=(",", ":")))
         cert_obj = {
             "schema": 1, "kind": "aligned_output", "source_sha256": source_sha,
             "file_sha256": sha256_text(body), "source_ids": source_ids,
@@ -233,12 +254,14 @@ def build_scenario(root: Path, *, with_candidates: bool = False,
         }
         atomic_write_text(cert, json.dumps(cert_obj, ensure_ascii=False, indent=2))
         review = batch / "json" / f"step4-review-卷一__章一{suffix}-20261101.json"
-        atomic_write_text(review, json.dumps(_review_payload(block_ids, guard=True),
+        atomic_write_text(review, json.dumps(_review_payload(block_ids, guard=True, body_cn=body_cn,
+                                                             body_en=body_en, step3_en=step3_texts),
                                              ensure_ascii=False, indent=2))
         paths[cand] = {"step4": step4, "cert": cert, "review": review}
         workspaces[cand] = _workspace(
             step4=step4, step3=step3, cert=cert, review=review,
-            block_ids=block_ids, candidate=cand, body_en=body_en,
+            block_ids=block_ids, candidate=cand, body_en=body_en, step3_en=step3_texts,
+            body_cn=body_cn,
         )
     if with_sha_sums:
         (batch / "SHA256SUMS.txt").write_text("fixture\n")

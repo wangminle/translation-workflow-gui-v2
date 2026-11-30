@@ -37,6 +37,40 @@ BATCH_DATE_RE = re.compile(r"^(\d{8})")
 
 MANUAL_ACTIONS = {"prepare", "apply", "refresh"}
 
+# M4：发布门禁与交付用到的流水线脚本（只允许这些，参数走 --flag=value 形式）。
+TOOL_SCRIPTS: dict[str, str] = {
+    "release_gate": "release_gate.py",
+    "delivery_format_check": "delivery_format_check.py",
+    "md_structure_check": "md_structure_check.py",
+    "md2docx": "md2docx.py",
+    "ledger_cli": "ledger_cli.py",
+    "run": "run.py",
+}
+# release_gate approve 必需的两个自由文本参数：只随 approve 子命令放行，且只接受
+# --flag=value 形式，批准人姓名与依据不可能被 argparse 当成别的选项。
+APPROVE_ONLY_FLAGS = {"--approver", "--basis"}
+TOOL_FLAGS: dict[str, set[str]] = {
+    "release_gate": {"--book", "--volume", "--unit", "--strict"},
+    "delivery_format_check": {"--root", "--volume", "--chapter", "--source-md", "--datestr",
+                              "--max-column", "--book", "--expected-scope"},
+    "md_structure_check": {"--root"},
+    "md2docx": set(),
+    "ledger_cli": {"--book", "--purpose", "--out", "--batch", "--volume", "--chapter", "--ids",
+                   "--dir", "--product", "--filled", "--manifest", "--by"},
+    # run.py 只开放单块重跑所需的最小集合；--test 由调用方强制带上。
+    "run": {"--book", "--select", "--test", "--output-root", "--candidates", "--chapter",
+            "--skip-ping", "--no-fallback", "--system-proxy", "--only-review", "--resume"},
+}
+TOOL_POSITIONALS: dict[str, set[str]] = {
+    "release_gate": {"check", "approve"},
+    "delivery_format_check": set(),
+    "md_structure_check": set(),
+    "md2docx": set(),   # 输入与输出路径：位置参数，由调用方给绝对路径
+    "ledger_cli": {"artifacts", "batch", "review", "readback", "accept", "commit"},
+    "run": set(),       # 位置参数是卷名（如 卷一 / 序），按字面校验
+}
+_VOLUME_RE = re.compile(r"^[\u4e00-\u9fffA-Za-z0-9]{1,12}$")
+
 
 @dataclass
 class EngineStatus:
@@ -172,7 +206,7 @@ class EngineGateway:
 
     # ---------------- 子进程 ----------------
     def _temp_request(self, payload: dict) -> Path:
-        tmp_dir = self.settings.repo_root / "runtime" / "tmp"
+        tmp_dir = self.settings.runtime_dir / "tmp"
         tmp_dir.mkdir(parents=True, exist_ok=True)
         fd, name = tempfile.mkstemp(prefix="bridge-", suffix=".json", dir=str(tmp_dir))
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
@@ -187,6 +221,8 @@ class EngineGateway:
         path = self._temp_request(request)
         env = sanitize_env()
         env["PYTHONIOENCODING"] = "utf-8"
+        if payload.get("mode") == "test" and payload.get("output_root"):
+            env["TRANSLATION_LEDGER_DIR"] = str(Path(payload["output_root"]) / ".ledger")
         argv = [self.python, str(BRIDGE), "--request", str(path)]
         started = time.time()
         try:
@@ -223,10 +259,15 @@ class EngineGateway:
                 f"桥接返回非 JSON：{line[:200]}", code="ENGINE_BAD_OUTPUT", status_code=502
             ) from exc
         if not parsed.get("ok"):
+            # 桥接可以带业务码（如 OLD_NOT_UNIQUE）与少量附加上下文，服务层据此分流处理。
+            details: dict[str, Any] = {"trace": parsed.get("trace", "")[-1000:]}
+            for key in ("code", "old", "raw"):
+                if key in parsed and parsed.get(key) is not None:
+                    details[key] = parsed[key]
             raise WorkbenchError(
                 str(parsed.get("error") or "桥接失败"),
-                code="ENGINE_BRIDGE_FAILED", status_code=502,
-                details={"trace": parsed.get("trace", "")[-1000:]},
+                code=str(parsed.get("code") or "ENGINE_BRIDGE_FAILED"), status_code=502,
+                details=details,
             )
         data = parsed.get("data") or {}
         if isinstance(data, dict):
@@ -252,7 +293,8 @@ class EngineGateway:
         if ".." in path.parts:
             raise Forbidden("路径包含 .. 穿透", details={"path": str(path)})
 
-    def validate_output_root(self, path: str | Path, *, mode: str | None = None) -> tuple[Path, str]:
+    def validate_output_root(self, path: str | Path, *, mode: str | None = None,
+                             allow_archive: bool = False) -> tuple[Path, str]:
         """返回 (解析后的批次根, test|production)。越界/容器错配/归档只读直接拒绝。"""
         root = Path(path)
         self._reject_dots(root)
@@ -273,7 +315,8 @@ class EngineGateway:
                 f"端点容器错配：{mode} 任务不得写入 {container}",
                 code="OUTPUT_MODE_MISMATCH",
             )
-        if "_archive" in root.parts or (root / "SHA256SUMS.txt").exists():
+        archive = "_archive" in root.parts or (root / "SHA256SUMS.txt").exists()
+        if archive and not allow_archive:
             raise Forbidden("归档批次（_archive / SHA256SUMS.txt）默认只读", code="ARCHIVE_READONLY")
         return root, actual_mode
 
@@ -349,6 +392,73 @@ class EngineGateway:
         except OSError as exc:
             raise WorkbenchError(
                 f"无法启动流水线命令：{exc}", code="ENGINE_UNAVAILABLE", status_code=503
+            ) from exc
+        return CommandResult(
+            ok=proc.returncode == 0, returncode=proc.returncode, argv=argv,
+            stdout=proc.stdout or "", stderr=proc.stderr or "",
+            duration_ms=(time.time() - started) * 1000,
+        )
+
+    # ---------------- 白名单工具（M4 发布门禁与交付） ----------------
+    @staticmethod
+    def tool_argv(tool: str, args: list[str]) -> list[str]:
+        """固定脚本 + 调用方拼好的参数。
+
+        值一律用 --flag=value 形式；不在白名单里的旗标、子命令或空参数直接拒绝，
+        这样批准人姓名、依据等自由文本不可能被 argparse 当成别的选项。
+        """
+        script = TOOL_SCRIPTS.get(tool)
+        if not script:
+            raise ValueError(f"白名单外工具：{tool}")
+        for value in args:
+            if not value or "\x00" in value:
+                raise Forbidden(f"工具 {tool} 收到空参数或非法字符")
+            if value.startswith("-"):
+                flag = value.split("=", 1)[0]
+                allowed = TOOL_FLAGS.get(tool, set())
+                if tool == "release_gate" and "approve" in args:
+                    allowed = allowed | APPROVE_ONLY_FLAGS
+                if flag not in allowed or tool == "md2docx":
+                    raise Forbidden(f"工具 {tool} 不接受参数：{value[:40]}",
+                                    details={"tool": tool})
+            elif tool == "run":
+                if not _VOLUME_RE.match(value):
+                    raise Forbidden(f"run.py 位置参数只接受卷名：{value[:40]}")
+                if "--test" not in args:
+                    raise Forbidden("工作台只允许以 --test 触发 run.py（测试端点 + 隔离台账）")
+            elif tool != "md2docx" and value not in TOOL_POSITIONALS.get(tool, set()):
+                raise Forbidden(f"工具 {tool} 不接受位置参数：{value[:40]}",
+                                details={"tool": tool})
+        return ["src/" + script, *args]
+
+    def run_tool(self, tool: str, args: list[str], *, book_slug: str, output_root: Path,
+                 mode: str, timeout: float = 600, writable: bool = False) -> CommandResult:
+        """在流水线解释器里运行白名单脚本。
+
+        只读检查允许指向归档批次；会写盘的工具（approve、md2docx、台账交付批次）必须
+        显式 writable=True，此时沿用归档保护。
+        """
+        output_root, mode = self.validate_output_root(output_root, mode=mode,
+                                                      allow_archive=not writable)
+        tail = self.tool_argv(tool, args)
+        if tool == "md2docx" and len(tail) != 3:
+            raise Forbidden("md2docx 只接受输入与输出两个路径")
+        argv = [self.python, *tail]
+        env = self.build_env(book_slug=book_slug, output_root=output_root, mode=mode,
+                             batch_date=self.batch_date(output_root))
+        started = time.time()
+        try:
+            proc = subprocess.run(
+                argv, cwd=str(self.settings.infra_dir), env=env,
+                capture_output=True, text=True, timeout=timeout, check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise WorkbenchError(
+                f"工具 {tool} 超时（{timeout:g}s）", code="ENGINE_TIMEOUT", status_code=504,
+            ) from exc
+        except OSError as exc:
+            raise WorkbenchError(
+                f"无法启动工具 {tool}：{exc}", code="ENGINE_UNAVAILABLE", status_code=503,
             ) from exc
         return CommandResult(
             ok=proc.returncode == 0, returncode=proc.returncode, argv=argv,

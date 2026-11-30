@@ -45,13 +45,26 @@ class Settings:
     pipeline_root: Path | None = None
     output_roots: list[Path] = field(default_factory=list)
     pipeline_version: str = DEFAULT_PIPELINE_VERSION
+    pipeline_python_override: Path | None = None
     allow_write: bool = True
+    # WBS 3.8：生产写入闸门。默认关闭；即便管理员打开，仍须在界面手输确认短语、
+    # 填写理由并领取有时限的解锁，才允许改动 7-成果输出/ 下的批次。
+    allow_production_write: bool = False
     db_path: Path = REPO_ROOT / "runtime" / "workbench.db"
     exports_dir: Path = REPO_ROOT / "runtime" / "exports"
     backup_dir: Path = REPO_ROOT / "runtime" / "backups"
     logs_dir: Path = REPO_ROOT / "runtime" / "logs"
+    # WBS 3.13：审计 JSONL 镜像目录；与 SQLite 哈希链互为独立副本。
+    audit_dir: Path = REPO_ROOT / "runtime" / "audit"
     backup_keep: int = 30
     max_upload_mb: int = 20
+    # M4 管理员开关：即便打开，切到正式端点仍需手输确认短语并填写理由（WBS 4.2）。
+    ai_production_endpoint: bool = False
+    # M5 注意力埋点（WBS 3.11 / 5.5）：默认开启，只写本机；关闭后零事件产生、零外传。
+    metrics_enabled: bool = True
+    # 工作台自己的运行数据根（作业快照、装配缓存、AI 缓存、上传件、临时目录）。
+    # 一次性测试实例 / 别名部署可以指到别处，避免与日常实例互相污染。
+    runtime_dir: Path = REPO_ROOT / "runtime"
 
     # ---- 派生路径 ----
     @property
@@ -73,6 +86,8 @@ class Settings:
     @property
     def pipeline_python(self) -> Path | None:
         """流水线虚拟环境解释器；不存在时退回当前解释器（仅用于只读探测）。"""
+        if self.pipeline_python_override:
+            return self.pipeline_python_override
         d = self.infra_dir
         if not d:
             return None
@@ -86,6 +101,8 @@ class Settings:
 
     @property
     def pipeline_python_is_fallback(self) -> bool:
+        if self.pipeline_python_override:
+            return not self.pipeline_python_override.is_file()
         d = self.infra_dir
         if not d:
             return True
@@ -102,7 +119,8 @@ class Settings:
         )
 
     def ensure_runtime_dirs(self) -> None:
-        for d in (self.db_path.parent, self.exports_dir, self.backup_dir, self.logs_dir):
+        for d in (self.db_path.parent, self.exports_dir, self.backup_dir, self.logs_dir,
+                  self.audit_dir):
             d.mkdir(parents=True, exist_ok=True)
 
     def is_within_output_roots(self, path: Path) -> bool:
@@ -171,9 +189,29 @@ def load_settings(config_path: str | Path | None = None) -> Settings:
         or data.get("pipeline_version")
         or DEFAULT_PIPELINE_VERSION
     )
+    python_override = (os.environ.get("WORKBENCH_PIPELINE_PYTHON")
+                       or data.get("pipeline_python"))
+    if python_override:
+        p = Path(os.path.expanduser(os.path.expandvars(str(python_override))))
+        settings.pipeline_python_override = (p if p.is_absolute()
+                                             else (REPO_ROOT / p)).resolve()
     settings.allow_write = _as_bool(
         os.environ.get("WORKBENCH_ALLOW_WRITE", data.get("allow_write")), True
     )
+    settings.allow_production_write = _as_bool(
+        os.environ.get("WORKBENCH_ALLOW_PRODUCTION_WRITE", data.get("allow_production_write")),
+        False,
+    )
+
+    runtime = os.environ.get("WORKBENCH_RUNTIME_DIR") or data.get("runtime_dir")
+    if runtime:
+        # 运行数据根整体外移；下面显式写出的 db/exports/backup/logs 仍然优先。
+        settings.runtime_dir = _expand(str(runtime))
+        settings.db_path = settings.runtime_dir / "workbench.db"
+        settings.exports_dir = settings.runtime_dir / "exports"
+        settings.backup_dir = settings.runtime_dir / "backups"
+        settings.logs_dir = settings.runtime_dir / "logs"
+        settings.audit_dir = settings.runtime_dir / "audit"
 
     db = os.environ.get("WORKBENCH_DB") or data.get("db_path")
     if db:
@@ -187,8 +225,18 @@ def load_settings(config_path: str | Path | None = None) -> Settings:
     backups = data.get("backup_dir")
     if backups:
         settings.backup_dir = (REPO_ROOT / str(backups)).resolve()
+    logs = data.get("logs_dir")
+    if logs:
+        settings.logs_dir = (REPO_ROOT / str(logs)).resolve()
+    audit = os.environ.get("WORKBENCH_AUDIT_DIR") or data.get("audit_dir")
+    if audit:
+        settings.audit_dir = (REPO_ROOT / str(audit)).resolve()
     settings.backup_keep = int(data.get("backup_keep") or settings.backup_keep)
     settings.max_upload_mb = int(data.get("max_upload_mb") or settings.max_upload_mb)
+    settings.ai_production_endpoint = _as_bool(
+        os.environ.get("WORKBENCH_AI_PRODUCTION_ENDPOINT", data.get("ai_production_endpoint")), False)
+    settings.metrics_enabled = _as_bool(
+        os.environ.get("WORKBENCH_METRICS_ENABLED", data.get("metrics_enabled")), True)
     return settings
 
 

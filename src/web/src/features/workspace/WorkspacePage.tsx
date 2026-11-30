@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   ArrowDown, ArrowUp, Check, ChevronDown, Download, FileSearch, Focus, Gavel,
-  MessageSquare, PauseCircle, PlayCircle, Search, ShieldAlert, X,
+  MessageSquare, PauseCircle, PlayCircle, Search, ShieldAlert, ShieldCheck, X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -10,19 +10,27 @@ import { api, ApiError } from "../../api/client";
 import type { Block, ConflictPayload, QCResponse } from "../../api/types";
 import { Badge, Button, Chip, EmptyState, Spinner, Tip, useToast } from "../../components/ui";
 import { useT } from "../../i18n";
+import { useT4 } from "../../i18n_m4";
 import { clearBuffer, loadBuffer, saveBuffer } from "../../lib/idb";
 import { isEditorTarget, shouldSuspendShortcut } from "../../lib/keyboard";
+import { logMetric } from "../../lib/metrics";
 import { isStale, openGuards, openRedlines } from "../../lib/text";
 import { decodeRoutePart, unitPath } from "../../lib/route";
+import { PendingResultsBar } from "../ai/PendingResultsBar";
+import { ExchangeBar } from "../exchange/ExchangeBar";
+import { aiApi } from "../../api/m4";
 import { positionKey, useUi } from "../../store/ui";
 import { BlockRow, type SaveState } from "./BlockRow";
+import { AuditIntegrityBadge } from "./AuditIntegrityBadge";
 import { ConflictModal } from "./ConflictModal";
 import { ExportModal } from "./ExportModal";
 import { Inspector } from "./Inspector";
+import { ProductionGateBadge } from "./ProductionGateBadge";
 import { RangeConfirmModal } from "./RangeConfirmModal";
 
 export function WorkspacePage() {
   const t = useT();
+  const t4 = useT4();
   const toast = useToast();
   const params = useParams();
   const wid = params.wid ?? "";
@@ -103,6 +111,25 @@ export function WorkspacePage() {
   const savedTextRef = useRef<Map<string, string>>(new Map());
   const chainRef = useRef<Map<string, Promise<boolean>>>(new Map());
   const conflictBlocksRef = useRef<Set<string>>(new Set());
+  const metricSpaceRef = useRef<string>("");
+
+  // 注意力指标：正文区占视口面积（WBS 4.2）。每个「单元 + 专注态」只在首次稳定布局后记一次。
+  useEffect(() => {
+    if (!unitId) return;
+    const key = unitId + (focus ? ":focus" : ":default");
+    if (metricSpaceRef.current === key) return;
+    const timer = window.setTimeout(() => {
+      const stage = scrollRef.current;
+      const viewport = window.innerWidth * window.innerHeight;
+      if (!stage || viewport <= 0) return;
+      const ratio = (stage.clientWidth * stage.clientHeight) / viewport * 100;
+      if (ratio > 0) {
+        metricSpaceRef.current = key;
+        logMetric("space.ratio", Math.round(ratio * 10) / 10, { focus });
+      }
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [unitId, focus]);
 
   const activeBlock = blocks.find((block) => block.id === activeId) ?? null;
   activeIdRef.current = activeId;
@@ -309,10 +336,14 @@ export function WorkspacePage() {
 
   useEffect(() => {
     if (initialFromQuery && activeId === initialFromQuery && activeIndex >= 0) {
-      window.setTimeout(() => virtualizer.scrollToIndex(activeIndex, { align: "start" }), 0);
+      const frame = window.requestAnimationFrame(() => {
+        virtualizer.scrollToIndex(activeIndex, {
+          align: activeIndex === visibleBlocks.length - 1 ? "end" : "start",
+        });
+      });
+      return () => window.cancelAnimationFrame(frame);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialFromQuery, activeId, activeIndex]);
+  }, [initialFromQuery, activeId, activeIndex, visibleBlocks.length, virtualizer]);
 
   const refresh = useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ["unit", wid, unitId] });
@@ -347,13 +378,15 @@ export function WorkspacePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visibleBlocks, activeIndex, switchBlock]);
 
-  const confirmBlock = useCallback(async (block: Block) => {
+  const confirmBlock = useCallback(async (block: Block, via: "button" | "keyboard" = "button") => {
     if (readonly) return;
     const saved = await flushBlock(block);
     if (!saved) return;
     try {
       await api.confirm(wid, unitId, [block.id], "single", "",
                         { [block.id]: draftTextRef.current });
+      // 注意力指标：单段确认的动作成本（WBS 4.2「≤ 1 次击键」）。
+      logMetric("confirm.keystrokes", 1, { via });
       toast.push(t("toast.confirmed"), "ok");
       refresh();
       const index = visibleBlocks.findIndex((item) => item.id === block.id);
@@ -363,6 +396,16 @@ export function WorkspacePage() {
       toast.push((error as Error).message, "error");
     }
   }, [wid, unitId, readonly, toast, t, refresh, visibleBlocks, switchBlock, flushBlock]);
+
+  // 注意力指标：切模式/筛选/专注时，正文视口不应发生非预期位移（WBS 4.2「0 次」）。
+  const trackLayoutShift = useCallback((action: string, work: () => void) => {
+    const before = scrollRef.current?.scrollTop ?? 0;
+    work();
+    window.setTimeout(() => {
+      const after = scrollRef.current?.scrollTop ?? 0;
+      logMetric("scroll.unexpected", Math.abs(after - before) > 2 ? 1 : 0, { action });
+    }, 80);
+  }, []);
 
   const rangeCandidates = useMemo(() => {
     const allActiveIndex = blocks.findIndex((block) => block.id === activeId);
@@ -387,7 +430,7 @@ export function WorkspacePage() {
         if (isEditorTarget(event.target)
             && (event.metaKey || event.ctrlKey) && event.key === "Enter" && activeBlock) {
           event.preventDefault();
-          void confirmBlock(activeBlock);
+          void confirmBlock(activeBlock, "keyboard");
         }
         return;
       }
@@ -400,7 +443,7 @@ export function WorkspacePage() {
       if (event.metaKey || event.ctrlKey) {
         if (event.key === "Enter" && activeBlock) {
           event.preventDefault();
-          void confirmBlock(activeBlock);
+          void confirmBlock(activeBlock, "keyboard");
         }
         return;
       }
@@ -419,7 +462,7 @@ export function WorkspacePage() {
           break;
         case "a":
         case "A":
-          if (activeBlock) { event.preventDefault(); void confirmBlock(activeBlock); }
+          if (activeBlock) { event.preventDefault(); void confirmBlock(activeBlock, "keyboard"); }
           break;
         case "x":
         case "X":
@@ -435,7 +478,7 @@ export function WorkspacePage() {
           break;
         case "f":
         case "F":
-          toggleFocus();
+          trackLayoutShift("focus.keyboard", toggleFocus);
           break;
         case "Escape":
           if (drawerOpen) setDrawer(false);
@@ -448,7 +491,7 @@ export function WorkspacePage() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [activeBlock, activeId, confirmBlock, drawerOpen, focus, move, setDrawer,
-      setInspectorTab, toggleFocus, setSentenceId]);
+      setInspectorTab, toggleFocus, setSentenceId, trackLayoutShift]);
 
   useEffect(() => {
     const handler = (event: BeforeUnloadEvent) => {
@@ -609,10 +652,10 @@ export function WorkspacePage() {
           <div className="flex gap-0.5 rounded-md border border-[#d9cdb6] bg-[#fffdf7] p-0.5">
             <button className="rounded px-2 py-0.5 text-[11px]" data-active={mode === "compare"}
               style={{ background: mode === "compare" ? "#efe2c2" : "transparent" }}
-              onClick={() => setMode("compare")}>{t("workspace.compare")}</button>
+              onClick={() => trackLayoutShift("mode.compare", () => setMode("compare"))}>{t("workspace.compare")}</button>
             <button className="rounded px-2 py-0.5 text-[11px]" data-active={mode === "reading"}
               style={{ background: mode === "reading" ? "#efe2c2" : "transparent" }}
-              onClick={() => setMode("reading")}>{t("workspace.reading")}</button>
+              onClick={() => trackLayoutShift("mode.reading", () => setMode("reading"))}>{t("workspace.reading")}</button>
           </div>
 
           <div className="ml-1 flex flex-wrap items-center gap-1">
@@ -624,7 +667,8 @@ export function WorkspacePage() {
               ["stale", counts.stale],
               ["unconfirmed", counts.unconfirmed],
             ] as const).map(([key, count]) => (
-              <Chip key={key} active={filter === key} onClick={() => setFilter(key)}>
+              <Chip key={key} active={filter === key}
+                onClick={() => trackLayoutShift("filter." + key, () => setFilter(key))}>
                 {t("filters." + key)} <span className="text-[9px] opacity-70">{count}</span>
               </Chip>
             ))}
@@ -640,7 +684,8 @@ export function WorkspacePage() {
               </div>
             </Tip>
             <Tip label={t("workspace.focus")}>
-              <Button size="sm" variant={focus ? "primary" : "default"} onClick={toggleFocus}>
+              <Button size="sm" variant={focus ? "primary" : "default"}
+                onClick={() => trackLayoutShift("focus.toggle", toggleFocus)}>
                 <Focus size={12} />
               </Button>
             </Tip>
@@ -667,6 +712,26 @@ export function WorkspacePage() {
               {activeBlock?.parked ? <PlayCircle size={12} /> : <PauseCircle size={12} />}
               {activeBlock?.parked ? t("workspace.unpark") : t("workspace.park")}
             </Button>
+            <span className="inline-flex items-center gap-0.5" data-testid="mark-entry">
+              <span className="text-[10px] text-[#8a7b62]">{t4("ai.mark")}</span>
+              {([["missing", "ai.markMissing"], ["mistranslation", "ai.markMistranslation"],
+                  ["term", "ai.markTerm"]] as const).map(([value, label]) => (
+                <Button key={value} size="sm" variant="ghost" disabled={!activeBlock || readonly}
+                  onClick={async () => {
+                    if (!activeBlock) return;
+                    try {
+                      await aiApi.marks.set(wid, unitId, { block_id: activeBlock.id, kind: value, note: "" });
+                      setInspectorTab("ai");
+                      setDrawer(true);
+                      refresh();
+                    } catch (error) {
+                      toast.push((error as Error).message, "error");
+                    }
+                  }}>
+                  {t4(label)}
+                </Button>
+              ))}
+            </span>
             <Button size="sm" variant={showStep3 ? "primary" : "ghost"}
               onClick={() => setShowStep3((value) => !value)}>
               {showStep3 ? t("workspace.step3") : t("workspace.step4")}
@@ -675,6 +740,10 @@ export function WorkspacePage() {
               onClick={() => void openWizard()}>
               <Gavel size={12} /> {t("workspace.commit")}
             </Button>
+            <Link className="btn btn-sm btn-ghost" to={`/release/${wid}`}
+              title={t4("release.title")}>
+              <ShieldCheck size={12} /> {t4("release.title")}
+            </Link>
           </div>
         </div>
 
@@ -701,6 +770,21 @@ export function WorkspacePage() {
               </button>
             ))}
           </div>
+        ) : null}
+
+        {wid && unitId ? (
+          <PendingResultsBar wid={wid} unitId={unitId} onJump={(blockId) => {
+            switchBlock(blockId);
+            setInspectorTab("ai");
+            setDrawer(true);
+          }} />
+        ) : null}
+
+        {wid && unitId ? (
+          <ExchangeBar wid={wid} unitId={unitId} readonly={readonly} onChanged={refresh} onJump={(blockId) => {
+            switchBlock(blockId);
+            setDrawer(true);
+          }} />
         ) : null}
 
         {readonly ? (
@@ -788,6 +872,8 @@ export function WorkspacePage() {
           <span>{t("truth.cert")}: {unit?.human_review ? t("truth.humanReview") : t("truth.aiDraft")}</span>
           <span className="truth-sep">|</span>
           <span>{t("truth.coverage")}: {Math.round(coverage * 100)}%</span>
+          <ProductionGateBadge wid={wid} unit={unit} readonly={readonly} />
+          <AuditIntegrityBadge />
           <span className="truth-sep">|</span>
           <span>{t("truth.save")}: {
             saveState === "saving" ? t("workspace.saving")

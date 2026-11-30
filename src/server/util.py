@@ -28,6 +28,11 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def sha256_sentences(sentences) -> str:
+    """句列指纹：句界也计入，两句对调、并句或拆句都会得到不同的指纹。"""
+    return sha256_text(json.dumps(list(sentences), ensure_ascii=False))
+
+
 def sha256_file(path: str | Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:

@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 
 export type Mode = "compare" | "reading";
 export type Filter = "all" | "blocked" | "redline" | "guard" | "stale" | "unconfirmed";
-export type InspectorTab = "opinions" | "comments" | "glossary" | "version" | "candidates" | "pdf";
+export type InspectorTab = "opinions" | "comments" | "glossary" | "version" | "candidates" | "pdf" | "ai";
 
 interface UiState {
   lang: "zh" | "en";

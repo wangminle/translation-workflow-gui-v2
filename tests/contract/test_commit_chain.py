@@ -102,6 +102,45 @@ def make_job_service(env, manual):
     return service
 
 
+def test_preflight_blocks_confirmed_block_until_alignment_is_reviewed(services_env):
+    from server.domain.models import AlignmentConfirmRequest, ConfirmRequest, DraftPutRequest
+    from server.services.ai import AiService
+
+    env = services_env
+    unit = prepare_confirmations(None, env)
+    wid, unit_id = unit.workspace_id, unit.unit_id
+    block = unit.blocks[3]
+    text = block.en + " This is another sentence."
+    env["editing"].put_draft(
+        wid, unit_id, block.id,
+        DraftPutRequest(text=text, base_rev=0, base_output_version=block.output_version), "tester")
+    assert not env["editing"].confirm(
+        wid, unit_id, ConfirmRequest(mode="single", block_ids=[block.id],
+                                    seen_texts={block.id: text}), "tester").blocked
+    req = CommitRequest(unit_id=unit_id, basis="Alignment gate")
+    preflight = env["preflight"]
+    req.acknowledged_warnings = preflight.run(wid, req).warnings
+    report = preflight.run(wid, req)
+    coverage = next(check for check in report.checks if check.key == "coverage")
+    assert not report.ok and not coverage.ok
+    assert report.confirmed == report.total
+    assert report.gaps == coverage.details["pending_alignment"] == [block.id]
+    before = Path(unit.step4_path).read_bytes()
+    manual = FakeManual(workspace=unit)
+    with pytest.raises(Unprocessable):
+        make_job_service(env, manual).submit_commit(wid, req, "tester")
+    assert manual.calls == [] and Path(unit.step4_path).read_bytes() == before
+
+    workspaces = env["workspaces"]
+    AiService(workspaces=workspaces, repo=env["repo"], gateway=workspaces.gateway,
+              settings=env["settings"]).confirm_alignment(
+        wid, unit_id, AlignmentConfirmRequest(block_id=block.id, method="manual", groups=[{
+            "cn_ids": list(range(1, len(block.cn_sentences) + 1)),
+            "en_ids": list(range(1, len(workspaces._split_en(text)) + 1)),
+        }]), "tester")
+    assert preflight.run(wid, req).ok
+
+
 def test_commit_success_writes_and_archives(services_env):
     env = services_env
     wid = env["workspaces"].list_workspaces()[0].id

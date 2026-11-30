@@ -15,6 +15,7 @@ from ..domain.models import (
 from ..services.exports import get_export_service
 from ..services.jobs import get_job_service
 from ..services.preflight import get_preflight_service
+from ..services.release import get_release_service
 from .common import actor_of, ensure_write
 
 router = APIRouter(tags=["commit"])
@@ -86,6 +87,13 @@ def download_export(path: str):
         raise Forbidden("只允许下载 runtime/exports 下的预览件", details={"path": str(target)})
     if not target.is_file():
         raise NotFound("预览件不存在", code="EXPORT_FILE_NOT_FOUND")
+    # 正式交付件与工作预览件共用这个下载口。预览件只要求仍在 exports 目录内；正式件还必须
+    # 在每次下载时复核它关联的批准（WBS 4.5：批准失效即阻断下载）——生成时核对过不够，
+    # 正式 Word 生成之后源稿仍可能被改动，旧链接不能继续交付旧文件。
+    release = get_release_service()
+    record = release.formal_delivery_record(target)
+    if record is not None:
+        release.ensure_formal_download(target, record)
     return FileResponse(target, filename=target.name)
 
 

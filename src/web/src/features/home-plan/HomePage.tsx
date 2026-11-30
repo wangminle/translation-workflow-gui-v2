@@ -6,8 +6,10 @@ import { api } from "../../api/client";
 import type { WorkspaceInfo } from "../../api/types";
 import { Badge, Button, EmptyState, ProgressBar, Spinner, useToast } from "../../components/ui";
 import { useT } from "../../i18n";
+import { logMetric } from "../../lib/metrics";
 import { unitPath } from "../../lib/route";
 import { useUi } from "../../store/ui";
+import { ProductionGateBadge } from "../workspace/ProductionGateBadge";
 
 function BatchBadge({ info }: { info: WorkspaceInfo }) {
   const t = useT();
@@ -46,6 +48,7 @@ function ContinueCard({ infos }: { infos: WorkspaceInfo[] }) {
 
   const open = () => {
     if (!candidate) return;
+    logMetric("resume.clicks", 1, { from: position?.unit_id ? "position" : "workspace" });
     setLastWorkspace(candidate.id);
     navigate(position?.unit_id
       ? unitPath("w", candidate.id, position.unit_id, position.block_id || undefined)
@@ -163,6 +166,11 @@ export function HomePage() {
         <div className="card p-4 text-[12px] text-[#b42318]">{(workspaces.error as Error).message}</div>
       ) : null}
       {infos.length ? <ContinueCard infos={infos} /> : null}
+
+      <div className="card mt-3 flex flex-wrap items-center gap-3 px-4 py-2.5" data-testid="home-production-gate">
+        <ProductionGateBadge wid="" global inline />
+        <span className="text-[10px] text-[#8a7b62]">正式批次（7-成果输出/）</span>
+      </div>
 
       <div className="mt-5 flex items-center justify-between">
         <h2 className="serif text-[16px] font-semibold">{t("home.batches")}</h2>

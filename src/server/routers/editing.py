@@ -3,6 +3,8 @@ from __future__ import annotations
 from fastapi import APIRouter, Header, Request
 from pydantic import BaseModel
 
+from ..db import Repository, get_database
+from ..domain.errors import Conflict
 from ..domain.models import (
     BorrowRequest, Comment, CommentCreate, CommentPatch, ConfirmRequest, ConfirmResponse,
     Decision, DecisionRequest, Draft, DraftPutRequest, DraftResolveRequest, DraftResponse,
@@ -33,6 +35,25 @@ def list_drafts(wid: str, unit_id: str) -> list[Draft]:
     return get_editing_service().list_drafts(wid, unit_id)
 
 
+def _audit_conflict(exc: Conflict, actor: str, wid: str, unit_id: str, block_id: str) -> None:
+    """409 冲突一律留痕：谁、在哪一段、带着哪个版本号被拒绝，以及三方的指纹。"""
+    details = exc.details if isinstance(exc.details, dict) else {}
+
+    def side(key: str, field: str) -> object:
+        value = details.get(key)
+        return value.get(field) if isinstance(value, dict) else None
+
+    Repository(get_database()).append_audit(
+        action="conflict.rejected", actor=actor, wid=wid, unit_id=unit_id, block_id=block_id,
+        result="rejected",
+        detail={"code": exc.code, "message": exc.message,
+                "base_rev": side("base", "rev"), "disk_rev": side("disk", "rev"),
+                "draft_rev": side("draft", "rev"),
+                "base_sha256": str(side("base", "sha256") or "")[:12],
+                "disk_sha256": str(side("disk", "sha256") or "")[:12],
+                "draft_sha256": str(side("draft", "sha256") or "")[:12]})
+
+
 @router.put("/{wid}/units/{unit_id:path}/drafts/{block_id}", response_model=DraftResponse)
 def put_draft(wid: str, unit_id: str, block_id: str, req: DraftPutRequest,
               request: Request, if_match: str | None = Header(None, alias="If-Match")) -> DraftResponse:
@@ -41,7 +62,11 @@ def put_draft(wid: str, unit_id: str, block_id: str, req: DraftPutRequest,
         value = if_match.removeprefix("W/").strip('"')
         if value.isdigit():
             req.base_rev = int(value)
-    return get_editing_service().put_draft(wid, unit_id, block_id, req, actor)
+    try:
+        return get_editing_service().put_draft(wid, unit_id, block_id, req, actor)
+    except Conflict as exc:
+        _audit_conflict(exc, actor, wid, unit_id, block_id)
+        raise
 
 
 @router.post("/{wid}/units/{unit_id:path}/drafts/{block_id}/resolve",
@@ -49,7 +74,11 @@ def put_draft(wid: str, unit_id: str, block_id: str, req: DraftPutRequest,
 def resolve_draft(wid: str, unit_id: str, block_id: str, req: DraftResolveRequest,
                   request: Request) -> DraftResponse:
     actor = ensure_write(request, "draft")
-    return get_editing_service().resolve_conflict(wid, unit_id, block_id, req, actor)
+    try:
+        return get_editing_service().resolve_conflict(wid, unit_id, block_id, req, actor)
+    except Conflict as exc:
+        _audit_conflict(exc, actor, wid, unit_id, block_id)
+        raise
 
 
 @router.get("/{wid}/units/{unit_id:path}/comments", response_model=list[Comment])

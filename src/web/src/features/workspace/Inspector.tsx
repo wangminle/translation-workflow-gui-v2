@@ -8,8 +8,11 @@ import type {
 } from "../../api/types";
 import { Badge, Button, EmptyState, Modal, Tip, useToast } from "../../components/ui";
 import { useT } from "../../i18n";
+import { useT4 } from "../../i18n_m4";
 import { wordDiff } from "../../lib/text";
 import { useUi } from "../../store/ui";
+import { AiPanel } from "../ai/AiPanel";
+import { useAiEntry } from "../ai/entry";
 
 const COMMENT_KINDS = [
   ["objection", "异议"],
@@ -468,21 +471,27 @@ export function Inspector({
   onChanged: () => void;
 }) {
   const t = useT();
+  const t4 = useT4();
   const { inspectorTab, setInspectorTab } = useUi();
   const [showStep3, setShowStep3] = useState(false);
   const tab = inspectorTab;
+  // AI 入口只在「人工标记过 / 有被拦补丁 / 句级对齐待核验」时浮现（WBS 4.1 主动性纪律）。
+  const ai = useAiEntry(wid, unitId, block);
+  const showAi = ai.entry || tab === "ai";
+  const tabs: [string, string][] = [
+    ["opinions", t("inspector.opinions")],
+    ["comments", t("inspector.comments")],
+    ["glossary", t("inspector.glossary")],
+    ["version", t("inspector.version")],
+    ["candidates", t("inspector.candidates")],
+    ["pdf", t("inspector.pdf")],
+  ];
+  if (showAi) tabs.splice(1, 0, ["ai", t4("ai.propose")]);
   return (
     <Tabs.Root value={tab} onValueChange={(value) => setInspectorTab(value as typeof tab)}
       className="flex h-full min-h-0 flex-col">
       <Tabs.List className="flex flex-wrap gap-1 border-b border-[#d9cdb6] px-2 py-1.5">
-        {[
-          ["opinions", t("inspector.opinions")],
-          ["comments", t("inspector.comments")],
-          ["glossary", t("inspector.glossary")],
-          ["version", t("inspector.version")],
-          ["candidates", t("inspector.candidates")],
-          ["pdf", t("inspector.pdf")],
-        ].map(([value, label]) => (
+        {tabs.map(([value, label]) => (
           <Tabs.Trigger key={value} value={value}
             className="rounded px-2 py-1 text-[11px] text-[#6b5a3c] data-[state=active]:bg-[#efe2c2] data-[state=active]:text-[#3c352a]">
             {label}
@@ -504,6 +513,15 @@ export function Inspector({
           <CommentsTab wid={wid} unitId={unitId} block={block} comments={comments}
             onChanged={onChanged} />
         </Tabs.Content>
+        {showAi ? (
+          <Tabs.Content value="ai">
+            {ai.entry ? (
+              <AiPanel wid={wid} unitId={unitId} block={block} track={unit.track}
+                marked={ai.marked} markKind={ai.marks.find((mark) => mark.block_id === block.id)?.kind ?? ""}
+                guard={ai.guard} pendingAlign={ai.pendingAlign} onChanged={onChanged} />
+            ) : <EmptyState text={t4("ai.noEntry")} />}
+          </Tabs.Content>
+        ) : null}
         <Tabs.Content value="glossary">
           <GlossaryTab block={block} glossary={unit.glossary} />
         </Tabs.Content>

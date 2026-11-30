@@ -24,8 +24,9 @@ from pathlib import Path
 import pytest
 
 from server.domain.models import (
-    CommitRequest, ConfirmRequest, DecisionRequest, DraftPutRequest,
+    AlignmentConfirmRequest, CommitRequest, ConfirmRequest, DecisionRequest, DraftPutRequest,
 )
+from server.services.ai import AiService
 from server.services.step4_writer import Step4Writer
 from tests.real._support import (
     KUAILE_EQ_BATCH, KUAILE_LEDGER, KUAILE_SLUG, TEST_CONTAINER,
@@ -120,6 +121,21 @@ def test_web_commit_is_byte_equivalent_to_manual_cli(real_root, real_settings, t
 
         request = CommitRequest(unit_id=UNIT_ID, basis="", reviewer=REVIEWER)
         probe_report = preflight.run(info_a.id, request)   # 先取知悉清单
+        coverage = next(check for check in probe_report.checks if check.key == "coverage")
+        pending = coverage.details["pending_alignment"]
+        assert target_id in pending and not coverage.ok
+        ai = AiService(workspaces=workspaces, repo=env["repo"], gateway=gateway,
+                       settings=real_settings)
+        for block in workspaces.unit(info_a.id, UNIT_ID).blocks:
+            if block.id not in pending:
+                continue
+            en_count = len(workspaces._split_en(new_text)) if block.id == target_id else len(block.en_sentences)
+            # 测试人工确认通道，用整段句组覆盖两侧；这不是对生产稿的审校签收。
+            ai.confirm_alignment(info_a.id, UNIT_ID, AlignmentConfirmRequest(
+                block_id=block.id, method="manual", groups=[{
+                    "cn_ids": list(range(1, len(block.cn_sentences) + 1)),
+                    "en_ids": list(range(1, en_count + 1)),
+                }]), REVIEWER)
         request.acknowledged_warnings = probe_report.warnings
         report = preflight.run(info_a.id, request)
         failed = [(c.key, c.message) for c in report.checks if not c.ok]

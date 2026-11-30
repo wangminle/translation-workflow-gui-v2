@@ -2,7 +2,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import clsx from "clsx";
 import { X, Check, AlertTriangle, Info } from "lucide-react";
-import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { logMetric } from "../lib/metrics";
 
 export function cx(...args: Array<string | false | null | undefined>): string {
   return clsx(args);
@@ -116,6 +117,7 @@ export function Modal({
   children,
   footer,
   width,
+  kind = "user",
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -123,7 +125,15 @@ export function Modal({
   children: React.ReactNode;
   footer?: React.ReactNode;
   width?: number;
+  /** 注意力埋点口径：冲突/不可逆模态不计入打断；user 为人工主动打开，system 为系统主动弹出。 */
+  kind?: "user" | "system" | "conflict";
 }) {
+  useEffect(() => {
+    // 每次打开记录一次分类样本：人工主动打开的模态不是「打断」（0），系统主动弹出才是（1）。
+    if (open && kind !== "conflict") {
+      logMetric("modal.nonconflict", kind === "system" ? 1 : 0, { kind, title });
+    }
+  }, [open, kind, title]);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>

@@ -1,9 +1,10 @@
 import { ChevronDown, ChevronRight, MessageSquare, ShieldAlert } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Block, GlossaryHit, QCResponse } from "../../api/types";
 import { Badge, Tip } from "../../components/ui";
 import { RichText } from "../../components/RichText";
 import { SegmentEditor } from "../../components/SegmentEditor";
+import { logMetric } from "../../lib/metrics";
 import { openGuards, openRedlines, type Marked } from "../../lib/text";
 import { useT } from "../../i18n";
 
@@ -86,6 +87,17 @@ export function BlockRow(props: BlockRowProps) {
     onToggleSentence, onChange, onBlur, onOpenGuard, onOpenOpinions, onOpenPdf,
   } = props;
   const [activeGroup, setActiveGroup] = useState<number | null>(null);
+  // WBS 3.11：质检告警的「忽略 / 保留」是真人决策，决定结果即一条 qc.dismiss_rate 样本。
+  const [qcDecisions, setQcDecisions] = useState<Record<string, "dismiss" | "keep">>({});
+  useEffect(() => { setQcDecisions({}); }, [qc]);
+  const decideQc = (key: string, finding: { code: string; rule: string },
+                    choice: "dismiss" | "keep") => {
+    setQcDecisions((current) => ({ ...current, [key]: choice }));
+    // 忽略记 100、保留记 0：平均值就是「检出告警里被驳回的比例」。
+    logMetric("qc.dismiss_rate", choice === "dismiss" ? 100 : 0, {
+      block_id: block.id, code: finding.code, rule: finding.rule, decision: choice,
+    });
+  };
   const marks = useMemo(
     () => buildMarks(block, glossary, activeGroup, text, active),
     [block, glossary, activeGroup, text, active],
@@ -237,11 +249,34 @@ export function BlockRow(props: BlockRowProps) {
           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
             {qc.error_count ? <Badge tone="red">错误 {qc.error_count}</Badge> : null}
             {qc.warn_count ? <Badge tone="amber">警告 {qc.warn_count}</Badge> : null}
-            {qc.findings.slice(0, 4).map((finding, index) => (
-              <span key={index} className="text-[#6b5a3c]" title={finding.suggestion}>
-                {finding.code} {finding.message}
-              </span>
-            ))}
+            {qc.findings.slice(0, 4).map((finding, index) => {
+              const key = finding.code + ":" + (finding.span?.join("-") ?? "");
+              const decision = qcDecisions[key];
+              return (
+                <span key={index} className="inline-flex items-center gap-1 text-[#6b5a3c]"
+                  title={finding.suggestion}>
+                  <span>{finding.code} {finding.message}</span>
+                  {decision ? (
+                    <Badge tone={decision === "dismiss" ? "amber" : "green"}>
+                      {decision === "dismiss" ? t("qc.dismissed") : t("qc.kept")}
+                    </Badge>
+                  ) : (
+                    <>
+                      <button className="underline decoration-dotted"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          decideQc(key, finding, "dismiss");
+                        }}>{t("qc.dismiss")}</button>
+                      <button className="underline decoration-dotted"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          decideQc(key, finding, "keep");
+                        }}>{t("qc.keep")}</button>
+                    </>
+                  )}
+                </span>
+              );
+            })}
           </div>
         ) : null}
 
@@ -268,8 +303,8 @@ export function BlockRow(props: BlockRowProps) {
       <div className="row-gutter">
         {block.parked ? <span className="status-dot dot-amber" title={t("status.parked")} /> : null}
         {blocking ? <span className="status-dot dot-red" title={t("workspace.blockedHint")} /> : null}
-        {block.confirmed ? <span className="status-dot dot-green" /> : null}
-        {!block.parked && !blocking && !block.confirmed ? <span className="status-dot dot-gray" /> : null}
+        {block.confirmed ? <span className="status-dot dot-green" title={t("status.confirmed")} /> : null}
+        {!block.parked && !blocking && !block.confirmed ? <span className="status-dot dot-gray" title={t("status.pending")} /> : null}
       </div>
     </div>
   );

@@ -9,11 +9,14 @@ from pathlib import Path
 
 from ..config import Settings, get_settings
 from ..db import Repository, get_database
-from ..domain.errors import Conflict, DiskArtifactConflict, NotFound, Unprocessable
+from ..domain.errors import (
+    Conflict, DiskArtifactConflict, NotFound, Unprocessable, WorkbenchError,
+)
 from ..domain.models import CommitRequest, Job, JobStep
 from ..gateway.runner import EngineGateway, get_gateway
 from ..util import atomic_write_text, now, now_iso, sha256_file, sha256_text
 from .preflight import PreflightService, get_preflight_service
+from .production_gate import get_production_gate
 from .step4_writer import Step4Plan, Step4Writer
 from .workspaces import WorkspaceService, get_workspace_service
 
@@ -62,9 +65,16 @@ class JobService:
     def recover_on_startup(self) -> int:
         return self.repo.mark_interrupted_jobs()
 
+    def enqueue(self, job_id: str) -> None:
+        """把已在 jobs 表登记的作业交给工作线程（供 AI 提案等其它服务复用同一条队列与 SSE）。"""
+        self._queue.put(job_id)
+        self._ensure_worker()
+
     def submit_commit(self, wid: str, req: CommitRequest, actor: str) -> Job:
         # 提交前先抓「编辑期间外部 CLI 改了同一章」的 409，避免把冲突当成普通预检失败
         current = self.workspaces.unit(wid, req.unit_id)
+        # WBS 3.8：生产批次落稿先过闸门；预检/草稿快照等读操作不受影响。
+        get_production_gate().ensure_allowed(current.batch_root, actor)
         drafts = self.repo.list_drafts(wid, req.unit_id, status="active")
         # 先固定提交快照，再跑预检；预检期间任何草稿变化都会让持锁复核失败。
         texts = self.preflight.effective_texts(current)
@@ -123,7 +133,7 @@ class JobService:
                                    params=params, steps=steps, actor=actor)
         # 快照正文放作业目录：既保证写盘内容与提交预检一致，又避免 SSE/作业列表
         # 每次状态变化都重复传输整章文本。
-        snapshot_path = self.settings.repo_root / "runtime" / "jobs" / job["id"] / "texts.json"
+        snapshot_path = self.settings.runtime_dir / "jobs" / job["id"] / "texts.json"
         snapshot_path.parent.mkdir(parents=True, exist_ok=True)
         try:
             atomic_write_text(snapshot_path, json.dumps(texts, ensure_ascii=False) + "\n")
@@ -171,6 +181,8 @@ class JobService:
             raise Unprocessable("该作业没有记录写入指纹，无法确认当前文件是否仍属于它",
                                 code="ROLLBACK_FINGERPRINT_MISSING")
         params = dict(job.get("params") or {})
+        # WBS 3.8：回滚同样会写生产 Step4/证书，必须与落稿使用同一把闸门。
+        get_production_gate().ensure_allowed(params.get("batch_root"), actor)
         lock_key = ((params.get("volume") or params.get("unit") or job["unit_id"])
                     if params.get("volume_mode", True) else
                     (params.get("unit") or job["unit_id"]))
@@ -222,6 +234,8 @@ class JobService:
             raise Unprocessable("该作业未进入可安全重试刷新状态，须先核查失败原因",
                                 code="REFRESH_NOT_SAFE")
         params = dict(previous["params"])
+        # WBS 3.8：重试刷新会重写合订件，生产批次必须重新过闸。
+        get_production_gate().ensure_allowed(params.get("batch_root"), actor)
         steps = [{"key": key, "label": label, "status": "pending"} for key, label in REFRESH_STEPS]
         job = self.repo.create_job(wid=previous["workspace_id"],
                                    unit_id=previous["unit_id"], kind="refresh",
@@ -244,13 +258,34 @@ class JobService:
                 if job and job["status"] == "queued":
                     if job["kind"] == "refresh":
                         self._run_refresh(job)
+                    elif job["kind"] == "ai_proposal":
+                        # AI 提案与落稿共用一条串行队列：同一时刻不会既有模型作业又有写盘作业。
+                        from .ai import get_ai_service
+
+                        get_ai_service().run_job(job)
                     else:
                         self._run_commit(job)
             except Exception as exc:  # noqa: BLE001
                 self.repo.update_job(job_id, status="failed", error=f"作业线程异常：{exc}",
                                      finished_at=now_iso())
+                # AI 提案与作业同生同灭：线程异常退出时，提案不能继续挂着占用这一段。
+                if job and job.get("kind") == "ai_proposal":
+                    from .ai import ORPHAN_PROPOSAL_ERROR
+
+                    self.repo.fail_proposal_for_job(job_id, ORPHAN_PROPOSAL_ERROR)
             finally:
                 self._queue.task_done()
+
+    def _gate_open(self, job: dict, steps: list[dict]) -> bool:
+        """WBS 3.8 生产写入闸门；关闭时把作业标为失败并返回 False（此时尚未改动任何生产数据）。"""
+        try:
+            get_production_gate().ensure_allowed((job.get("params") or {}).get("batch_root"),
+                                                 job.get("actor", ""))
+            return True
+        except WorkbenchError as exc:
+            self._fail(job["id"], steps, "preflight", f"生产写入闸门拒绝执行：{exc.message}",
+                       result={"rolled_back": False, "needs_recheck": True})
+            return False
 
     def _set_step(self, job_id: str, steps: list[dict], key: str, status: str,
                   detail: str = "", log: str = "") -> list[dict]:
@@ -275,6 +310,53 @@ class JobService:
         merged = {**previous, **(result or {})}
         self.repo.update_job(job_id, status="failed", error=message, steps=steps,
                              result=merged, finished_at=now_iso())
+
+    @staticmethod
+    def _short_arg(value) -> str:
+        """审计里的参数摘要：绝对路径只保留末两级，便于阅读又能定位文件。"""
+        text = str(value)
+        if text.startswith("/") and len(text) > 48:
+            parts = Path(text).parts
+            return "…/" + "/".join(parts[-2:]) if len(parts) > 2 else text
+        return text
+
+    def _audited_manual(self, job: dict, step: str, action: str, *, step4, cert, **kwargs):
+        """执行白名单流水线命令并留审计：脚本、参数摘要、退出码与前后文件指纹。
+
+        命令行里只有白名单脚本与路径，不含任何环境变量取值；细节再经 append_audit 脱敏。
+        """
+        def fingerprints() -> dict:
+            out = {}
+            for label, path in (("step4", step4), ("cert", cert)):
+                if path and Path(path).is_file():
+                    out[label] = sha256_file(path)
+            return out
+
+        before = fingerprints()
+        try:
+            result = self.gateway.run_manual(action, **kwargs)
+        except Exception as exc:  # noqa: BLE001
+            self.repo.append_audit(
+                action="job.command", actor=job["actor"], wid=job["workspace_id"],
+                unit_id=job["unit_id"], result="failed",
+                detail={"job": job["id"], "step": step, "script": action,
+                        "error": f"{type(exc).__name__}〔{getattr(exc, 'code', '')}〕: {exc}"})
+            raise
+        after = fingerprints()
+        argv = list(getattr(result, "argv", []) or [])
+        self.repo.append_audit(
+            action="job.command", actor=job["actor"], wid=job["workspace_id"],
+            unit_id=job["unit_id"], result="ok" if result.ok else "failed",
+            detail={
+                "job": job["id"], "step": step,
+                "script": Path(argv[1]).name if len(argv) > 1 else action,
+                "args": [self._short_arg(a) for a in argv[2:]],
+                "returncode": result.returncode, "ok": result.ok,
+                "duration_ms": round(float(result.duration_ms or 0), 1),
+                "sha256_before": before, "sha256_after": after,
+                "changed": sorted(k for k in after if after.get(k) != before.get(k)),
+            })
+        return result
 
     def _run_commit(self, job: dict) -> None:
         job_id = job["id"]
@@ -361,6 +443,9 @@ class JobService:
                     result={"rolled_back": False, "needs_recheck": True,
                             "preflight": recheck.model_dump()})
                 return
+            # WBS 3.8：持锁后、任何写盘前先验一次闸门；已锁定时不必再白跑最长 300 秒的整卷校验。
+            if not self._gate_open(job, steps):
+                return
             # plan
             self._set_step(job_id, steps, "plan", "running")
             try:
@@ -393,6 +478,11 @@ class JobService:
                                 "refresh_problems": problems[:50]})
                     return
 
+            # WBS 3.8：上面的只读校验最长可达 300 秒，其间解锁可能到期或被操作人重新上锁。
+            # 下一步创建生产备份是本作业第一处改动生产数据的动作，必须在它之前再验一次闸门。
+            if not self._gate_open(job, steps):
+                return
+
             # backup
             self._set_step(job_id, steps, "backup", "running")
             plan = self.writer.backup(plan, Path(params["batch_root"]))
@@ -419,14 +509,16 @@ class JobService:
             self.repo.update_job(job_id, result=written_result)
             self._set_step(job_id, steps, "write", "ok", detail=f"已原子写入 {plan.step4_path}")
 
-            job_dir = self.settings.repo_root / "runtime" / "jobs" / job_id
+            job_dir = self.settings.runtime_dir / "jobs" / job_id
             job_dir.mkdir(parents=True, exist_ok=True)
             manifest_path = job_dir / "manifest.json"
 
             # prepare
             self._set_step(job_id, steps, "prepare", "running")
-            prep = self.gateway.run_manual(
-                "prepare", book_slug=params["book_slug"], volume=params["volume"],
+            prep = self._audited_manual(
+                job, "prepare", "prepare", step4=plan.step4_path,
+                cert=Path(str(plan.step4_path) + ".alignment.json"),
+                book_slug=params["book_slug"], volume=params["volume"],
                 unit=params["unit"], candidate=params.get("candidate", ""),
                 output_root=Path(params["batch_root"]),
                 mode=self.gateway.validate_output_root(params["batch_root"])[1],
@@ -460,8 +552,10 @@ class JobService:
             apply_result = dict(self.repo.get_job(job_id).get("result") or {})
             apply_result["apply_started"] = True
             self.repo.update_job(job_id, result=apply_result)
-            applied = self.gateway.run_manual(
-                "apply", book_slug=params["book_slug"], volume=params["volume"],
+            applied = self._audited_manual(
+                job, "apply", "apply", step4=plan.step4_path,
+                cert=Path(str(plan.step4_path) + ".alignment.json"),
+                book_slug=params["book_slug"], volume=params["volume"],
                 unit=params["unit"], candidate=params.get("candidate", ""),
                 output_root=Path(params["batch_root"]),
                 mode=self.gateway.validate_output_root(params["batch_root"])[1],
@@ -486,8 +580,9 @@ class JobService:
                 refreshed = None
             else:
                 self._set_step(job_id, steps, "refresh", "running")
-                refreshed = self.gateway.run_manual(
-                    "refresh", book_slug=params["book_slug"], volume=params["volume"],
+                refreshed = self._audited_manual(
+                    job, "refresh", "refresh", step4=plan.step4_path, cert=None,
+                    book_slug=params["book_slug"], volume=params["volume"],
                     unit=params["unit"], candidate=params.get("candidate", ""),
                     output_root=Path(params["batch_root"]),
                     mode=self.gateway.validate_output_root(params["batch_root"])[1],
@@ -638,9 +733,18 @@ class JobService:
                                "step4": str(params.get("step4") or "")})
             return
         try:
+            try:
+                get_production_gate().ensure_allowed(params.get("batch_root"), job["actor"])
+            except WorkbenchError as exc:
+                self._fail(job_id, steps, "refresh",
+                           f"生产写入闸门拒绝刷新：{exc.message}",
+                           result={"needs_refresh": True, "rolled_back": False,
+                                   "step4": str(params.get("step4") or "")})
+                return
             self._set_step(job_id, steps, "refresh", "running")
-            result = self.gateway.run_manual(
-                "refresh", book_slug=params["book_slug"], volume=params["volume"],
+            result = self._audited_manual(
+                job, "refresh", "refresh", step4=params.get("step4") or None, cert=None,
+                book_slug=params["book_slug"], volume=params["volume"],
                 unit=params["unit"], candidate=params.get("candidate", ""),
                 output_root=Path(params["batch_root"]),
                 mode=self.gateway.validate_output_root(params["batch_root"])[1],

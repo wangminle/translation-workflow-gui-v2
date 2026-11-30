@@ -288,6 +288,536 @@ def op_validate_refresh(req: dict) -> dict:
     return {"ok": not problems, "problems": problems}
 
 
+# ---------------- 发布门禁辅助（M4：批准投影 / 问题定位 / 交付批次） ----------------
+
+
+def _is_ledger_book(book) -> bool:
+    return bool(book and getattr(book, "ledger", None)
+                and int(getattr(book.ledger, "structure_revision", 0) or 0) > 0)
+
+
+def _delivery_finals(rg, book, key: str) -> tuple[list[Path], list[str]]:
+    """当前应当绑定批准的交付文件：台账轨取最新已提交交付批次，旧轨取合订本。"""
+    problems: list[str] = []
+    if _is_ledger_book(book):
+        try:
+            finals = [Path(p) for p in rg.discover_ledger_delivery_files(book)]
+        except Exception as exc:  # noqa: BLE001
+            return [], [f"交付批次异常：{exc}"]
+        if not finals:
+            problems.append("台账模式无已提交交付批次文件，无法绑定批准指纹")
+    else:
+        finals = [Path(p) for p in rg.discover_final_files(key)]
+        if not finals:
+            problems.append("未发现可交付的合订产物")
+    return finals, problems
+
+
+def _file_role(path: Path) -> str:
+    name = path.name
+    if name.endswith(".manifest.json") or name.endswith(".ledger.json"):
+        return "manifest"
+    if name.endswith(".md"):
+        return "md"
+    if name.endswith(".docx"):
+        return "docx"
+    if name.endswith(".xlsx"):
+        return "xlsx"
+    return "file"
+
+
+def _batch_damage(latest: dict) -> list[str]:
+    """已提交交付批次自身是否完好：文件与清单同提交登记逐字节一致。空列表 = 完好。
+
+    与 ledger_gates.delivery_gate_for_book 前半段的完整性检查同口径；单独列出来是为了
+    把「批次受损」与「台账正常前进导致清单过期」区分开——前者必须人工排查，后者重建即可。
+    """
+    import ledger_manifest as manifest
+
+    base = Path(latest["_path"]).parent
+    damaged: list[str] = []
+    if latest.get("purpose") != "delivery":
+        damaged.append("最新批次不是正式交付件")
+    for role, info in (latest.get("files") or {}).items():
+        path = base / ((info or {}).get("name") or role)
+        if not path.exists():
+            damaged.append(f"批次缺文件 {role}")
+        elif manifest.file_sha256(path) != (info or {}).get("sha256"):
+            damaged.append(f"批次文件被改动 {role}")
+    delivery_mans = [m for m in (latest.get("manifests") or []) if m.get("purpose") == "delivery"]
+    if not delivery_mans:
+        damaged.append("批次缺少正式交付清单")
+    for info in delivery_mans:
+        path = base / (info.get("name") or "")
+        if not path.exists():
+            damaged.append(f"批次清单文件缺失 {info.get('name') or ''}")
+        elif manifest.file_sha256(path) != info.get("sha256"):
+            damaged.append(f"批次清单被改动 {info.get('name') or ''}")
+    return damaged
+
+
+# 台账正常前进（落稿、补录事件、结构升级）会让已提交交付批次的清单过期。下面这些交付闸门
+# 原因只说明「清单落后于台账」，重建批次即可解决；不在此列的原因一律按阻断处理（宁严勿宽）。
+# 模式对应 ledger_gates.delivery_gate / delivery_gate_for_book 与
+# ledger_artifacts.verify_manifest_against_snap / check_identities 的输出。
+DELIVERY_DRIFT_PATTERNS = (
+    r"^清单快照与当前状态不一致",
+    r"^清单结构版本与活动结构不一致",
+    r"^[^:]{1,64}: 产物版本已过期$",
+    r"^[^:]{1,64}: 阶段事件已变化$",
+    r"^[^:]{1,64}: 状态标签与台账不一致$",
+    r"^清单缺行",
+    r"^清单行越界",
+    r"^[^:]{1,64}: 清单缺该块$",
+    r"^[^:]{1,64}: 清单未登记 E 号$",
+    r"^[^:]{1,64}: 清单缺行，无法对照台账采用正文$",
+    r"^[^:]{1,64}: 清单正文偏离台账采用正文$",
+    r"^[^:]{1,64}: 清单中文偏离台账采用正文$",
+    r"^MD 与 DOCX 清单 expected_ids 不一致$",
+    r"^(缺|多余) ",
+)
+_DELIVERY_DRIFT_RES = tuple(re.compile(pattern) for pattern in DELIVERY_DRIFT_PATTERNS)
+
+
+def is_delivery_drift(reason: str) -> bool:
+    """这条交付闸门原因是否只是「清单落后于台账」（重建批次即可解决）。"""
+    return any(pattern.match(reason or "") for pattern in _DELIVERY_DRIFT_RES)
+
+
+def _ledger_delivery_state(rg, book, key: str) -> tuple[str, list[str], list[str]]:
+    """台账交付证据的状态、交付闸门的全部原因，以及其中重建批次即可解决的那部分。
+
+    ok        最新交付批次与当前台账一致；
+    none      还没有任何已提交交付批次；
+    stale     批次完好，失败原因全部是「清单落后于台账」——正常落稿、补录事件之后都会如此，
+              由工作台生成新批次后重新过闸即可；
+    blocked   批次完好，但存在重建解决不了的原因（块未通过 human_review、仍有未关闭问题等），
+              必须先处理内容；其中属于清单过期的那部分原因仍可由重建解决；
+    corrupt   批次目录或清单受损（缺文件、被改动、不是交付件），必须人工排查，不自动重建。
+    """
+    import ledger_batch as batch
+    import ledger_gates as gates
+
+    try:
+        ok, reasons = gates.delivery_gate_for_book(book, volume=key or None)
+    except Exception as exc:  # noqa: BLE001
+        reason = f"交付闸门异常：{exc}"
+        return "corrupt", [reason], []
+    if ok:
+        return "ok", [], []
+    try:
+        latest = batch.latest_commit(book.ledger_dir() / "batches", strict=True)
+    except batch.BatchError as exc:
+        return "corrupt", list(reasons) + [f"交付批次状态异常：{exc}"], []
+    if not latest:
+        reasons = list(reasons) or ["尚无已提交交付批次"]
+        return "none", reasons, reasons
+    damaged = _batch_damage(latest)
+    if damaged:
+        return "corrupt", list(reasons) + damaged, []
+    drift = [reason for reason in reasons if is_delivery_drift(reason)]
+    state = "stale" if len(drift) == len(reasons) else "blocked"
+    return state, list(reasons), drift
+
+
+def _ledger_evidence_paths(book) -> list[str]:
+    """台账轨批准有效性所依赖的证据路径：事件流、活动结构、交付批次目录与最新提交记录。"""
+    import ledger_batch as batch
+
+    ledger_dir = book.ledger_dir()
+    paths = [str(book.events_path()), str(book.structure_path()), str(ledger_dir / "batches")]
+    try:
+        latest = batch.latest_commit(ledger_dir / "batches", strict=True)
+    except Exception:  # noqa: BLE001
+        latest = None
+    if latest:
+        paths.append(str(latest.get("_path") or ""))
+    return [path for path in paths if path]
+
+
+def op_approval_status(req: dict) -> dict:
+    """批准状态实时投影：批准记录登记的文件指纹 ↔ 当前磁盘指纹。
+
+    不缓存、不存布尔值；流水线里这段比对内联在 run_checks 第 4 段，这里按同一规则
+    （recorded == current 的字典整体相等）单独投影，供工作台在门禁页与导出前复核。
+    """
+    book_config, pa, *_ = _modules()
+    import release_gate as rg
+
+    book = book_config.current()
+    key = str(req["key"])
+    finals, problems = _delivery_finals(rg, book, key)
+    ledger_track = _is_ledger_book(book)
+    ledger_state, ledger_reasons, ledger_regenerable = "legacy", [], []
+    evidence: list[str] = []
+    if ledger_track:
+        ledger_state, ledger_reasons, ledger_regenerable = _ledger_delivery_state(rg, book, key)
+        # 台账轨的批准有效性取决于事件流、活动结构与最新交付批次，而不只是批准文件本身；
+        # 把这些路径交给服务端纳入缓存指纹，任一字节变化都要重新投影。
+        evidence = _ledger_evidence_paths(book)
+    current: dict[str, str] = {}
+    for path in finals:
+        try:
+            current[str(path)] = rg.sha256_of(path)
+        except OSError as exc:
+            problems.append(f"产物不可读：{path.name}（{exc}）")
+    ap = rg.approval_path(key)
+    out: dict = {
+        "key": key, "approval_path": str(ap), "exists": ap.is_file(), "valid": False,
+        "approver": "", "basis": "", "date": "", "approval_sha256": "",
+        "warnings_at_approval": [], "files": [], "problems": problems,
+        "finals": [{"path": p, "role": _file_role(Path(p)), "sha256": current.get(p)}
+                   for p in sorted(current)],
+        "ledger_track": ledger_track,
+        "ledger_state": ledger_state,
+        "ledger_reasons": ledger_reasons,
+        "ledger_regenerable": ledger_regenerable,
+        "evidence": evidence,
+    }
+    if not out["exists"]:
+        out["problems"].append("无人工批准记录：须人工复核后由批准人签收")
+        return out
+    if ledger_reasons:
+        out["problems"].extend(dict.fromkeys(ledger_reasons))
+    try:
+        out["approval_sha256"] = pa.file_digest(ap)
+        rec = json.loads(ap.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        out["problems"].append(f"批准记录损坏（{exc}），须重新批准")
+        return out
+    out["approver"] = str(rec.get("approver") or "")
+    out["basis"] = str(rec.get("basis") or "")
+    out["date"] = str(rec.get("date") or "")
+    out["warnings_at_approval"] = list(rec.get("warnings_at_approval") or [])
+    if not out["approver"].strip() or not out["basis"].strip():
+        out["problems"].append("批准记录缺 approver/basis，须重新批准")
+    recorded = {str(item["path"]): str(item["sha256"])
+                for item in (rec.get("files") or []) if isinstance(item, dict)}
+    files = []
+    for path in sorted(set(recorded) | set(current)):
+        rec_sha = recorded.get(path)
+        cur_sha = current.get(path)
+        files.append({"path": path, "role": _file_role(Path(path)), "sha256": rec_sha or "",
+                      "current_sha256": cur_sha or "",
+                      "ok": bool(rec_sha) and rec_sha == cur_sha})
+    out["files"] = files
+    missing = sorted(p for p in recorded if p not in current)
+    changed = sorted(p for p in recorded if p in current and current[p] != recorded[p])
+    added = sorted(p for p in current if p not in recorded)
+    if missing:
+        out["problems"].append("批准后产物被删除或移走：" + "、".join(Path(p).name for p in missing[:5]))
+    if changed:
+        out["problems"].append("批准后产物被改动：" + "、".join(Path(p).name for p in changed[:5]))
+    if added:
+        out["problems"].append("批准后新增了产物：" + "、".join(Path(p).name for p in added[:5]))
+    out["valid"] = not out["problems"]
+    return out
+
+
+def op_locate_issues(req: dict) -> dict:
+    """把一份 Step4 的结构问题定位到正文段序号（服务端再映射为块 ID）。"""
+    _, _, rp, _, _ = _modules()
+    import md_structure_check as msc
+
+    path = Path(req["step4_path"])
+    body = rp.step4_body_clean(path.read_text(encoding="utf-8"))
+    parts = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
+    out = []
+    for idx, part in enumerate(parts):
+        for item in msc.check_markdown(part):
+            text = item if isinstance(item, str) else json.dumps(item, ensure_ascii=False)
+            blocking = ("空 `<u>" in text) or ("`<u>` 不成对" in text)
+            out.append({"paragraph": idx, "item": text, "blocking": blocking})
+    return {"path": str(path), "paragraphs": len(parts), "issues": out}
+
+
+def op_verify_docx(req: dict) -> dict:
+    """按原顺序严格核对可见正文，不把截断的子串当作完整段落。"""
+    from html.parser import HTMLParser
+
+    import markdown
+    from docx import Document
+    from docx.text.paragraph import Paragraph
+    from md2docx import escape_non_emphasis_asterisks
+
+    class TextReader(HTMLParser):
+        separators = {"p", "li", "td", "th", "br", "hr", "pre"} | {
+            f"h{level}" for level in range(1, 7)}
+
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.parts: list[str] = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in self.separators:
+                self.parts.append(" ")
+
+        def handle_endtag(self, tag):
+            self.handle_starttag(tag, [])
+
+        def handle_data(self, data):
+            self.parts.append(data)
+
+    def normalize(text):
+        return " ".join(text.split())
+
+    def paragraphs(container):
+        for item in container.iter_inner_content():
+            if isinstance(item, Paragraph):
+                yield item.text
+            else:
+                for row in item.rows:
+                    for cell in row.cells:
+                        yield from paragraphs(cell)
+
+    try:
+        doc = Document(str(req["docx_path"]))
+        actual = [text for p in paragraphs(doc) if (text := normalize(p))]
+        source = Path(req["md_path"]).read_text(encoding="utf-8")
+        reader = TextReader()
+        reader.feed(markdown.markdown(
+            escape_non_emphasis_asterisks(source), extensions=["tables", "sane_lists"],
+            output_format="html5"))
+        reader.close()
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "paragraphs": 0, "problems": [f"无法回读源稿或 Word：{exc}"]}
+    expected = normalize("".join(reader.parts))
+    actual_text = " ".join(actual)
+    ok = bool(expected) and actual_text == expected
+    return {"ok": ok, "paragraphs": len(actual),
+            "expected": sum(bool(line.strip()) for line in source.splitlines()),
+            "problems": [] if ok else [
+                f"Word 与源稿正文不一致：源稿 {len(expected)} 字符，Word {len(actual_text)} 字符"]}
+
+
+def op_delivery_commit(req: dict) -> dict:
+    """台账轨交付批次：建暂存 → 生成 delivery.md/docx 与清单 → 整批提交。
+
+    流水线没有建暂存目录的 CLI（.roles.json 由 ledger_batch.begin 写），所以这一步
+    在桥接进程内按流水线自己的函数顺序完成；不手拼任何事件。
+    """
+    import argparse
+
+    book_config, *_ = _modules()
+    import ledger_artifacts as artifacts
+    import ledger_batch as batch
+    import ledger_cli as cli
+    import ledger_gates as gates
+    import ledger_manifest as manifest
+    import ledger_status as status
+
+    book = book_config.current()
+    if not _is_ledger_book(book):
+        return _fail("书目未启用台账，无需交付批次")
+    key = str(req["key"])
+    batch_id = str(req["batch_id"])
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", batch_id):
+        return _fail(f"交付批次号不合法：{batch_id}")
+    scope = argparse.Namespace(volume=None, chapter=None, ids=None)
+    if req.get("kind", "volume") == "volume":
+        scope.volume = key
+    else:
+        scope.chapter = key
+    ids = cli._scope_ids(book, scope)
+    if not ids:
+        return _fail("活动结构台账没有可交付的块")
+    root = book.ledger_dir() / "batches"
+    work = batch.begin(root, batch_id, roles=["delivery.md", "delivery.docx"])
+    pack: dict = {}
+    try:
+        snap = status.fold_events(book.events_path())
+        pack = artifacts.generate_artifacts(
+            purpose="delivery", out_dir=work, snap=snap, expected_ids=ids, batch=batch_id,
+            structure_revision=book.ledger.structure_revision,
+            trim_to_column=book.trim_to_column, require_same_candidate=True)
+        records = gates._structure_records(book)
+        expected = ids if scope.volume else [
+            row["id"] for row in records if row.get("kind") == "block"
+        ]
+        current = status.fold_events(book.events_path())
+        md = work / "delivery.md"
+        cfg = getattr(book, "gates", None)
+        ok, reasons = gates.delivery_gate(
+            current, expected_ids=expected,
+            man=manifest.read_manifest(manifest.manifest_path_for(md)), product_path=md,
+            src_fps={row["id"]: row.get("fp") or row.get("fp_loose") or ""
+                     for row in records if row.get("kind") == "block"},
+            structure_revision=book.ledger.structure_revision,
+            d1_report=gates._load_merged_d1_report(book, snap=current, expected_ids=expected),
+            require_d1_coverage=bool(getattr(cfg, "require_d1_coverage", False)),
+            require_d1_unit_scope=bool(getattr(cfg, "require_d1_unit_scope", False)),
+        )
+        if not ok:
+            raise ValueError("交付暂存未通过台账闸门：" + "；".join(reasons))
+        rec = batch.commit(root, batch_id, snap=current)
+    except Exception:
+        # 未提交的暂存目录立即清掉，避免留下半套文件（begin 也会清理未提交的旧暂存）。
+        try:
+            batch.cleanup_staging(root, batch_id)
+        except Exception:  # noqa: BLE001
+            pass
+        raise
+    return {"batch_id": batch_id, "dir": str(work), "blocks": len(ids),
+            "files": {role: str(work / info["name"]) for role, info in (rec.get("files") or {}).items()},
+            "manifests": [str(work / m["name"]) for m in (rec.get("manifests") or [])],
+            "products": sorted((pack or {}).get("files", {}))}
+
+
+# ---------------- M4：AI 定点提案（缺口最小替换 / 单段对齐建议） ----------------
+
+GAP_FILL_SYSTEM = (
+    "你是佛教文本英译的定点补译助手。任务：根据中文原意、当前英文译文和审校人的说明，"
+    "给出一个最小替换 {old, new}。old 必须是当前英文译文中逐字连续出现的一小段；"
+    "new 是替换后的文本，风格、术语与上下文保持一致，不改动 old 之外的任何内容。"
+    "遇到被拦补丁（模型此前给出的改写未被应用）时，把补丁意图安全地落到最小片段上，"
+    "不要整段重写。只输出一个 JSON 对象："
+    '{"old": "…", "new": "…", "note": "一句话说明"}，不要输出其它文字。'
+)
+
+
+def _parse_json_object(text: str) -> dict:
+    """容忍 ``` 围栏与前后杂讯，取第一个 balanced JSON 对象。"""
+    cleaned = (text or "").strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.I)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        return json.loads(cleaned)
+    except ValueError:
+        pass
+    start = cleaned.find("{")
+    depth = 0
+    for index in range(start, len(cleaned)) if start >= 0 else []:
+        char = cleaned[index]
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(cleaned[start:index + 1])
+                except ValueError:
+                    break
+    return {}
+
+
+def _model_text(msg) -> str:
+    return "".join(
+        getattr(block, "text", "") for block in (getattr(msg, "content", None) or [])
+        if getattr(block, "type", "") == "text"
+    ).strip()
+
+
+def op_gap_fill(req: dict) -> dict:
+    """缺口最小替换提案：只调一次模型，返回 {old, new, note}，并严验 old 在当前英文中唯一出现。
+
+    端点配置由流水线自己的 load_config 加载（默认 test 档）；本进程不读 .env，
+    返回值里永远不含密钥。
+    """
+    book_config, *_ = _modules()
+    import translate_pipeline as tp
+
+    profile = str(req.get("profile") or "test")
+    if profile not in tp.PROFILES:
+        return _fail(f"未知端点档位：{profile}")
+    cn = str(req.get("cn") or "")
+    en = str(req.get("en") or "")
+    if not en.strip():
+        return _fail("当前英文为空，无法定位替换片段")
+    cfg = dict(tp.load_config(profile))
+    # 单点补译用低推理档、限制输出长度，避免为一句改动烧掉整段预算。
+    cfg["effort"] = "low"
+    cfg["max_tokens"] = min(int(cfg.get("max_tokens") or 8000), 8000)
+    client = tp.make_client(cfg)
+    payload = {
+        "中文原文": cn,
+        "当前英文译文": en,
+        "审校说明": str(req.get("instruction") or ""),
+        "需替换的原片段（如有）": str(req.get("old_text") or ""),
+    }
+    if req.get("guard"):
+        guard = req.get("guard") or {}
+        payload["被拦补丁"] = {
+            "审前": guard.get("before", ""), "模型补丁": guard.get("after", ""),
+            "问题片段": guard.get("span", ""), "拦截原因": guard.get("reason", ""),
+        }
+    system_block = [{"type": "text", "text": GAP_FILL_SYSTEM,
+                     "cache_control": {"type": "ephemeral"}}]
+    message, request_id = tp._stream_once_with_retry(
+        client, cfg, system_block,
+        [{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
+        "WB-GAP")
+    text = _model_text(message)
+    data = _parse_json_object(text)
+    old = str(data.get("old") or "").strip()
+    new = str(data.get("new") or "")
+    if not old or not new:
+        return {"ok": False, "error": "模型没有给出可用的替换片段", "code": "NO_PATCH",
+                "raw": text[:400]}
+    hint = str(req.get("old_text") or "").strip()
+    if hint and hint in en and old != hint:
+        return {"ok": False, "error": "模型给出的 old 与审校人指定的片段不一致", "code": "OLD_MISMATCH",
+                "old": old[:200]}
+    count = en.count(old)
+    if count != 1:
+        return {"ok": False, "code": "OLD_NOT_UNIQUE" if count > 1 else "OLD_NOT_FOUND",
+                "error": (f"old 片段在当前译文中出现 {count} 次，无法唯一替换，已拒收" if count > 1
+                          else "old 片段在当前译文中不存在，已拒收"),
+                "old": old[:200]}
+    return {
+        "old": old, "new": new, "note": str(data.get("note") or ""),
+        "preview": en.replace(old, new, 1),
+        "model": cfg.get("model"), "endpoint_name": cfg.get("name"),
+        "request_id": request_id, "profile": profile,
+    }
+
+
+def op_align_suggest(req: dict) -> dict:
+    """单段句组对齐建议：先查批次缓存与建议缓存，命中则零模型调用；否则走测试端点两段判读。
+
+    结果只写工作台自己的建议缓存目录，不写批次的 json/sentence-alignment。
+    """
+    _, _, rp, sa, tp = _modules()
+    cn = [str(s) for s in req.get("cn_sentences") or []]
+    en = [str(s) for s in req.get("en_sentences") or []]
+    if not cn or not en:
+        return _fail("中文或英文句子为空，不能认证映射")
+    profile = str(req.get("profile") or "test")
+    # 1) 批次缓存（只读）
+    try:
+        batch_cache = Path(rp.sentence_alignment_cache_dir())
+        cached = sa.load_cached(batch_cache, cn, en)
+        if cached is not None:
+            return {"groups": sa.validate_record(cached, cn, en),
+                    "method": cached.get("method"), "model": cached.get("model"),
+                    "source": "batch_cache"}
+    except Exception:  # noqa: BLE001
+        cached = None
+    # 2) 工作台建议缓存
+    cache_dir = Path(req["cache_dir"])
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cached = sa.load_cached(cache_dir, cn, en)
+    if cached is not None:
+        return {"groups": sa.validate_record(cached, cn, en), "method": cached.get("method"),
+                "model": cached.get("model"), "source": "suggestion_cache"}
+    # 3) 单侧单句：纯结构认证，不调模型
+    if len(cn) == 1 or len(en) == 1:
+        record = sa.make_record(cn, en, sa._structural(cn, en), method="structural",
+                                model=None, request_id=None, requests=[],
+                                usage=dict.fromkeys(sa._USAGE_FIELDS, 0), usage_incomplete=False)
+        return {"groups": sa.validate_record(record, cn, en), "method": "structural",
+                "model": None, "source": "structural"}
+    # 4) 多对多：调模型两段判读（默认测试端点）
+    if profile not in tp.PROFILES:
+        return _fail(f"未知端点档位：{profile}")
+    cfg = dict(tp.load_config(profile))
+    cfg["effort"] = "low"
+    client = tp.make_client(cfg)
+    record = sa.ensure_alignment(cn, en, cache_dir, client, cfg)
+    return {"groups": sa.validate_record(record, cn, en), "method": record.get("method"),
+            "model": record.get("model"), "request_id": record.get("request_id"),
+            "source": "model", "profile": profile}
+
+
 # ---------------- 单元读取 ----------------
 
 
@@ -912,6 +1442,18 @@ def main() -> int:
                 data = op_lease(req)
             elif op == "validate_refresh":
                 data = op_validate_refresh(req)
+            elif op == "approval_status":
+                data = op_approval_status(req)
+            elif op == "locate_issues":
+                data = op_locate_issues(req)
+            elif op == "verify_docx":
+                data = op_verify_docx(req)
+            elif op == "delivery_commit":
+                data = op_delivery_commit(req)
+            elif op == "gap_fill":
+                data = op_gap_fill(req)
+            elif op == "align_suggest":
+                data = op_align_suggest(req)
             elif op == "assemble":
                 data = op_assemble(req)
             elif op == "glossary":
@@ -920,7 +1462,7 @@ def main() -> int:
                 data = op_text(req)
             else:
                 data = _fail(f"未知 op: {op}")
-        if isinstance(data, dict) and data.get("ok") is False:
+        if isinstance(data, dict) and data.get("ok") is False and op != "verify_docx":
             print(json.dumps(data, ensure_ascii=False))
             return 1
         print(json.dumps({"ok": True, "data": data}, ensure_ascii=False))

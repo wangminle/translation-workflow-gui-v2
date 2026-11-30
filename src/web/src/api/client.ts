@@ -4,8 +4,38 @@ import type {
   UnitWorkspace, WorkspaceDetail, WorkspaceInfo, ReadingPosition,
 } from "./types";
 
-const API = "/api/v1";
+/** 同源 API 基址；LWA 别名部署时随 Vite BASE_URL 带上 /<alias> 前缀。 */
+export const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "") + "/api/v1";
 const ACTOR = "local-reviewer";
+
+/** WBS 3.8：生产写入闸门状态（底部真相条展示）。 */
+export interface ProductionWriteStatus {
+  admin_enabled: boolean;
+  unlocked: boolean;
+  unlocked_by: string;
+  unlocked_reason: string;
+  unlocked_until: string;
+  confirm_phrase: string;
+  production_roots: string[];
+  locked_reason: string;
+}
+
+export interface AuditIntegrity {
+  ok: boolean;
+  checked: number;
+  total: number;
+  first_break: { id: number; ts: string; action: string } | null;
+  mirror?: {
+    ok: boolean;
+    checked: number;
+    missing: number;
+    extra: number;
+    mismatched: number;
+    untracked: number;
+    days: string[];
+    first_issue: Record<string, unknown> | null;
+  };
+}
 
 export class ApiError extends Error {
   status: number;
@@ -23,13 +53,16 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+/** 同源请求封装；M4/M5 的新接口在 ./m4.ts 里复用，保持这里只放 M0–M3 的调用。 */
+export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = {
     "X-Actor": ACTOR,
-    ...(init.body ? { "Content-Type": "application/json" } : {}),
+    // FormData（文件上传）由浏览器自带 multipart 边界，不能手动指定 JSON 类型。
+    ...(init.body && !(typeof FormData !== "undefined" && init.body instanceof FormData)
+      ? { "Content-Type": "application/json" } : {}),
     ...((init.headers as Record<string, string>) ?? {}),
   };
-  const resp = await fetch(API + path, { ...init, headers });
+  const resp = await fetch(API_BASE + path, { ...init, headers });
   if (!resp.ok) {
     let code = "HTTP_" + resp.status;
     let message = resp.statusText || "请求失败";
@@ -64,6 +97,15 @@ export const api = {
     const qs = new URLSearchParams(params).toString();
     return request<AuditEntry[]>("/audit" + (qs ? "?" + qs : ""));
   },
+  auditIntegrity: () => request<AuditIntegrity>("/audit/integrity"),
+
+  productionStatus: () => request<ProductionWriteStatus>("/production/write-status"),
+  productionUnlock: (body: { confirm_phrase: string; reason: string; unlock_minutes: number }) =>
+    request<ProductionWriteStatus>("/production/unlock", {
+      method: "POST", body: JSON.stringify(body),
+    }),
+  productionLock: () =>
+    request<ProductionWriteStatus>("/production/lock", { method: "POST" }),
 
   workspaces: (force = false) =>
     request<WorkspaceInfo[]>("/workspaces" + (force ? "?force=true" : "")),
@@ -86,7 +128,7 @@ export const api = {
   search: (wid: string, q: string) =>
     request<SearchResponse>("/workspaces/" + wid + "/search?q=" + encodeURIComponent(q)),
   glossary: (wid: string) => request<GlossaryHit[]>("/workspaces/" + wid + "/glossary"),
-  originPdfUrl: (wid: string) => API + "/workspaces/" + wid + "/origin-pdf",
+  originPdfUrl: (wid: string) => API_BASE + "/workspaces/" + wid + "/origin-pdf",
 
   drafts: (wid: string, unitId: string) =>
     request<Draft[]>(unitPath(wid, unitId) + "/drafts"),
@@ -204,12 +246,12 @@ export const api = {
     request<Job>("/jobs/" + id + "/retry-refresh", { method: "POST" }),
   rollback: (id: string) =>
     request<Job>("/jobs/" + id + "/rollback", { method: "POST" }),
-  jobStreamUrl: (id: string) => API + "/jobs/" + id + "/stream",
+  jobStreamUrl: (id: string) => API_BASE + "/jobs/" + id + "/stream",
 
   exportL0: (wid: string, kinds: string[], unitIds: string[] = []) =>
     request<ExportResult>("/workspaces/" + wid + "/exports", {
       method: "POST", body: JSON.stringify({ kinds, unit_ids: unitIds }),
     }),
   exportDownloadUrl: (path: string) =>
-    API + "/exports/download?path=" + encodeURIComponent(path),
+    API_BASE + "/exports/download?path=" + encodeURIComponent(path),
 };

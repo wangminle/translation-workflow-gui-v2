@@ -58,6 +58,8 @@ export function CommitWizard() {
     enabled: Boolean(wid && unitId),
   });
   const unit = unitQ.data;
+  const pendingAlignment = preflight?.checks.find((check) => check.key === "coverage")
+    ?.details?.pending_alignment;
   const jobKey = `workbench-job:${wid}:${unitId}`;
   const terminal = isTerminalJobStatus;
 
@@ -242,7 +244,10 @@ export function CommitWizard() {
                       <button key={blockId} className="flex w-full items-center gap-2 border-b border-[#eee4cf] px-2 py-1 text-left text-[11px] last:border-b-0 hover:bg-[#f7f0df]"
                         onClick={() => navigate(unitPath("w", wid, unitId, blockId))}>
                         <Badge tone="red">{blockId}</Badge>
-                        <span className="text-[#8a7b62]">{t("wizard.gaps")}</span>
+                        <span className="text-[#8a7b62]">{
+                          Array.isArray(pendingAlignment) && pendingAlignment.includes(blockId)
+                            ? t("workspace.alignPending") : t("wizard.gaps")
+                        }</span>
                         <ChevronRight size={12} className="ml-auto" />
                       </button>
                     ))}

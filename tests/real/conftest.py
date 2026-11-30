@@ -57,6 +57,8 @@ def real_settings(tmp_path: Path, real_root: Path):
         exports_dir=tmp_path / "runtime" / "exports",
         backup_dir=tmp_path / "runtime" / "backups",
         logs_dir=tmp_path / "runtime" / "logs",
+        audit_dir=tmp_path / "runtime" / "audit",
+        runtime_dir=tmp_path / "runtime",
     )
     settings.ensure_runtime_dirs()
     return settings

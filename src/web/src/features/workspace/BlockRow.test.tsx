@@ -1,7 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { Block } from "../../api/types";
+import { logMetric } from "../../lib/metrics";
 import { BlockRow } from "./BlockRow";
+
+vi.mock("../../lib/metrics", () => ({ logMetric: vi.fn() }));
 
 const block: Block = {
   id: "U01-P0002", seq: 1, kind: "body", cn: "第一段中文。",
@@ -46,7 +49,7 @@ function renderRow(overrides: Partial<Block> = {}, props: Partial<Parameters<typ
 }
 
 describe("BlockRow", () => {
-  it("exposes status as text, not colour only (I-13)", () => {
+  it("test_i13_exposes_status_as_text_not_colour_only", () => {
     renderRow({ confirmed: true, state: "confirmed" });
     expect(screen.getByText("已确认")).toBeTruthy();
     const status = screen.getByText("✓");
@@ -83,8 +86,53 @@ describe("BlockRow", () => {
     expect(cells[2].textContent).toContain("The current edited sentence.");
   });
 
+  it("test_i13_every_coloured_indicator_has_text_or_accessible_label", () => {
+    const { container } = renderRow({
+      has_draft: true, parked: true, align_status: "pending", align_reason: "句级对齐待核验",
+      stale_reasons: ["因草稿修改导致原确认失效"],
+    }, {
+      active: true, readonly: true, dirty: true,
+      qc: { findings: [{ code: "QC-1", message: "术语不一致", severity: "error", suggestion: "改用术语表译名" }],
+            error_count: 1, warn_count: 0, blocked: false, elapsed_ms: 1 } as never,
+    });
+    // 状态文字都必须直接可见。
+    for (const label of ["草稿", "等待答复", "有未同步修改", "句级对齐待核验", "因草稿修改导致原确认失效", "错误 1", "QC-1"]) {
+      expect(container.textContent).toContain(label);
+    }
+    // 通用规则：所有带颜色的指示元素都必须有可见文字或 title / aria-label。
+    const indicators = container.querySelectorAll(
+      ".badge, .sentence-badge, .term-applied, .term-missing, [data-confirmed]");
+    expect(indicators.length).toBeGreaterThan(3);
+    indicators.forEach((el) => {
+      const accessible = el.textContent?.trim() || el.getAttribute("title") || el.getAttribute("aria-label");
+      expect(accessible).toBeTruthy();
+    });
+  });
+
   it("does not mount an editor while inactive", () => {
     const { container } = renderRow();
     expect(container.querySelector(".cm-editor")).toBeNull();
+  });
+
+  it("logs qc.dismiss_rate when the reviewer ignores or keeps a finding", () => {
+    vi.mocked(logMetric).mockClear();
+    const qc = {
+      findings: [
+        { code: "Q010", level: "warn" as const, message: "术语未落实",
+          span: [0, 4] as [number, number], before: "", suggestion: "改用术语", rule: "Q010" },
+        { code: "Q014", level: "warn" as const, message: "段末缺少句末标点",
+          span: [10, 12] as [number, number], before: "", suggestion: "补标点", rule: "Q014" },
+      ],
+      error_count: 0, warn_count: 2, blocked: false, elapsed_ms: 1,
+    };
+    renderRow({}, { active: true, qc });
+    fireEvent.click(screen.getAllByText("忽略")[0]);
+    expect(logMetric).toHaveBeenCalledWith("qc.dismiss_rate", 100,
+      expect.objectContaining({ code: "Q010", decision: "dismiss" }));
+    expect(screen.getByText("已忽略")).toBeTruthy();
+    fireEvent.click(screen.getByText("保留"));
+    expect(logMetric).toHaveBeenCalledWith("qc.dismiss_rate", 0,
+      expect.objectContaining({ code: "Q014", decision: "keep" }));
+    expect(screen.getByText("已保留")).toBeTruthy();
   });
 });

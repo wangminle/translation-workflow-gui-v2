@@ -53,6 +53,8 @@ export interface Block {
   en_spans: [number, number][];
   cn_sentences: string[];
   en_sentences: string[];
+  // 当前生效稿（有草稿按草稿，否则按磁盘 Step4）的切句结果；句组确认按这一列校验。
+  effective_en_sentences?: string[];
   groups: SentenceGroup[];
   align_status: "ok" | "pending";
   align_reason?: string | null;
@@ -211,4 +213,14 @@ export interface AuditEntry {
   id: number; ts: string; actor: string; action: string; workspace_id: string;
   unit_id: string; block_id: string;
   detail: Record<string, unknown>; result: string;
+  category?: string | null; category_label?: string; summary?: string; chained?: boolean;
+}
+
+export interface AuditCategory {
+  key: string; label: string; count: number; high_sensitivity: boolean;
+}
+
+export interface AuditIntegrity {
+  ok: boolean; checked: number; total: number;
+  first_break: { id: number; ts: string; action: string } | null;
 }

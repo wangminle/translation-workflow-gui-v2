@@ -27,7 +27,7 @@ export function ConflictModal({
   };
 
   return (
-    <Modal open={Boolean(conflict)} onOpenChange={(open) => { if (!open) onClose(); }}
+    <Modal open={Boolean(conflict)} kind="conflict" onOpenChange={(open) => { if (!open) onClose(); }}
       width={980} title={t("conflict.title")}
       footer={
         <>

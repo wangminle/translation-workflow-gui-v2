@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 Track = Literal["ledger", "legacy"]
 BlockKind = Literal["title", "body", "footer"]
@@ -80,6 +80,7 @@ def opinion_requires_explicit(code: str, *, patch_rejected: bool = False) -> boo
 
 
 class Block(Model):
+    _alignment_evidence: str = PrivateAttr(default="")
     id: str
     source_id: str | None = None
     seq: int = 0
@@ -90,6 +91,8 @@ class Block(Model):
     en_spans: list[list[int]] = Field(default_factory=list)
     cn_sentences: list[str] = Field(default_factory=list)
     en_sentences: list[str] = Field(default_factory=list)
+    # 当前生效稿（有草稿按草稿，否则按磁盘 Step4）的切句结果；句组确认与对齐编辑器都以它为准。
+    effective_en_sentences: list[str] = Field(default_factory=list)
     groups: list[SentenceGroup] = Field(default_factory=list)
     align_status: AlignStatus = "ok"
     align_reason: str | None = None
@@ -557,6 +560,43 @@ class AuditEntry(Model):
     result: str = ""
 
 
+class AuditRow(AuditEntry):
+    """审计面板行：在原始记录之上投影类别、类别名与一句话摘要。"""
+
+    category: str | None = None
+    category_label: str = ""
+    summary: str = ""
+    chained: bool = False
+
+
+class AuditCategory(Model):
+    key: str
+    label: str
+    count: int = 0
+    high_sensitivity: bool = False
+
+
+class AuditMirrorIntegrity(Model):
+    """WBS 3.13：runtime/audit/<date>.jsonl 与 SQLite 审计行的对账结果。"""
+
+    ok: bool
+    checked: int = 0
+    missing: int = 0
+    extra: int = 0
+    mismatched: int = 0
+    untracked: int = 0
+    days: list[str] = Field(default_factory=list)
+    first_issue: dict[str, Any] | None = None
+
+
+class AuditIntegrity(Model):
+    ok: bool
+    checked: int
+    total: int
+    first_break: dict[str, Any] | None = None
+    mirror: AuditMirrorIntegrity | None = None
+
+
 class SearchHit(Model):
     block_id: str
     unit_id: str
@@ -571,3 +611,419 @@ class SearchResponse(Model):
     total: int = 0
     hits: list[SearchHit] = Field(default_factory=list)
     truncated: bool = False
+
+
+# ---------------- M4：人工标记与 AI 提案 ----------------
+
+MarkKind = Literal["missing", "mistranslation", "term"]
+ProposalKind = Literal["gap_fill", "block_rerun", "patch_retry", "align_suggest"]
+ProposalStatus = Literal[
+    "queued", "running", "pending_review", "adopted", "discarded", "stale", "failed",
+]
+
+
+class BlockMark(Model):
+    """审校人在某段显式标记的问题；只有标记过的段落才浮现 AI 补译入口。"""
+
+    block_id: str
+    kind: MarkKind
+    note: str = ""
+    actor: str = ""
+    created_at: str = ""
+    updated_at: str = ""
+
+
+class BlockMarkRequest(Model):
+    block_id: str
+    kind: MarkKind
+    note: str = ""
+
+
+class AiProposal(Model):
+    id: str
+    workspace_id: str
+    unit_id: str
+    block_id: str
+    job_id: str = ""
+    kind: str
+    endpoint: str = "test"
+    status: str = "queued"
+    instruction: str = ""
+    base_rev: int = 0
+    base_output_version: str = ""
+    base_draft_sha256: str = ""
+    lease_generation: int = 0
+    result_text: str = ""
+    result_json: dict[str, Any] = Field(default_factory=dict)
+    error: str = ""
+    actor: str = ""
+    created_at: str = ""
+    updated_at: str = ""
+    # 服务端按当前草稿版本投影：still_current=True 表示可直接采纳。
+    still_current: bool = True
+
+
+class ProposalRequest(Model):
+    block_id: str
+    kind: ProposalKind = "gap_fill"
+    instruction: str = ""
+    # 缺口最小替换模式下由人给出需替换的原句片段（必须唯一出现）。
+    old_text: str = ""
+    endpoint: str = "test"
+    # 局部重试针对的被拦补丁意见；留空时取该段第一条。
+    opinion_id: str = ""
+
+
+class AdoptProposalRequest(Model):
+    # 采纳时必须带上审校者看到的草稿版本，服务端按乐观锁写入。
+    base_rev: int = 0
+    base_output_version: str = ""
+    edited_text: str | None = None
+
+
+class EndpointUnlockRequest(Model):
+    """切换正式端点的硬防呆：管理员开关 + 手输确认短语 + 理由。"""
+
+    confirm_phrase: str
+    reason: str
+    unlock_minutes: int = 30
+
+
+class EndpointStatus(Model):
+    production_unlocked: bool = False
+    unlocked_by: str = ""
+    unlocked_reason: str = ""
+    unlocked_until: str = ""
+    confirm_phrase: str = ""
+
+
+class ProductionWriteStatus(Model):
+    """WBS 3.8：生产写入闸门状态。"""
+
+    admin_enabled: bool = False
+    unlocked: bool = False
+    unlocked_by: str = ""
+    unlocked_reason: str = ""
+    unlocked_until: str = ""
+    confirm_phrase: str = ""
+    production_roots: list[str] = Field(default_factory=list)
+    # 管理员开关关闭时的固定说明；前端无需自己拼原因。
+    locked_reason: str = ""
+
+
+class ProductionUnlockRequest(Model):
+    """解锁生产写入：管理员开关 + 手输确认短语 + 理由 + 有时限。"""
+
+    confirm_phrase: str
+    reason: str
+    unlock_minutes: int = 30
+
+
+class AttentionEvent(Model):
+    metric: str
+    value: float
+    context: dict[str, Any] = Field(default_factory=dict)
+
+
+# ---------------- M4.3：句组重对齐 ----------------
+
+class GroupLink(Model):
+    cn_ids: list[int] = Field(default_factory=list)
+    en_ids: list[int] = Field(default_factory=list)
+
+
+class AlignmentConfirmRequest(Model):
+    block_id: str
+    groups: list[GroupLink] = Field(default_factory=list)
+    method: Literal["manual", "ai_confirmed"] = "manual"
+    # 采纳 AI 建议时带上提案 ID，服务端只接受仍然有效的建议内容。
+    source_proposal_id: str = ""
+
+
+class AlignmentOverride(Model):
+    block_id: str
+    groups: list[GroupLink] = Field(default_factory=list)
+    method: str = "manual"
+    cn_sha256: str = ""
+    en_count: int = 0
+    # 确认时生效英文句列的指纹；句数相同但顺序或句界变了，覆盖即失效。
+    en_sha256: str = ""
+    source_proposal_id: str = ""
+    actor: str = ""
+    updated_at: str = ""
+
+
+# ---------------- M4：发布门禁、批准签收与正式交付 ----------------
+
+GateLevel = Literal["pass", "warn", "fail"]
+
+
+class ReleaseTarget(Model):
+    key: str
+    label: str
+    kind: Literal["volume", "unit"] = "volume"
+    unit_count: int = 0
+
+
+class ReleaseTargets(Model):
+    workspace_id: str
+    book_slug: str
+    book_name: str
+    track: str = "legacy"
+    readonly: bool = False
+    batch_kind: str = "unknown"
+    targets: list[ReleaseTarget] = Field(default_factory=list)
+
+
+class GateItem(Model):
+    id: str
+    tool: str
+    level: GateLevel = "pass"
+    blocks_approval: bool = True
+    message: str
+    unit_id: str | None = None
+    block_id: str | None = None
+    file: str = ""
+
+
+class GateGroup(Model):
+    tool: str
+    label: str
+    ok: bool = False
+    exit_code: int | None = None
+    duration_ms: float = 0.0
+    summary: str = ""
+    items: list[GateItem] = Field(default_factory=list)
+
+
+class ApprovalFile(Model):
+    path: str
+    role: str = "file"
+    sha256: str = ""
+    current_sha256: str = ""
+    ok: bool = False
+
+
+class ApprovalStatus(Model):
+    """批准状态的实时投影：每次由批准记录与当前磁盘指纹推导，不落布尔值。"""
+
+    key: str
+    approval_path: str
+    exists: bool = False
+    valid: bool = False
+    approver: str = ""
+    basis: str = ""
+    date: str = ""
+    approval_sha256: str = ""
+    warnings_at_approval: list[str] = Field(default_factory=list)
+    files: list[ApprovalFile] = Field(default_factory=list)
+    finals: list[ApprovalFile] = Field(default_factory=list)
+    problems: list[str] = Field(default_factory=list)
+    ledger_track: bool = False
+    # 台账交付证据的状态：ok / none / stale / blocked / corrupt；旧轨为 legacy，桥接未分类时为 unclassified。
+    ledger_state: str = "unclassified"
+    # 交付闸门给出的全部原因。
+    ledger_reasons: list[str] = Field(default_factory=list)
+    # 其中只说明「清单落后于台账」、生成交付批次即可解决的原因；其余原因一律阻断。
+    ledger_regenerable: list[str] = Field(default_factory=list)
+    # 批准有效性还依赖的证据路径（台账事件流、结构、交付批次）；供缓存指纹使用。
+    evidence: list[str] = Field(default_factory=list)
+
+
+class GateReport(Model):
+    workspace_id: str
+    target: str
+    kind: str = "volume"
+    track: str = "legacy"
+    generated_at: str = ""
+    ok: bool = False
+    pass_count: int = 0
+    warn_count: int = 0
+    fail_count: int = 0
+    groups: list[GateGroup] = Field(default_factory=list)
+    approval: ApprovalStatus | None = None
+    errors: list[str] = Field(default_factory=list)
+    # WARN 清单的内容指纹。条目 ID 只由输出位置决定，告警换了内容 ID 也不变，
+    # 所以签收理由必须绑定到审批人实际看到的这份内容上。
+    warn_fingerprint: str = ""
+
+    def all_items(self) -> list[GateItem]:
+        return [item for group in self.groups for item in group.items]
+
+
+class WarnAcknowledgement(Model):
+    id: str
+    reason: str
+
+
+class ApproveRequest(Model):
+    approver: str = ""
+    basis: str = ""
+    acknowledgements: list[WarnAcknowledgement] = Field(default_factory=list)
+    # 审批人逐条签收时看到的那份门禁报告的 WARN 指纹；与服务端重跑的结果不一致即拒绝。
+    warn_fingerprint: str = ""
+
+
+class ApproveResult(Model):
+    ok: bool
+    approval: ApprovalStatus
+    report: GateReport
+
+
+class ReleaseExportRequest(Model):
+    path: str = ""      # 批准记录中登记的源稿路径；留空时取首个 md
+
+
+class ExportVerification(Model):
+    ok: bool
+    paragraphs: int = 0
+    expected: int = 0
+    problems: list[str] = Field(default_factory=list)
+
+
+class ReleaseExportResult(Model):
+    files: list[dict[str, str]] = Field(default_factory=list)
+    verification: ExportVerification = Field(default_factory=ExportVerification)
+    approval_sha256: str = ""
+    export_dir: str = ""
+    created_at: str = ""
+
+
+class ReleaseStatus(Model):
+    target: str | None = None
+    approval: ApprovalStatus | None = None
+    stale: bool = False
+    gate_ok: bool | None = None
+    targets: list[dict[str, Any]] = Field(default_factory=list)
+
+
+# ---------------- M5：Word / Excel 双向往返 ----------------
+
+class DocxComment(Model):
+    id: str = ""
+    author: str = ""
+    initials: str = ""
+    date: str = ""
+    text: str = ""
+
+
+class DocxRow(Model):
+    index: int
+    cn_text: str = ""
+    en_final: str = ""            # 接受全部修订后的最终态
+    revisions: list[dict[str, str]] = Field(default_factory=list)   # [{kind: eq|ins|del, text}]
+    cn_revisions: list[dict[str, str]] = Field(default_factory=list)
+    merged_with_next: bool = False
+    comments: list[dict[str, Any]] = Field(default_factory=list)
+    # 稳定块标识：导出稿左格书签里的块 ID（工作台导出的稿子才有），对块时优先于中文指纹。
+    block_id: str = ""
+    # 单栏稿顺序对齐的结果：对应块的中文指纹；两列稿为 None。
+    block_hint: str | None = None
+
+
+WordProposalKind = Literal["replace", "split_merge", "comment", "move_request"]
+
+
+class WordProposal(Model):
+    id: str
+    kind: WordProposalKind = "replace"
+    block_id: str | None = None
+    base_text: str = ""            # 基线（step3 英文）
+    current_text: str = ""         # 导入时网页里的当前有效稿（含草稿）
+    new_text: str = ""
+    summary: str = ""
+    comments: list[DocxComment] = Field(default_factory=list)
+    conflict: bool = False
+    status: Literal["pending", "accepted", "rejected"] = "pending"
+    decided_by: str = ""
+    decided_at: str = ""
+    parts: list[DocxRow] = Field(default_factory=list)
+
+
+class WordImportReport(Model):
+    import_id: str = ""
+    workspace_id: str = ""
+    unit_id: str = ""
+    filename: str = ""
+    file_sha256: str = ""
+    rows: int = 0
+    matched: int = 0
+    unmatched: int = 0
+    split_rows: int = 0
+    # 原样回传的工作台批注数：它们已经在工作台里，不再生成待采纳提案。
+    original_comments: int = 0
+    proposals: list[WordProposal] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    generated_at: str = ""
+
+
+class SheetProposal(Model):
+    id: str
+    block_id: str
+    e_id: str = ""
+    kind: Literal["note", "replace"] = "note"
+    text: str = ""
+    loc_key: str = ""
+    sentence_no: int | None = None
+    conflict: bool = False
+    status: Literal["pending", "accepted", "rejected"] = "pending"
+    decided_by: str = ""
+    decided_at: str = ""
+
+
+class SheetImportReport(Model):
+    import_id: str = ""
+    workspace_id: str = ""
+    unit_id: str = ""
+    filename: str = ""
+    file_sha256: str = ""
+    rows: int = 0
+    accepted_rows: int = 0
+    rejected_rows: int = 0
+    unread_rows: int = 0
+    rejected: list[dict[str, Any]] = Field(default_factory=list)
+    rejected_all: bool = False
+    proposals: list[SheetProposal] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    generated_at: str = ""
+
+
+class ExchangeDecision(Model):
+    """外部 Word / 审核表提案的人工处置：accept 采纳、reject 驳回；text 为空时用提案自带文本。"""
+    action: Literal["accept", "reject", "edit"]
+    text: str | None = None
+
+# ---------------- M5：注意力度量（WBS 3.11 / 5.5） ----------------
+
+class AttentionEventRequest(Model):
+    """本机埋点事件：只收指标名、数值与脱敏后的上下文，绝不带正文。"""
+
+    metric: str
+    value: float = 1.0
+    context: dict[str, Any] = Field(default_factory=dict)
+
+
+class AttentionEventResult(Model):
+    id: int = 0
+    accepted: bool = True
+    enabled: bool = True
+
+
+class AttentionMetric(Model):
+    metric: str
+    label: str = ""
+    unit: str = ""
+    target: str = ""
+    n: int = 0
+    total: float = 0
+    avg: float = 0
+    peak: float = 0
+    value: float | None = None
+    source: Literal["events", "derived"] = "events"
+
+
+class AttentionReport(Model):
+    since: str = ""
+    enabled: bool = True
+    metrics: list[AttentionMetric] = Field(default_factory=list)
+    card: dict[str, float | str | None] = Field(default_factory=dict)

@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
-import { api } from "../../api/client";
+import { api, API_BASE } from "../../api/client";
 import type { ExportResult } from "../../api/types";
 import { Button, Modal, Spinner, useToast } from "../../components/ui";
 import { useT } from "../../i18n";
@@ -59,7 +59,7 @@ export function ExportModal({
         ))}
       </div>
       <div className="mt-3 flex justify-end">
-        <a className="btn btn-sm" href={"/api/v1/workspaces/" + wid + "/drafts/export"}>
+        <a className="btn btn-sm" href={API_BASE + "/workspaces/" + wid + "/drafts/export"}>
           导出草稿包（zip）
         </a>
       </div>

@@ -6,12 +6,30 @@
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
+import threading
+import time
 from contextlib import contextmanager
 from typing import Any, Iterable
 
-from ..util import now_iso, short_id
+from ..config import get_settings
+from ..domain.audit import (
+    actions_for_category, category_exclusions, category_prefixes, redact,
+)
+from ..util import now_iso, sha256_text, short_id
 from .database import Database
+
+logger = logging.getLogger("workbench.audit")
+
+# 作业被中断后写给关联 AI 提案的说明；与作业上的 error 区分，便于在待处理区辨认。
+INTERRUPTED_PROPOSAL_ERROR = "服务重启：关联作业被中断，未返回结果，请重新发起"
+# 审计镜像与业务写入共用的进程内锁：append_audit 的「提交 SQLite + 追加 JSONL」是一个
+# 不可分割的整体，完整性校验不能插在两步之间读，否则正常写入会被判成损坏。
+AUDIT_MIRROR_LOCK = threading.RLock()
+# 发现不一致后的复核次数与间隔：给别的进程留出「提交库 → 追加镜像」走完的时间。
+MIRROR_RECHECK_ATTEMPTS = 3
+MIRROR_RECHECK_DELAY = 0.05
 
 
 def _row(row: sqlite3.Row | None) -> dict | None:
@@ -556,30 +574,248 @@ class Repository:
         return [self._job(r) for r in rows]
 
     def mark_interrupted_jobs(self) -> int:
-        with self.db.connect() as conn:
+        """服务重启：把排队/执行中的作业标为中断，并同步结束它们关联的 AI 提案。
+
+        提案与作业必须一起结算。只改作业的话，提案会永远停在 queued/running，
+        同一段再请求时一直 PROPOSAL_BUSY，而且忙碌提案不能通过放弃接口清理。
+        没登记 job_id 的在途提案不可能有存活的作业，一并结束。
+        """
+        with self.transaction() as conn:
             cur = conn.execute(
                 "UPDATE jobs SET status='interrupted', finished_at=?,"
                 " error='服务重启：作业被中断，请核查后重试' WHERE status IN ('queued','running')",
                 (now_iso(),),
             )
-            return cur.rowcount
+            count = cur.rowcount
+            conn.execute(
+                "UPDATE ai_proposals SET status='failed', error=?, updated_at=?"
+                " WHERE status IN ('queued','running')"
+                " AND (job_id='' OR job_id IN (SELECT id FROM jobs WHERE status='interrupted'))",
+                (INTERRUPTED_PROPOSAL_ERROR, now_iso()),
+            )
+        return count
 
-    # ---------------- audit ----------------
-    def append_audit(self, *, action: str, actor: str, wid: str = "", unit_id: str = "",
-                     block_id: str = "", detail: dict | None = None, result: str = "") -> int:
+    def fail_proposal_for_job(self, job_id: str, error: str) -> int:
+        """工作线程异常退出：结束该作业关联且仍未结算的提案，返回更新的行数。"""
+        if not job_id:
+            return 0
         with self.db.connect() as conn:
             cur = conn.execute(
-                "INSERT INTO audit_log (ts, actor, action, workspace_id, unit_id, block_id,"
-                " detail_json, result) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                (now_iso(), actor, action, wid, unit_id, block_id,
-                 json.dumps(detail or {}, ensure_ascii=False), result),
+                "UPDATE ai_proposals SET status='failed', error=?, updated_at=?"
+                " WHERE job_id=? AND status IN ('queued','running')",
+                (error, now_iso(), job_id),
             )
-            return int(cur.lastrowid)
+            return int(cur.rowcount)
+
+    # ---------------- audit ----------------
+    @staticmethod
+    def _chain_hash(prev: str, row) -> str:
+        payload = "\x1f".join([
+            prev, str(row["ts"]), str(row["actor"]), str(row["action"]),
+            str(row["workspace_id"]), str(row["unit_id"]), str(row["block_id"]),
+            str(row["detail_json"]), str(row["result"]),
+        ])
+        return sha256_text(payload)
+
+    def append_audit(self, *, action: str, actor: str, wid: str = "", unit_id: str = "",
+                     block_id: str = "", detail: dict | None = None, result: str = "") -> int:
+        """追加审计记录并串入哈希链；只追加，任何路径都不更新或删除审计行。"""
+        safe_detail = redact(detail or {})
+        detail_json = json.dumps(safe_detail, ensure_ascii=False, sort_keys=True)
+        with AUDIT_MIRROR_LOCK:
+            # BEGIN IMMEDIATE 串行化并发写入，保证后一条记录接到前一条的链哈希。
+            with self.transaction() as conn:
+                last = conn.execute(
+                    "SELECT chain_hash FROM audit_log WHERE chain_hash!='' ORDER BY id DESC LIMIT 1"
+                ).fetchone()
+                ts = now_iso()
+                values = (ts, actor, action, wid, unit_id, block_id, detail_json, result)
+                digest = self._chain_hash(str(last["chain_hash"]) if last else "", {
+                    "ts": ts, "actor": actor, "action": action, "workspace_id": wid,
+                    "unit_id": unit_id, "block_id": block_id, "detail_json": detail_json,
+                    "result": result,
+                })
+                cur = conn.execute(
+                    "INSERT INTO audit_log (ts, actor, action, workspace_id, unit_id, block_id,"
+                    " detail_json, result, chain_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (*values, digest),
+                )
+                audit_id = int(cur.lastrowid)
+            # WBS 3.13：事务提交后再写 JSONL 镜像；镜像失败只告警，不能反过来阻断业务。
+            # 两步同在本进程锁内完成，完整性校验不会读到「库里有、镜像里还没有」的中间态。
+            self._mirror_audit({
+                "id": audit_id, "ts": ts, "actor": actor, "action": action,
+                "workspace_id": wid, "unit_id": unit_id, "block_id": block_id,
+                "detail": safe_detail, "result": result, "chain_hash": digest,
+            })
+        return audit_id
+
+    def _mirror_audit(self, payload: dict) -> None:
+        """把审计行追加到 runtime/audit/<YYYY-MM-DD>.jsonl（只追加，不重写）。"""
+        try:
+            settings = get_settings()
+            settings.audit_dir.mkdir(parents=True, exist_ok=True)
+            day = str(payload.get("ts") or now_iso())[:10]
+            # ID 区分启用当天较早的历史行和应当镜像的新行。
+            marker = settings.audit_dir / ".mirror-start"
+            if not marker.exists():
+                try:
+                    with marker.open("x", encoding="utf-8") as handle:
+                        handle.write(f"{day} {payload['id']}\n")
+                except FileExistsError:
+                    pass
+            path = settings.audit_dir / f"{day}.jsonl"
+            with path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(payload, ensure_ascii=False, sort_keys=True) + "\n")
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("审计 JSONL 镜像写入失败：%s", exc)
+
+    def verify_audit_chain(self) -> dict:
+        """校验审计哈希链；被改写或中途删除的记录会在这里断链。"""
+        with self.db.connect() as conn:
+            rows = conn.execute("SELECT * FROM audit_log ORDER BY id").fetchall()
+        prev = ""
+        checked = 0
+        first_break = None
+        for row in rows:
+            if not row["chain_hash"]:
+                continue  # 哈希链启用前的历史记录不参与校验
+            if row["chain_hash"] != self._chain_hash(prev, row):
+                first_break = {"id": int(row["id"]), "ts": row["ts"], "action": row["action"]}
+                break
+            prev = str(row["chain_hash"])
+            checked += 1
+        return {"ok": first_break is None, "checked": checked, "total": len(rows),
+                "first_break": first_break}
+
+    def verify_audit_mirror(self) -> dict:
+        """校验 JSONL 镜像与 SQLite 审计行是否一一对应（WBS 3.13）。
+
+        读两端期间持本进程锁，不会撞上 append_audit「库已提交、镜像未追加」的中间态；
+        其它进程（脚本、另一个实例）的写入不受这把锁约束，所以发现不一致时先复核，
+        只有复核后仍然存在的不一致才当作损坏上报，避免正常审校被误报警。
+        """
+        with AUDIT_MIRROR_LOCK:
+            report = self._verify_audit_mirror_once()
+            rechecks = 0
+            while not report["ok"] and rechecks < MIRROR_RECHECK_ATTEMPTS - 1:
+                time.sleep(MIRROR_RECHECK_DELAY)
+                report = self._verify_audit_mirror_once()
+                rechecks += 1
+            report["rechecks"] = rechecks
+            return report
+
+    def _verify_audit_mirror_once(self) -> dict:
+        """单遍对账。只比较「已经存在镜像文件」的日期；镜像功能启用前的旧记录计入
+        untracked，不视为损坏。缺行、多行或任一字段被改写都会报 first_issue。
+        """
+        settings = get_settings()
+        directory = settings.audit_dir
+        with self.db.connect() as conn:
+            rows = conn.execute("SELECT * FROM audit_log ORDER BY id").fetchall()
+        db_by_day: dict[str, dict[int, dict]] = {}
+        for row in rows:
+            day = str(row["ts"] or "")[:10]
+            db_by_day.setdefault(day, {})[int(row["id"])] = dict(row)
+        paths = sorted(
+            path for path in directory.glob("*.jsonl")
+            if len(path.stem) == 10 and path.stem[4] == "-" and path.stem[7] == "-"
+        ) if directory.exists() else []
+        mirror_days = {path.stem for path in paths}
+        marker = directory / ".mirror-start"
+        start_day, start_id = "", 0
+        if marker.exists():
+            try:
+                parts = marker.read_text(encoding="utf-8").split()
+                start_day = parts[0] if parts else ""
+                start_id = int(parts[1]) if len(parts) == 2 else 0
+            except (OSError, ValueError):
+                pass
+        if not start_day and mirror_days:
+            start_day = min(mirror_days)
+        checked = missing = extra = mismatched = 0
+        first_issue: dict[str, Any] | None = None
+
+        def issue(kind: str, day: str, audit_id: int | None = None,
+                  detail: str = "") -> None:
+            nonlocal first_issue
+            if first_issue is None:
+                first_issue = {"type": kind, "day": day, "id": audit_id, "detail": detail}
+
+        for path in paths:
+            day = path.stem
+            db_rows = db_by_day.get(day, {})
+            seen: set[int] = set()
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeError) as exc:
+                issue("unreadable", day, None, str(exc))
+                continue
+            for line in lines:
+                if not line.strip():
+                    continue
+                checked += 1
+                try:
+                    payload = json.loads(line)
+                    if not isinstance(payload, dict):
+                        raise ValueError("audit mirror row must be an object")
+                    audit_id = int(payload.get("id"))
+                except (TypeError, ValueError):
+                    issue("unparsable", day)
+                    continue
+                row = db_rows.get(audit_id)
+                if row is None or audit_id in seen:
+                    extra += 1
+                    issue("extra" if row is None else "duplicate", day, audit_id)
+                    continue
+                seen.add(audit_id)
+                expected = {
+                    "ts": row["ts"], "actor": row["actor"], "action": row["action"],
+                    "workspace_id": row["workspace_id"], "unit_id": row["unit_id"],
+                    "block_id": row["block_id"], "result": row["result"],
+                    "chain_hash": row["chain_hash"],
+                }
+                actual = {key: payload.get(key) for key in expected}
+                detail_ok = (json.dumps(payload.get("detail") or {}, ensure_ascii=False,
+                                        sort_keys=True) == (row["detail_json"] or "{}"))
+                if actual != expected or not detail_ok:
+                    mismatched += 1
+                    issue("mismatched", day, audit_id,
+                          "detail" if not detail_ok else "fields")
+            for audit_id in sorted(set(db_rows) - seen):
+                if day == start_day and audit_id < start_id:
+                    continue
+                missing += 1
+                issue("missing", day, audit_id)
+
+        untracked = sum(audit_id < start_id for audit_id in db_by_day.get(start_day, {}))
+        for day, ids in db_by_day.items():
+            if day in mirror_days:
+                continue
+            if start_day and day >= start_day:
+                # 镜像启用后整份日文件被删除：按缺行处理，而不是当成历史遗留。
+                ids = {audit_id: row for audit_id, row in ids.items()
+                       if day != start_day or audit_id >= start_id}
+                if not ids:
+                    continue
+                missing += len(ids)
+                issue("missing_day", day, None, f"{len(ids)} 条记录无镜像文件")
+            else:
+                untracked += len(ids)
+        return {
+            "ok": first_issue is None,
+            "checked": checked, "missing": missing, "extra": extra,
+            "mismatched": mismatched, "untracked": untracked,
+            "days": sorted(mirror_days), "first_issue": first_issue,
+        }
 
     def query_audit(self, *, action: str | None = None, wid: str | None = None,
                     unit_id: str | None = None, block_id: str | None = None,
                     actor: str | None = None, since: str | None = None,
-                    until: str | None = None, limit: int = 200) -> list[dict]:
+                    until: str | None = None, limit: int = 200,
+                    actions: list[str] | None = None, category: str | None = None,
+                    job_id: str | None = None) -> list[dict]:
+        """按条件倒序查询审计记录；actions 为动作白名单（用于按高敏类别筛选）。"""
         sql = "SELECT * FROM audit_log WHERE 1=1"
         args: list[Any] = []
         for column, value in (("action", action), ("workspace_id", wid), ("unit_id", unit_id),
@@ -587,6 +823,29 @@ class Repository:
             if value:
                 sql += f" AND {column}=?"
                 args.append(value)
+        if actions:
+            sql += " AND action IN (%s)" % ",".join("?" for _ in actions)
+            args.extend(actions)
+        if category:
+            # 类别 = 精确动作名 ∪ 前缀匹配；在 SQL 里过滤，保证分页与计数一致。
+            exact = actions_for_category(category)
+            prefixes = category_prefixes(category)
+            clauses = []
+            if exact:
+                clauses.append("action IN (%s)" % ",".join("?" for _ in exact))
+                args.extend(exact)
+            for prefix in prefixes:
+                clauses.append("action LIKE ?")
+                args.append(prefix + ".%")
+            if clauses:
+                sql += " AND (%s)" % " OR ".join(clauses)
+            excluded = category_exclusions(category)
+            if excluded:
+                sql += " AND action NOT IN (%s)" % ",".join("?" for _ in excluded)
+                args.extend(excluded)
+        if job_id:
+            sql += " AND (detail_json LIKE ? OR detail_json LIKE ?)"
+            args.extend([f'%"job": "{job_id}"%', f'%"job_id": "{job_id}"%'])
         if since:
             sql += " AND ts>=?"
             args.append(since)
@@ -603,6 +862,241 @@ class Repository:
             item["detail"] = _loads(item.pop("detail_json"), {})
             out.append(item)
         return out
+
+    def audit_action_counts(self) -> dict[str, int]:
+        """各动作出现次数，供审计面板展示可筛选项。"""
+        with self.db.connect() as conn:
+            rows = conn.execute(
+                "SELECT action, COUNT(*) AS n FROM audit_log GROUP BY action ORDER BY action"
+            ).fetchall()
+        return {str(row["action"]): int(row["n"]) for row in rows}
+
+    def audit_context(self, audit_id: int, before: int = 5, after: int = 5) -> list[dict]:
+        """某条审计记录前后的记录（同一 ID 序列），用于查前因后果。"""
+        with self.db.connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM audit_log WHERE id BETWEEN ? AND ? ORDER BY id",
+                (audit_id - before, audit_id + after),
+            ).fetchall()
+        out = []
+        for row in rows:
+            item = dict(row)
+            item["detail"] = _loads(item.pop("detail_json"), {})
+            out.append(item)
+        return out
+
+    # ---------------- block marks（M4 人工标记问题） ----------------
+    def set_block_mark(self, *, wid: str, unit_id: str, block_id: str, kind: str,
+                       note: str, actor: str) -> dict:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO block_marks (workspace_id, unit_id, block_id, kind, note, actor,
+                                         created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(workspace_id, unit_id, block_id) DO UPDATE SET
+                    kind=excluded.kind, note=excluded.note, actor=excluded.actor,
+                    updated_at=excluded.updated_at
+                """,
+                (wid, unit_id, block_id, kind, note, actor, now_iso(), now_iso()),
+            )
+            row = conn.execute(
+                "SELECT * FROM block_marks WHERE workspace_id=? AND unit_id=? AND block_id=?",
+                (wid, unit_id, block_id),
+            ).fetchone()
+        return dict(row) if row else {}
+
+    def clear_block_mark(self, wid: str, unit_id: str, block_id: str) -> None:
+        with self.db.connect() as conn:
+            conn.execute(
+                "DELETE FROM block_marks WHERE workspace_id=? AND unit_id=? AND block_id=?",
+                (wid, unit_id, block_id),
+            )
+
+    def list_block_marks(self, wid: str, unit_id: str) -> list[dict]:
+        with self.db.connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM block_marks WHERE workspace_id=? AND unit_id=? ORDER BY updated_at",
+                (wid, unit_id),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    # ---------------- ai proposals（M4 待处理结果区） ----------------
+    def create_proposal(self, *, pid: str, wid: str, unit_id: str, block_id: str, kind: str,
+                        endpoint: str, instruction: str, base_rev: int,
+                        base_output_version: str, base_draft_sha256: str,
+                        lease_generation: int, actor: str) -> dict:
+        with self.db.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO ai_proposals (id, workspace_id, unit_id, block_id, kind, endpoint,
+                                          status, instruction, base_rev, base_output_version,
+                                          base_draft_sha256, lease_generation, actor,
+                                          created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (pid, wid, unit_id, block_id, kind, endpoint, instruction, base_rev,
+                 base_output_version, base_draft_sha256, lease_generation, actor,
+                 now_iso(), now_iso()),
+            )
+            row = conn.execute("SELECT * FROM ai_proposals WHERE id=?", (pid,)).fetchone()
+        return self._proposal(row)
+
+    def update_proposal(self, pid: str, **fields) -> dict | None:
+        allowed = {"status", "job_id", "result_text", "result_json", "error"}
+        sets, args = [], []
+        for key in fields:
+            if key not in allowed:
+                continue
+            if key == "result_json":
+                sets.append("result_json=?")
+                args.append(json.dumps(fields[key], ensure_ascii=False))
+            else:
+                sets.append(f"{key}=?")
+                args.append(fields[key])
+        if not sets:
+            return self.get_proposal(pid)
+        sets.append("updated_at=?")
+        args.append(now_iso())
+        args.append(pid)
+        with self.db.connect() as conn:
+            conn.execute(f"UPDATE ai_proposals SET {', '.join(sets)} WHERE id=?", args)
+            row = conn.execute("SELECT * FROM ai_proposals WHERE id=?", (pid,)).fetchone()
+        return self._proposal(row) if row else None
+
+    @staticmethod
+    def _proposal(row) -> dict:
+        data = dict(row)
+        data["result_json"] = _loads(data.get("result_json"), {})
+        return data
+
+    def get_proposal(self, pid: str) -> dict | None:
+        with self.db.connect() as conn:
+            row = conn.execute("SELECT * FROM ai_proposals WHERE id=?", (pid,)).fetchone()
+        return self._proposal(row) if row else None
+
+    def list_proposals(self, wid: str, unit_id: str, *,
+                       block_id: str | None = None, status: str | None = None) -> list[dict]:
+        sql = "SELECT * FROM ai_proposals WHERE workspace_id=? AND unit_id=?"
+        args: list[Any] = [wid, unit_id]
+        if block_id:
+            sql += " AND block_id=?"
+            args.append(block_id)
+        if status:
+            sql += " AND status=?"
+            args.append(status)
+        sql += " ORDER BY created_at DESC"
+        with self.db.connect() as conn:
+            rows = conn.execute(sql, args).fetchall()
+        return [self._proposal(r) for r in rows]
+
+    # ---------------- attention events（M5 注意力度量） ----------------
+    def add_attention_event(self, *, metric: str, value: float, actor: str = "",
+                            context: dict | None = None) -> int:
+        with self.db.connect() as conn:
+            cur = conn.execute(
+                "INSERT INTO attention_events (ts, actor, metric, value, context_json)"
+                " VALUES (?, ?, ?, ?, ?)",
+                (now_iso(), actor, metric, float(value),
+                 json.dumps(context or {}, ensure_ascii=False)),
+            )
+            return int(cur.lastrowid)
+
+    def attention_summary(self, since: str | None = None) -> list[dict]:
+        """按指标聚合（次数、合计、均值、最大值），供试点体检卡使用。"""
+        sql = ("SELECT metric, COUNT(*) AS n, SUM(value) AS total, AVG(value) AS avg,"
+               " MAX(value) AS peak FROM attention_events")
+        args: list[Any] = []
+        if since:
+            sql += " WHERE ts>=?"
+            args.append(since)
+        sql += " GROUP BY metric ORDER BY metric"
+        with self.db.connect() as conn:
+            rows = conn.execute(sql, args).fetchall()
+        return [dict(r) for r in rows]
+
+    def confirmation_metrics(self, since: str | None = None) -> dict:
+        """注意力体检卡的服务端派生指标：确认吞吐与「无解释状态失效」。
+
+        「无解释失效」= 确认被作废但没有写失效原因；它应当恒为 0，出现即为口径缺陷。
+        """
+        confirmed_sql = ("SELECT COUNT(*) AS n, MIN(created_at) AS first, MAX(created_at) AS last"
+                         " FROM confirmations WHERE invalidated_at IS NULL")
+        invalid_sql = ("SELECT COUNT(*) AS n FROM confirmations"
+                       " WHERE invalidated_at IS NOT NULL AND TRIM(COALESCE(invalid_reason, '')) = ''")
+        args: list[Any] = []
+        invalid_args: list[Any] = []
+        if since:
+            confirmed_sql += " AND created_at>=?"
+            invalid_sql += " AND invalidated_at>=?"
+            args.append(since)
+            invalid_args.append(since)
+        with self.db.connect() as conn:
+            confirmed = dict(conn.execute(confirmed_sql, args).fetchone())
+            unexplained = int(conn.execute(invalid_sql, invalid_args).fetchone()["n"])
+        return {"confirmed": int(confirmed.get("n") or 0),
+                "first": confirmed.get("first") or "",
+                "last": confirmed.get("last") or "",
+                "unexplained": unexplained}
+
+    # ---------------- alignment overrides（M4.3 句组重对齐） ----------------
+    def set_alignment_override(self, *, wid: str, unit_id: str, block_id: str, cn_sha256: str,
+                               en_count: int, groups: list[dict], method: str, baseline_evidence: str,
+                               source_proposal_id: str = "", actor: str = "",
+                               en_sha256: str = "") -> dict:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO alignment_overrides (workspace_id, unit_id, block_id, cn_sha256, en_count,
+                                                 groups_json, method, source_proposal_id, actor,
+                                                 created_at, updated_at, baseline_evidence, en_sha256)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(workspace_id, unit_id, block_id) DO UPDATE SET
+                    cn_sha256=excluded.cn_sha256, en_count=excluded.en_count,
+                    groups_json=excluded.groups_json, method=excluded.method,
+                    source_proposal_id=excluded.source_proposal_id, actor=excluded.actor,
+                    updated_at=excluded.updated_at, baseline_evidence=excluded.baseline_evidence,
+                    en_sha256=excluded.en_sha256
+                """,
+                (wid, unit_id, block_id, cn_sha256, int(en_count),
+                 json.dumps(groups, ensure_ascii=False), method, source_proposal_id, actor,
+                 now_iso(), now_iso(), baseline_evidence, en_sha256),
+            )
+            row = conn.execute(
+                "SELECT * FROM alignment_overrides WHERE workspace_id=? AND unit_id=? AND block_id=?",
+                (wid, unit_id, block_id),
+            ).fetchone()
+        return self._override(row)
+
+    @staticmethod
+    def _override(row) -> dict:
+        data = dict(row)
+        data["groups"] = _loads(data.pop("groups_json"), [])
+        return data
+
+    def get_alignment_override(self, wid: str, unit_id: str, block_id: str) -> dict | None:
+        with self.db.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM alignment_overrides WHERE workspace_id=? AND unit_id=? AND block_id=?",
+                (wid, unit_id, block_id),
+            ).fetchone()
+        return self._override(row) if row else None
+
+    def list_alignment_overrides(self, wid: str, unit_id: str) -> list[dict]:
+        with self.db.connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM alignment_overrides WHERE workspace_id=? AND unit_id=? ORDER BY block_id",
+                (wid, unit_id),
+            ).fetchall()
+        return [self._override(r) for r in rows]
+
+    def clear_alignment_override(self, wid: str, unit_id: str, block_id: str) -> int:
+        with self.db.connect() as conn:
+            cur = conn.execute(
+                "DELETE FROM alignment_overrides WHERE workspace_id=? AND unit_id=? AND block_id=?",
+                (wid, unit_id, block_id),
+            )
+            return int(cur.rowcount)
 
     # ---------------- daily progress ----------------
     def bump_progress(self, wid: str, day: str, delta: int) -> int:
