@@ -1,0 +1,433 @@
+"""工作区装配服务：批次/单元读取、双轨统一模型、状态投影与登记。"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from ..config import Settings, get_settings
+from ..db import Repository, get_database
+from ..db.database import Database
+from ..domain.errors import NotFound
+from ..domain.models import (
+    Block, CheckupReport, Confirmation, Decision, Draft, GlossaryHit, Opinion,
+    ReadingPosition, SearchHit, SearchResponse, SentenceGroup, UnitStats, UnitSummary,
+    UnitWorkspace, WorkspaceDetail, WorkspaceInfo, ContractCheck,
+)
+from ..domain.opinions import opinion_evidence_version, opinion_fingerprint
+from ..domain.state import block_state, project_stats
+from ..gateway.adapters import BatchRef, UnitRef, WorkspaceScanner, batch_id
+from ..gateway.cache import AssemblyCache
+from ..gateway.runner import EngineGateway, get_gateway
+from ..util import now_iso, sha256_text, today
+
+
+class WorkspaceService:
+    def __init__(self, *, settings: Settings | None = None, gateway: EngineGateway | None = None,
+                 repo: Repository | None = None):
+        self.settings = settings or get_settings()
+        self.gateway = gateway or get_gateway()
+        self.repo = repo or Repository(get_database())
+        self.scanner = WorkspaceScanner(self.settings)
+        self.cache = AssemblyCache(self.settings.repo_root / "runtime" / "cache" / "assembled")
+        # 同一批草稿文本在每次 unit() 装配时都会重切句；按文本指纹缓存，
+        # 避免为每个草稿/每次刷新都启动一个桥接子进程。
+        self._split_cache: dict[str, list[str]] = {}
+
+    def _split_en(self, text: str) -> list[str]:
+        key = sha256_text(text)
+        cached = self._split_cache.get(key)
+        if cached is not None:
+            return list(cached)
+        data = self.gateway.bridge("text", {"action": "split_en", "text": text},
+                                   timeout=30)
+        sentences = list(data.get("sentences") or [])
+        if len(self._split_cache) > 1024:
+            self._split_cache.clear()
+        self._split_cache[key] = sentences
+        return list(sentences)
+
+    # ---------------- 批次 ----------------
+    def _upsert(self, batch: BatchRef) -> dict:
+        info = self.repo.upsert_workspace(
+            wid=batch.id, path=str(batch.path), book_slug=batch.book_slug,
+            book_name=batch.book_name, track="", batch_kind=batch.batch_kind,
+            readonly=batch.readonly, meta={"date": batch.date},
+        )
+        return info
+
+    def list_workspaces(self, *, force: bool = False) -> list[WorkspaceInfo]:
+        batches = self.scanner.scan(force=force)
+        out: list[WorkspaceInfo] = []
+        for batch in batches:
+            row = self._upsert(batch)
+            position = self.repo.get_position(batch.id)
+            confirmed = sum(self.repo.count_confirmations(batch.id, u.unit_id)
+                            for u in batch.units)
+            total = sum(u.blocks for u in batch.units)
+            stats = UnitStats(
+                total=total,
+                opinions=sum(u.opinions for u in batch.units),
+                bodies=max(0, total - len(batch.units)),
+                titles=len(batch.units),
+                confirmed=confirmed,
+                pending_confirm=max(0, total - confirmed),
+                coverage=round(confirmed / total, 4) if total else 0.0,
+            )
+            out.append(WorkspaceInfo(
+                id=batch.id, path=str(batch.path), book_slug=batch.book_slug,
+                book_name=batch.book_name, batch_kind=batch.batch_kind,  # type: ignore[arg-type]
+                readonly=batch.readonly or self.gateway.doctor().readonly,
+                registered=True, unit_count=len(batch.units), stats=stats,
+                last_opened_at=row.get("last_opened_at"),
+                position=ReadingPosition(**{k: position[k] for k in
+                                            ("unit_id", "block_id", "unit_name", "updated_at")})
+                if position else None,
+                batch_date=batch.date,
+                scan_error=None,
+            ))
+        return out
+
+    def get_info(self, wid: str) -> WorkspaceInfo:
+        batch = self.scanner.find(wid)
+        if not batch:
+            raise NotFound(f"批次不存在：{wid}", code="WORKSPACE_NOT_FOUND")
+        self._upsert(batch)
+        position = self.repo.get_position(wid)
+        return WorkspaceInfo(
+            id=batch.id, path=str(batch.path), book_slug=batch.book_slug,
+            book_name=batch.book_name, batch_kind=batch.batch_kind,  # type: ignore[arg-type]
+            readonly=batch.readonly or self.gateway.doctor().readonly,
+            unit_count=len(batch.units),
+            stats=UnitStats(total=sum(u.blocks for u in batch.units),
+                            opinions=sum(u.opinions for u in batch.units)),
+            last_opened_at=(self.repo.get_workspace(wid) or {}).get("last_opened_at"),
+            position=ReadingPosition(**{k: position[k] for k in
+                                        ("unit_id", "block_id", "unit_name", "updated_at")})
+            if position else None,
+            batch_date=batch.date,
+        )
+
+    def register(self, path: str) -> WorkspaceInfo:
+        """手动登记批次：校验容器与存在性后加入扫描结果。"""
+        root, mode = self.gateway.validate_output_root(Path(path))
+        # 校验通过即视为可登记；扫描器下次会自然收录
+        self.scanner.invalidate()
+        batch = next((b for b in self.scanner.scan(force=True) if b.path.resolve() == root),
+                     None)
+        if not batch:
+            raise NotFound("该目录下未发现 step4 初审稿", code="BATCH_EMPTY")
+        return self.get_info(batch.id)
+
+    def detail(self, wid: str, *, daily_target: int = 12) -> WorkspaceDetail:
+        batch = self.scanner.find(wid)
+        if not batch:
+            raise NotFound(f"批次不存在：{wid}", code="WORKSPACE_NOT_FOUND")
+        info = self.get_info(wid)
+        units: list[UnitSummary] = []
+        for ref in batch.units:
+            confirmed = self.repo.count_confirmations(wid, ref.unit_id)
+            units.append(UnitSummary(
+                unit_id=ref.unit_id, volume=ref.volume, name=ref.unit,
+                label=f"{ref.volume}·{ref.unit}" if ref.volume else ref.unit,
+                step4_path=str(ref.step4_path), candidate=ref.candidate,
+                blocks=ref.blocks, opinions=ref.opinions,
+                stats=UnitStats(total=ref.blocks, opinions=ref.opinions, confirmed=confirmed,
+                                bodies=max(0, ref.blocks - 1) if ref.blocks else 0,
+                                titles=1 if ref.blocks else 0),
+                track="legacy",
+            ))
+        volumes = list(dict.fromkeys(u.volume for u in batch.units if u.volume))
+        info.track = None
+        return WorkspaceDetail(
+            info=info, volumes=volumes, units=units, daily_target=daily_target,
+            today_confirmed=self.repo.count_confirmed_today(wid),
+            last_position=info.position,
+        )
+
+    def set_position(self, wid: str, unit_id: str, block_id: str, unit_name: str = "") -> ReadingPosition:
+        batch = self.scanner.find(wid)
+        if not batch:
+            raise NotFound(f"批次不存在：{wid}", code="WORKSPACE_NOT_FOUND")
+        ref = self.find_unit(wid, unit_id)
+        workspace = self.unit(wid, ref.unit_id)
+        if block_id and not workspace.block(block_id):
+            raise NotFound(f"块不存在：{block_id}", code="BLOCK_NOT_FOUND")
+        self.repo.touch_workspace(wid)
+        self.repo.set_position(wid, unit_id, unit_name, block_id)
+        row = self.repo.get_position(wid) or {}
+        return ReadingPosition(unit_id=unit_id, block_id=block_id,
+                               unit_name=unit_name, updated_at=row.get("updated_at", ""))
+
+    # ---------------- 单元装配 ----------------
+    def find_unit(self, wid: str, unit_id: str) -> UnitRef:
+        ref = self.scanner.find_unit(wid, unit_id)
+        if not ref:
+            raise NotFound(f"单元不存在：{unit_id}", code="UNIT_NOT_FOUND")
+        selected = self.repo.cache_get(f"candidate:{wid}:{unit_id}") or {}
+        candidate = str(selected.get("candidate") or "")
+        if candidate and candidate != ref.candidate and candidate != "单稿":
+            import re
+            from dataclasses import replace
+
+            pattern = re.compile(
+                rf"^{re.escape(ref.unit)}-第4步-AI初审-{re.escape(candidate)}-(\d{{8}})\.md$"
+            )
+            hits = [p for p in ref.step4_path.parent.glob(
+                f"{ref.unit}-第4步-AI初审-{candidate}-*.md") if pattern.match(p.name)]
+            if hits:
+                hits.sort(key=lambda p: p.stat().st_mtime)
+                chosen = hits[-1]
+                review = None
+                json_dir = ref.batch_path / "json"
+                cand_reviews = sorted(json_dir.glob(
+                    f"step4-review-{ref.volume}__{ref.unit}-{candidate}-*.json")
+                    if json_dir.exists() else [])
+                if cand_reviews:
+                    review = cand_reviews[-1]
+                ref = replace(ref, candidate=candidate, step4_path=chosen,
+                              review_json=review)
+        return ref
+
+    def _cache_inputs(self, ref: UnitRef) -> list[Path]:
+        paths = [ref.step4_path, Path(str(ref.step4_path) + ".alignment.json")]
+        cert = paths[1]
+        if cert.exists():
+            try:
+                upstream = str(json.loads(cert.read_text(encoding="utf-8")).get("upstream") or "").strip()
+                if upstream:
+                    paths.append(Path(upstream))
+            except (OSError, ValueError):
+                pass
+        if ref.review_json:
+            paths.append(ref.review_json)
+        book = self.gateway.book(ref.book_slug) if ref.book_slug else None
+        if book and book.get("ledger_dir"):
+            ledger = Path(str(book["ledger_dir"]))
+            rev = int(book.get("structure_revision") or 0)
+            if rev:
+                paths.append(ledger / f"{ref.book_slug}.structure.r{rev}.jsonl")
+            paths.append(ledger / f"{ref.book_slug}.events.jsonl")
+        if book and book.get("source"):
+            paths.append(Path(str(book["source"])))
+        if self.settings.pipeline_root:
+            paths.append(self.settings.pipeline_root / "4-中间处理-md-files" / "佛教术语表.md")
+        if ref.batch_kind == "test":
+            ledger = ref.batch_path / ".ledger"
+            if ledger.exists():
+                paths.extend(ledger.glob("*.jsonl"))
+        alignment_dir = ref.batch_path / "json" / "sentence-alignment"
+        if alignment_dir.exists():
+            paths.extend(path for path in alignment_dir.glob("*.json") if path.is_file())
+        return paths
+
+    def assemble(self, ref: UnitRef, *, use_cache: bool = True) -> dict:
+        key = self.cache.key(
+            book=ref.book_slug or ref.book_name, output_root=str(ref.batch_path),
+            volume=ref.volume, unit=ref.unit, candidate=ref.candidate,
+            inputs=self._cache_inputs(ref),
+        )
+        if use_cache:
+            cached = self.cache.get(key)
+            if cached:
+                return cached
+        payload = {
+            "book": ref.book_slug or ref.book_name,
+            "output_root": str(ref.batch_path),
+            "volume": ref.volume,
+            "unit": ref.unit,
+            "candidate": ref.candidate,
+            "mode": ref.batch_kind if ref.batch_kind in {"test", "production"} else "production",
+            "batch_date": ref.date or self.gateway.batch_date(ref.batch_path),
+        }
+        data = self.gateway.bridge("assemble", payload, timeout=300)
+        data.pop("_elapsed_ms", None)
+        if use_cache:
+            self.cache.put(key, data)
+        return data
+
+    def unit(self, wid: str, unit_id: str, *, use_cache: bool = True) -> UnitWorkspace:
+        ref = self.find_unit(wid, unit_id)
+        data = self.assemble(ref, use_cache=use_cache)
+        return self._to_model(ref, data)
+
+    def _to_model(self, ref: UnitRef, data: dict) -> UnitWorkspace:
+        unit = data.get("unit") or {}
+        blocks: list[Block] = []
+        for raw in data.get("blocks") or []:
+            block = Block(
+                id=str(raw.get("id")),
+                source_id=raw.get("source_id"),
+                seq=int(raw.get("seq") or 0),
+                kind=raw.get("kind") or "body",
+                cn=raw.get("cn") or "",
+                en_step3=raw.get("en_step3") or "",
+                en=raw.get("en") or "",
+                en_spans=[list(s) for s in raw.get("en_spans") or []],
+                cn_sentences=list(raw.get("cn_sentences") or []),
+                en_sentences=list(raw.get("en_sentences") or []),
+                groups=[SentenceGroup(**{**g, "ratio": g.get("ratio") or
+                                         f"{len(g.get('cn_ids') or [])}:{len(g.get('en_ids') or [])}"})
+                        for g in raw.get("groups") or []],
+                align_status=raw.get("align_status") or "ok",
+                align_reason=raw.get("align_reason"),
+                origin_page=raw.get("origin_page"),
+                fingerprint=raw.get("fingerprint") or "",
+                output_version=raw.get("output_version") or "",
+                opinions=[Opinion(**op) for op in raw.get("opinions") or []],
+            )
+            blocks.append(block)
+
+        decisions_rows = self.repo.list_decisions(ref.batch_id, ref.unit_id)
+        decisions = [Decision(**row) for row in decisions_rows]
+        by_opinion = {d.opinion_id: d for d in decisions}
+        confirmations = self.repo.active_confirmations(ref.batch_id, ref.unit_id)
+        conf_by_block = {c["block_id"]: c for c in confirmations}
+        invalidated = {}
+        for row in self.repo.invalidated_confirmations(ref.batch_id, ref.unit_id):
+            invalidated.setdefault(row["block_id"], row)
+        parks = {row["block_id"] for row in self.repo.list_parks(ref.batch_id, ref.unit_id)}
+        drafts = {row["block_id"]: row for row in
+                  self.repo.list_drafts(ref.batch_id, ref.unit_id, status="active")}
+
+        for block in blocks:
+            for op in block.opinions:
+                row = by_opinion.get(op.id)
+                if row is None:
+                    continue
+                # 同 ID 的新意见内容或基底已变：旧裁决失效，不能静默沿用。
+                if str(row.opinion_sha256 or "") == opinion_fingerprint(
+                        op, opinion_evidence_version(str(unit.get("review_json") or ""))):
+                    op.decision = row
+            decision_map = {op.id: op.decision.action
+                            for op in block.opinions if op.decision is not None}
+            conf = conf_by_block.get(block.id)
+            draft = drafts.get(block.id)
+            effective_text = draft["text"] if draft else block.en
+            valid_conf = bool(conf and conf.get("fingerprint") == sha256_text(effective_text))
+            block.confirmed = valid_conf
+            block.parked = block.id in parks
+            block.has_draft = draft is not None
+            block.draft_rev = int(draft["rev"]) if draft else 0
+            state, reasons = block_state(
+                block, confirmed=valid_conf, parked=block.parked,
+                decisions=decision_map, has_draft=block.has_draft,
+            )
+            if conf and not valid_conf:
+                reasons.append("原确认因正文改动已失效，需要重新确认")
+            elif not conf and block.id in invalidated:
+                reason = invalidated[block.id].get("invalid_reason") or "draft_changed"
+                label = {"draft_changed": "因草稿修改导致原确认失效",
+                         "superseded": "原确认已被新确认取代"}.get(reason, f"原确认失效（{reason}）")
+                reasons.append(label + "，需要重新确认")
+            if draft and block.kind == "body":
+                current_sentences: list[str] | None = None
+                try:
+                    current_sentences = self._split_en(draft["text"])
+                except Exception:  # noqa: BLE001
+                    current_sentences = None
+                if (current_sentences is not None
+                        and len(current_sentences) != len(block.en_sentences)):
+                    block.align_status = "pending"
+                    block.align_reason = "整段编辑导致句数变化，句级对齐待核验"
+                    reasons.append("句级对齐待核验：整段编辑后句数变化，需重切句")
+            block.state = state
+            block.stale_reasons = reasons
+
+        stats = project_stats(blocks, drafts=len(drafts))
+        contract = [ContractCheck(**c) for c in data.get("contract") or []]
+        warnings = list(data.get("warnings") or [])
+        readonly = ref.readonly or self.gateway.doctor().readonly
+        return UnitWorkspace(
+            workspace_id=ref.batch_id,
+            book_slug=(data.get("book") or {}).get("slug") or ref.book_slug,
+            book_name=(data.get("book") or {}).get("name") or ref.book_name,
+            batch_root=str(ref.batch_path),
+            batch_kind=ref.batch_kind,  # type: ignore[arg-type]
+            track=data.get("track") or "legacy",  # type: ignore[arg-type]
+            readonly=readonly,
+            unit_id=ref.unit_id,
+            volume=ref.volume,
+            name=ref.unit,
+            label=unit.get("label") or ref.unit,
+            candidate=unit.get("candidate") or ref.candidate,
+            structure_revision=int(unit.get("structure_revision") or 0),
+            pipeline_version=self.gateway.doctor().version,
+            step4_path=str(unit.get("step4_path") or ref.step4_path),
+            step3_path=str(unit.get("step3_path") or ""),
+            review_json=str(unit.get("review_json") or ""),
+            cert_sha256=str(unit.get("cert_sha256") or ""),
+            step4_sha256=str(unit.get("step4_sha256") or ""),
+            ledger_events_sha256=str(unit.get("ledger_events_sha256") or ""),
+            human_review=bool(unit.get("human_review")),
+            output_version=str(unit.get("output_version") or ""),
+            blocks=blocks,
+            opinions=[op for b in blocks for op in b.opinions],
+            stats=stats,
+            glossary=[GlossaryHit(**g) for g in data.get("glossary") or []],
+            contract=contract,
+            warnings=warnings,
+            generated_at=now_iso(),
+        )
+
+    # ---------------- 检索 ----------------
+    def search(self, wid: str, query: str, *, limit: int = 80) -> SearchResponse:
+        batch = self.scanner.find(wid)
+        if not batch:
+            raise NotFound(f"批次不存在：{wid}", code="WORKSPACE_NOT_FOUND")
+        q = (query or "").strip()
+        if not q:
+            return SearchResponse(query=q)
+        lowered = q.lower()
+        hits: list[SearchHit] = []
+        for ref in batch.units:
+            try:
+                workspace = self.unit(wid, ref.unit_id)
+            except Exception:  # noqa: BLE001
+                continue
+            for block in workspace.blocks:
+                for field, text in (("cn", block.cn), ("en", block.en), ("id", block.id)):
+                    idx = (text or "").lower().find(lowered)
+                    if idx < 0:
+                        continue
+                    start = max(0, idx - 40)
+                    snippet = text[start: idx + len(q) + 60]
+                    hits.append(SearchHit(block_id=block.id, unit_id=ref.unit_id,
+                                          unit_name=ref.unit, field=field,  # type: ignore[arg-type]
+                                          snippet=snippet, offset=idx))
+                    break
+                if len(hits) >= limit:
+                    return SearchResponse(query=q, total=len(hits), hits=hits, truncated=True)
+        return SearchResponse(query=q, total=len(hits), hits=hits, truncated=False)
+
+    def glossary(self, wid: str) -> list[GlossaryHit]:
+        batch = self.scanner.find(wid)
+        if not batch:
+            raise NotFound(f"批次不存在：{wid}", code="WORKSPACE_NOT_FOUND")
+        seen: dict[str, GlossaryHit] = {}
+        for ref in batch.units[:12]:
+            try:
+                ws = self.unit(wid, ref.unit_id)
+            except Exception:  # noqa: BLE001
+                continue
+            for hit in ws.glossary:
+                seen.setdefault(hit.term, hit)
+        return sorted(seen.values(), key=lambda h: h.term)
+
+    def clear_cache(self) -> int:
+        return self.cache.clear()
+
+
+_service: WorkspaceService | None = None
+
+
+def get_workspace_service() -> WorkspaceService:
+    global _service
+    if _service is None:
+        _service = WorkspaceService()
+    return _service
+
+
+def reset_workspace_service() -> None:
+    global _service
+    _service = None

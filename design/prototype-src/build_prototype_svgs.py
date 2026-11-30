@@ -15,8 +15,9 @@ from xml.sax.saxutils import escape
 from PIL import ImageFont
 
 DESIGN = Path(__file__).resolve().parents[1]
-OUT1 = DESIGN / "网页版中英对照翻译编辑工具-原型1-标准工作区.svg"
-OUT2 = DESIGN / "网页版中英对照翻译编辑工具-原型2-页面切换说明.svg"
+OUT_DIR = DESIGN / "plans" / "opus5.5"
+OUT1 = OUT_DIR / "网页版中英对照翻译编辑工具-原型1-标准工作区.svg"
+OUT2 = OUT_DIR / "网页版中英对照翻译编辑工具-原型2-页面切换说明.svg"
 
 GEORGIA = "/System/Library/Fonts/Supplemental/Georgia.ttf"
 HELV = "/System/Library/Fonts/Helvetica.ttc"

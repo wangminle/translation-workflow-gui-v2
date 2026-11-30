@@ -1,0 +1,863 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import {
+  ArrowDown, ArrowUp, Check, ChevronDown, Download, FileSearch, Focus, Gavel,
+  MessageSquare, PauseCircle, PlayCircle, Search, ShieldAlert, X,
+} from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { api, ApiError } from "../../api/client";
+import type { Block, ConflictPayload, QCResponse } from "../../api/types";
+import { Badge, Button, Chip, EmptyState, Spinner, Tip, useToast } from "../../components/ui";
+import { useT } from "../../i18n";
+import { clearBuffer, loadBuffer, saveBuffer } from "../../lib/idb";
+import { isEditorTarget, shouldSuspendShortcut } from "../../lib/keyboard";
+import { isStale, openGuards, openRedlines } from "../../lib/text";
+import { decodeRoutePart, unitPath } from "../../lib/route";
+import { positionKey, useUi } from "../../store/ui";
+import { BlockRow, type SaveState } from "./BlockRow";
+import { ConflictModal } from "./ConflictModal";
+import { ExportModal } from "./ExportModal";
+import { Inspector } from "./Inspector";
+import { RangeConfirmModal } from "./RangeConfirmModal";
+
+export function WorkspacePage() {
+  const t = useT();
+  const toast = useToast();
+  const params = useParams();
+  const wid = params.wid ?? "";
+  const wildcard = params["*"] ?? "";
+  const routeUnit = wildcard ? decodeRoutePart(wildcard) : "";
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const queryClient = useQueryClient();
+
+  const {
+    mode, setMode, filter, setFilter, focus, toggleFocus, drawerOpen, setDrawer,
+    inspectorTab, setInspectorTab, positions, setPosition, lastUnits, setLastUnit,
+    dailyTarget,
+  } = useUi();
+
+  const detailQ = useQuery({
+    queryKey: ["detail", wid, dailyTarget],
+    queryFn: () => api.detail(wid, dailyTarget),
+    enabled: Boolean(wid),
+  });
+  const units = detailQ.data?.units ?? [];
+  const unitId = routeUnit || lastUnits[wid] || units[0]?.unit_id || "";
+
+  useEffect(() => {
+    if (unitId) setLastUnit(wid, unitId);
+  }, [wid, unitId, setLastUnit]);
+
+  const unitQ = useQuery({
+    queryKey: ["unit", wid, unitId],
+    queryFn: () => api.unit(wid, unitId),
+    enabled: Boolean(wid && unitId),
+  });
+  const unit = unitQ.data;
+
+  const draftsQ = useQuery({
+    queryKey: ["drafts", wid, unitId],
+    queryFn: () => api.drafts(wid, unitId),
+    enabled: Boolean(wid && unitId),
+  });
+  const commentsQ = useQuery({
+    queryKey: ["comments", wid, unitId],
+    queryFn: () => api.comments(wid, unitId),
+    enabled: Boolean(wid && unitId),
+  });
+
+  const blocks = unit?.blocks ?? [];
+  const readonly = Boolean(unit?.readonly);
+  const draftMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const draft of draftsQ.data ?? []) map.set(draft.block_id, draft.text);
+    return map;
+  }, [draftsQ.data]);
+  const draftsRef = useRef(draftsQ.data);
+  draftsRef.current = draftsQ.data;
+
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+  const [sentenceId, setSentenceId] = useState<string | null>(null);
+  const [searchText, setSearchText] = useState("");
+  const [exportOpen, setExportOpen] = useState(false);
+  const [rangeOpen, setRangeOpen] = useState(false);
+  const [conflict, setConflict] = useState<ConflictPayload | null>(null);
+  const [bufferBanner, setBufferBanner] = useState<string | null>(null);
+  const [qc, setQc] = useState<QCResponse | undefined>(undefined);
+  const [saveState, setSaveState] = useState<SaveState>("idle");
+  const [showStep3, setShowStep3] = useState(false);
+
+  const [draftText, setDraftText] = useState("");
+  const [baseline, setBaseline] = useState("");
+  const draftTextRef = useRef("");
+  const baselineRef = useRef("");
+  const revRef = useRef(0);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const activeIdRef = useRef<string | null>(null);
+  const activeBlockRef = useRef<Block | null>(null);
+  const loadedBlockRef = useRef<string | null>(null);
+  const revMapRef = useRef<Map<string, number>>(new Map());
+  const savedTextRef = useRef<Map<string, string>>(new Map());
+  const chainRef = useRef<Map<string, Promise<boolean>>>(new Map());
+  const conflictBlocksRef = useRef<Set<string>>(new Set());
+
+  const activeBlock = blocks.find((block) => block.id === activeId) ?? null;
+  activeIdRef.current = activeId;
+  activeBlockRef.current = activeBlock;
+  const bufferKey = wid + ":" + unitId + ":" + (activeId ?? "");
+  // 草稿状态必须按「批次/单元/块」隔离：不同单元都可能有 P0001。
+  const stateKey = useCallback(
+    (blockId: string) => wid + ":" + unitId + ":" + blockId,
+    [wid, unitId],
+  );
+
+  const initialFromQuery = searchParams.get("block");
+
+  useEffect(() => {
+    if (!unit) return;
+    const saved = positions[positionKey(wid, unit.unit_id)];
+    const preferred = initialFromQuery || saved || unit.stats.next_block_id || unit.blocks[0]?.id;
+    if (!activeId || !unit.blocks.some((block) => block.id === activeId)) {
+      setActiveId(preferred ?? null);
+    }
+    // 仅在切换单元时初始化，避免刷新后抢走用户焦点
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unit?.unit_id, units.length]);
+
+  useEffect(() => {
+    if (!activeBlock) return;
+    const blockId = activeBlock.id;
+    const key = stateKey(blockId);
+    const serverDraft = (draftsQ.data ?? []).find((item) => item.block_id === blockId);
+    const base = serverDraft?.text ?? activeBlock.en;
+    const saved = savedTextRef.current.get(key) ?? activeBlock.en;
+    const localDirty = loadedBlockRef.current === key && draftTextRef.current !== saved;
+    if (localDirty && serverDraft && serverDraft.text === draftTextRef.current) {
+      // 同一文本已由其它标签页保存：采纳服务端 rev，避免无意义的 409。
+      revMapRef.current.set(key, serverDraft.rev);
+      revRef.current = serverDraft.rev;
+      savedTextRef.current.set(key, serverDraft.text);
+      baselineRef.current = serverDraft.text;
+      setBaseline(serverDraft.text);
+    }
+    if (!localDirty) {
+      // 版本号只和这一版正文一起更新；后台刷新拿到的更新 rev 不能配旧正文提交。
+      revMapRef.current.set(key, serverDraft?.rev ?? 0);
+      loadedBlockRef.current = key;
+      savedTextRef.current.set(key, base);
+      setDraftText(base);
+      draftTextRef.current = base;
+      setBaseline(base);
+      baselineRef.current = base;
+      revRef.current = serverDraft?.rev ?? 0;
+      setSaveState("idle");
+      setBufferBanner(null);
+    }
+    loadBuffer(wid + ":" + unitId + ":" + blockId)
+      .then((buffer) => {
+        if (buffer && buffer.text !== base && activeIdRef.current === blockId
+            && loadedBlockRef.current === key) setBufferBanner(buffer.text);
+      })
+      .catch(() => undefined);
+  }, [activeId, unitId, stateKey, activeBlock?.output_version, activeBlock?.en, draftsQ.dataUpdatedAt]);
+
+  const doSave = useCallback(async (block: Block, text: string): Promise<boolean> => {
+    if (!unit || unit.readonly) return true;
+    const key = stateKey(block.id);
+    if (conflictBlocksRef.current.has(key)) return false;
+    if ((savedTextRef.current.get(key) ?? block.en) === text) return true;
+    if (block.id === activeIdRef.current) setSaveState("saving");
+    try {
+      const rev = revMapRef.current.get(key) ?? 0;
+      const clientDraftId = (globalThis.crypto?.randomUUID?.()
+        ?? String(Date.now()) + "-" + Math.random().toString(16).slice(2));
+      const result = await api.putDraft(wid, unitId, block.id, {
+        text,
+        base_rev: rev,
+        base_output_version: block.output_version,
+        client_draft_id: clientDraftId,
+      });
+      conflictBlocksRef.current.delete(key);
+      revMapRef.current.set(key, result.draft.rev);
+      savedTextRef.current.set(key, result.draft.text);
+      try {
+        // 保存期间用户可能已输入更新内容：只有缓冲区仍是本次保存的文本才清掉。
+        const buffer = await loadBuffer(wid + ":" + unitId + ":" + block.id);
+        if (!buffer || buffer.text === result.draft.text) {
+          await clearBuffer(wid + ":" + unitId + ":" + block.id);
+        }
+      } catch {
+        // IndexedDB 不可用时服务端草稿仍是权威副本
+      }
+      if (block.id === activeIdRef.current && draftTextRef.current === text) {
+        revRef.current = result.draft.rev;
+        baselineRef.current = result.draft.text;
+        setBaseline(result.draft.text);
+        setSaveState("saved");
+      }
+      queryClient.invalidateQueries({ queryKey: ["unit", wid, unitId] });
+      queryClient.invalidateQueries({ queryKey: ["drafts", wid, unitId] });
+      queryClient.invalidateQueries({ queryKey: ["detail", wid] });
+      return true;
+    } catch (error) {
+      if (error instanceof ApiError) {
+        const payload = error.asConflict();
+        if (payload) {
+          conflictBlocksRef.current.add(key);
+          if (block.id === activeIdRef.current) {
+            setConflict(payload);
+            setSaveState("error");
+          }
+          return false;
+        }
+      }
+      if (block.id === activeIdRef.current) setSaveState("error");
+      toast.push((error as Error).message, "error");
+      return false;
+    }
+  }, [unit, wid, unitId, queryClient, toast, stateKey]);
+
+  const persist = useCallback((block: Block, text: string): Promise<boolean> => {
+    const key = stateKey(block.id);
+    const previous = chainRef.current.get(key) ?? Promise.resolve(true);
+    const next = previous.then(
+      () => doSave(block, text),
+      () => doSave(block, text),
+    );
+    chainRef.current.set(key, next);
+    // 结算后移除：失败的 Promise 不能永久堵住同一块的后续保存；重试由 flush 的脏检查决定。
+    void next.finally(() => {
+      if (chainRef.current.get(key) === next) chainRef.current.delete(key);
+    });
+    return next;
+  }, [doSave, stateKey]);
+
+  const flushBlock = useCallback(async (block: Block): Promise<boolean> => {
+    const key = stateKey(block.id);
+    const pending = chainRef.current.get(key);
+    if (pending) await pending.catch(() => false);
+    if (block.id === activeIdRef.current
+        && draftTextRef.current !== (savedTextRef.current.get(key) ?? block.en)) {
+      return persist(block, draftTextRef.current);
+    }
+    return true;
+  }, [persist, stateKey]);
+
+  useEffect(() => {
+    if (!activeBlock || readonly) return;
+    if (loadedBlockRef.current !== stateKey(activeBlock.id)) return;
+    if (draftText === baseline) {
+      setSaveState((state) => (state === "dirty" ? "idle" : state));
+      return;
+    }
+    setSaveState("dirty");
+    void saveBuffer(bufferKey, draftText).catch(() => undefined);
+    const timer = window.setTimeout(() => { void persist(activeBlock, draftText); }, 800);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftText, baseline, activeBlock?.id, stateKey]);
+
+  useEffect(() => {
+    setQc(undefined);
+    if (!activeBlock) return;
+    const blockId = activeBlock.id;
+    const text = draftText;
+    const timer = window.setTimeout(() => {
+      api.qc(wid, unitId, blockId, text)
+        .then((result) => {
+          if (activeIdRef.current === blockId && draftTextRef.current === text) setQc(result);
+        })
+        .catch(() => {
+          if (activeIdRef.current === blockId) setQc(undefined);
+        });
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [draftText, activeBlock?.id, wid, unitId]);
+
+  const visibleBlocks = useMemo(() => {
+    if (filter === "all") return blocks;
+    return blocks.filter((block) => {
+      if (filter === "blocked") return block.state === "blocked";
+      if (filter === "redline") return openRedlines(block).length > 0;
+      if (filter === "guard") return openGuards(block).length > 0;
+      if (filter === "stale") return isStale(block);
+      if (filter === "unconfirmed") return !block.confirmed;
+      return true;
+    });
+  }, [blocks, filter]);
+
+  const counts = useMemo(() => ({
+    all: blocks.length,
+    blocked: blocks.filter((block) => block.state === "blocked").length,
+    redline: blocks.filter((block) => openRedlines(block).length > 0).length,
+    guard: blocks.filter((block) => openGuards(block).length > 0).length,
+    stale: blocks.filter((block) => isStale(block)).length,
+    unconfirmed: blocks.filter((block) => !block.confirmed).length,
+  }), [blocks]);
+
+  const activeIndex = visibleBlocks.findIndex((block) => block.id === activeId);
+  const virtualizer = useVirtualizer({
+    count: visibleBlocks.length,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => 160,
+    overscan: 6,
+    getItemKey: (index) => visibleBlocks[index]?.id ?? index,
+  });
+
+  useEffect(() => {
+    if (initialFromQuery && activeId === initialFromQuery && activeIndex >= 0) {
+      window.setTimeout(() => virtualizer.scrollToIndex(activeIndex, { align: "start" }), 0);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialFromQuery, activeId, activeIndex]);
+
+  const refresh = useCallback(() => {
+    queryClient.invalidateQueries({ queryKey: ["unit", wid, unitId] });
+    queryClient.invalidateQueries({ queryKey: ["drafts", wid, unitId] });
+    queryClient.invalidateQueries({ queryKey: ["comments", wid, unitId] });
+    queryClient.invalidateQueries({ queryKey: ["detail", wid] });
+  }, [queryClient, wid, unitId]);
+
+  const switchBlock = useCallback((blockId: string) => {
+    if (blockId === activeId) return;
+    const perform = async () => {
+      const current = activeBlockRef.current;
+      if (current && !readonly) {
+        const ok = await flushBlock(current);
+        if (!ok) return;
+      }
+      setActiveId(blockId);
+      if (unit) {
+        setPosition(positionKey(wid, unit.unit_id), blockId);
+        void api.setPosition(wid, unit.unit_id, blockId, unit.name).catch(() => undefined);
+      }
+    };
+    void perform();
+  }, [activeId, flushBlock, readonly, setPosition, unit, wid]);
+
+  const move = useCallback((delta: number) => {
+    if (!visibleBlocks.length) return;
+    const current = activeIndex >= 0 ? activeIndex : 0;
+    const next = Math.max(0, Math.min(visibleBlocks.length - 1, current + delta));
+    switchBlock(visibleBlocks[next].id);
+    window.setTimeout(() => virtualizer.scrollToIndex(next, { align: "start" }), 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visibleBlocks, activeIndex, switchBlock]);
+
+  const confirmBlock = useCallback(async (block: Block) => {
+    if (readonly) return;
+    const saved = await flushBlock(block);
+    if (!saved) return;
+    try {
+      await api.confirm(wid, unitId, [block.id], "single", "",
+                        { [block.id]: draftTextRef.current });
+      toast.push(t("toast.confirmed"), "ok");
+      refresh();
+      const index = visibleBlocks.findIndex((item) => item.id === block.id);
+      const next = visibleBlocks.slice(index + 1).find((item) => !item.confirmed && item.state !== "blocked");
+      if (next) switchBlock(next.id);
+    } catch (error) {
+      toast.push((error as Error).message, "error");
+    }
+  }, [wid, unitId, readonly, toast, t, refresh, visibleBlocks, switchBlock, flushBlock]);
+
+  const rangeCandidates = useMemo(() => {
+    const allActiveIndex = blocks.findIndex((block) => block.id === activeId);
+    if (allActiveIndex <= 0) return [] as Block[];
+    const output: Block[] = [];
+    for (let i = allActiveIndex - 1; i >= 0 && output.length < 40; i -= 1) {
+      const block = blocks[i];
+      if (block.confirmed) continue;
+      if (block.state === "blocked" || block.state === "parked") break;
+      // 弹窗展示与服务端签署都必须是草稿生效正文，不能拿磁盘旧文冒充。
+      output.unshift({ ...block, en: draftMap.get(block.id) ?? block.en });
+    }
+    return output;
+  }, [activeId, blocks, draftMap]);
+
+  useEffect(() => {
+    const handler = (event: KeyboardEvent) => {
+      if (event.isComposing || (event as KeyboardEvent & { keyCode?: number }).keyCode === 229) return;
+      if (document.querySelector(".modal-panel") && event.key !== "Escape") return;
+      if (shouldSuspendShortcut(event)) {
+        // 只有编辑器内的 Cmd/Ctrl+Enter 才确认段落；批注框、搜索框等交给各自默认行为
+        if (isEditorTarget(event.target)
+            && (event.metaKey || event.ctrlKey) && event.key === "Enter" && activeBlock) {
+          event.preventDefault();
+          void confirmBlock(activeBlock);
+        }
+        return;
+      }
+      if (event.altKey && (event.key === "p" || event.key === "P")) {
+        event.preventDefault();
+        setInspectorTab("pdf");
+        setDrawer(true);
+        return;
+      }
+      if (event.metaKey || event.ctrlKey) {
+        if (event.key === "Enter" && activeBlock) {
+          event.preventDefault();
+          void confirmBlock(activeBlock);
+        }
+        return;
+      }
+      switch (event.key) {
+        case "j":
+        case "J":
+        case "ArrowDown":
+          event.preventDefault();
+          move(1);
+          break;
+        case "k":
+        case "K":
+        case "ArrowUp":
+          event.preventDefault();
+          move(-1);
+          break;
+        case "a":
+        case "A":
+          if (activeBlock) { event.preventDefault(); void confirmBlock(activeBlock); }
+          break;
+        case "x":
+        case "X":
+          setInspectorTab("opinions"); setDrawer(true);
+          break;
+        case "c":
+        case "C":
+          setInspectorTab("comments"); setDrawer(true);
+          break;
+        case "s":
+        case "S":
+          setSentenceId((current) => current === activeId ? null : activeId);
+          break;
+        case "f":
+        case "F":
+          toggleFocus();
+          break;
+        case "Escape":
+          if (drawerOpen) setDrawer(false);
+          else if (focus) toggleFocus();
+          break;
+        default:
+          break;
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [activeBlock, activeId, confirmBlock, drawerOpen, focus, move, setDrawer,
+      setInspectorTab, toggleFocus, setSentenceId]);
+
+  useEffect(() => {
+    const handler = (event: BeforeUnloadEvent) => {
+      if (draftText !== baseline) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [draftText, baseline]);
+
+  const searchQ = useQuery({
+    queryKey: ["search", wid, searchText],
+    queryFn: () => api.search(wid, searchText),
+    enabled: searchText.trim().length >= 2,
+  });
+
+  const replaceUnit = async (nextUnit: string) => {
+    const current = activeBlockRef.current;
+    if (current && !readonly) {
+      const ok = await flushBlock(current);
+      if (!ok) return;
+    }
+    if (unit) setPosition(positionKey(wid, unit.unit_id), activeId ?? "");
+    navigate(unitPath("w", wid, nextUnit));
+    setActiveId(null);
+    setQc(undefined);
+  };
+
+  const openWizard = async () => {
+    const current = activeBlockRef.current;
+    if (current && !readonly && !(await flushBlock(current))) return;
+    navigate(unitPath("wizard", wid, unitId));
+  };
+
+  const resolveConflict = async (strategy: "keep_disk" | "keep_draft" | "merged", merged?: string) => {
+    if (!conflict) return;
+    const block = blocks.find((item) => item.id === conflict.block_id);
+    if (!block) return;
+    try {
+      const response = await api.resolveDraft(wid, unitId, block.id, {
+        strategy,
+        merged_text: strategy === "keep_disk" ? undefined : (merged ?? conflict.draft.text),
+        base_rev: conflict.base.rev,
+      });
+      const resolvedText = response.draft.text;
+      setConflict(null);
+      conflictBlocksRef.current.delete(stateKey(block.id));
+      revMapRef.current.set(stateKey(block.id), response.draft.rev);
+      savedTextRef.current.set(stateKey(block.id), resolvedText);
+      await clearBuffer(wid + ":" + unitId + ":" + block.id).catch(() => undefined);
+      if (activeIdRef.current === block.id) {
+        setBaseline(resolvedText);
+        baselineRef.current = resolvedText;
+        setDraftText(resolvedText);
+        draftTextRef.current = resolvedText;
+        revRef.current = response.draft.rev;
+      }
+      refresh();
+      toast.push(t("toast.saved"), "ok");
+    } catch (error) {
+      if (error instanceof ApiError && error.asConflict()) {
+        setConflict(error.asConflict());
+      } else {
+        toast.push((error as Error).message, "error");
+      }
+    }
+  };
+
+  if (!wid) return <EmptyState text={t("workspace.noUnit")} />;
+  if (detailQ.isLoading) return <div className="p-8"><Spinner label={t("common.loading")} /></div>;
+  if (detailQ.error) return <div className="p-8 text-[12px] text-[#b42318]">{(detailQ.error as Error).message}</div>;
+  if (!unitId) return <EmptyState text={t("workspace.noUnit")} />;
+
+  const grouped = new Map<string, typeof units>();
+  for (const item of units) {
+    const key = item.volume || "—";
+    grouped.set(key, [...(grouped.get(key) ?? []), item]);
+  }
+
+  const contractOk = unit ? unit.contract.filter((item) => item.ok).length : 0;
+  const contractTotal = unit?.contract.length ?? 0;
+  const coverage = unit?.stats.coverage ?? 0;
+
+  return (
+    <div className="workspace-shell" data-focus={focus ? "true" : "false"}>
+      <aside className="sidebar scroll-thin">
+        <div className="border-b border-[#d9cdb6] p-2.5">
+          <div className="serif truncate text-[13px] font-semibold">{detailQ.data?.info.book_name}</div>
+          <div className="truncate text-[10px] text-[#8a7b62]" title={detailQ.data?.info.path}>
+            {(detailQ.data?.info.path ?? "").split("/").slice(-1)[0]}
+          </div>
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            <Badge tone={detailQ.data?.info.batch_kind === "production" ? "blue" : "purple"}>
+              {t("batch." + (detailQ.data?.info.batch_kind ?? "unknown"))}
+            </Badge>
+            <Badge tone={detailQ.data?.info.readonly ? "amber" : "green"}>
+              {detailQ.data?.info.readonly ? t("batch.readonly") : t("batch.writable")}
+            </Badge>
+          </div>
+          <div className="mt-2 flex flex-col gap-1">
+            <Link className="btn btn-sm justify-center" to={"/checkup/" + wid}>
+              <FileSearch size={12} /> {t("workspace.checkup")}
+            </Link>
+            <Button size="sm" variant="ghost" onClick={async () => {
+              const current = activeBlockRef.current;
+              if (current && !readonly) {
+                const ok = await flushBlock(current);
+                if (!ok) return;
+              }
+              setExportOpen(true);
+            }}>
+              <Download size={12} /> {t("workspace.export")}
+            </Button>
+          </div>
+        </div>
+        <div className="p-1.5">
+          {[...grouped.entries()].map(([volume, items]) => (
+            <div key={volume} className="mb-2">
+              <div className="px-1.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#8a7b62]">
+                {volume}
+              </div>
+              {items.map((item) => {
+                const pct = item.stats.total ? item.stats.confirmed / item.stats.total : 0;
+                const active = item.unit_id === unitId;
+                return (
+                  <button key={item.unit_id} onClick={() => void replaceUnit(item.unit_id)}
+                    className={"mb-0.5 w-full rounded px-1.5 py-1 text-left text-[11px] " +
+                      (active ? "bg-[#efe2c2]" : "hover:bg-[#f1e8d3]")}>
+                    <div className="flex items-center gap-1">
+                      <span className="truncate">{item.name}</span>
+                      {item.opinions ? <span className="ml-auto text-[9px] text-[#8a7b62]">{item.opinions}</span> : null}
+                    </div>
+                    <div className="mt-0.5 h-[3px] w-full overflow-hidden rounded bg-[#e6dbc4]">
+                      <div className="h-full bg-[#8a6a35]" style={{ width: Math.round(pct * 100) + "%" }} />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </aside>
+
+      <section className="workspace-main">
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-[#d9cdb6] bg-[#fbf7ec] px-3 py-1.5">
+          <div className="mr-1 min-w-0">
+            <div className="serif truncate text-[13px] font-semibold">
+              {unit ? unit.label : unitId}
+              {unit?.candidate ? <span className="ml-1 text-[10px] text-[#8a7b62]">候选 {unit.candidate}</span> : null}
+            </div>
+            <div className="text-[10px] text-[#8a7b62]">
+              {unit ? unit.track + " · " + unit.blocks.length + " 块 · " + Math.round(coverage * 100) + "%" : ""}
+            </div>
+          </div>
+
+          <div className="flex gap-0.5 rounded-md border border-[#d9cdb6] bg-[#fffdf7] p-0.5">
+            <button className="rounded px-2 py-0.5 text-[11px]" data-active={mode === "compare"}
+              style={{ background: mode === "compare" ? "#efe2c2" : "transparent" }}
+              onClick={() => setMode("compare")}>{t("workspace.compare")}</button>
+            <button className="rounded px-2 py-0.5 text-[11px]" data-active={mode === "reading"}
+              style={{ background: mode === "reading" ? "#efe2c2" : "transparent" }}
+              onClick={() => setMode("reading")}>{t("workspace.reading")}</button>
+          </div>
+
+          <div className="ml-1 flex flex-wrap items-center gap-1">
+            {([
+              ["all", counts.all],
+              ["blocked", counts.blocked],
+              ["redline", counts.redline],
+              ["guard", counts.guard],
+              ["stale", counts.stale],
+              ["unconfirmed", counts.unconfirmed],
+            ] as const).map(([key, count]) => (
+              <Chip key={key} active={filter === key} onClick={() => setFilter(key)}>
+                {t("filters." + key)} <span className="text-[9px] opacity-70">{count}</span>
+              </Chip>
+            ))}
+          </div>
+
+          <div className="ml-auto flex items-center gap-1">
+            <Tip label={t("workspace.search")}>
+              <div className="relative">
+                <Search size={12} className="pointer-events-none absolute left-2 top-2 text-[#8a7b62]" />
+                <input className="input w-[190px] pl-6" value={searchText}
+                  placeholder={t("workspace.search")}
+                  onChange={(event) => setSearchText(event.target.value)} />
+              </div>
+            </Tip>
+            <Tip label={t("workspace.focus")}>
+              <Button size="sm" variant={focus ? "primary" : "default"} onClick={toggleFocus}>
+                <Focus size={12} />
+              </Button>
+            </Tip>
+            <Tip label={activeBlock?.stale_reasons.join("；") || t("workspace.confirm")}>
+              <span>
+                <Button size="sm" variant="primary"
+                  disabled={!activeBlock || readonly || activeBlock.state === "blocked" || activeBlock.parked}
+                  onClick={() => activeBlock && confirmBlock(activeBlock)}>
+                  <Check size={12} /> {t("workspace.confirm")}
+                </Button>
+              </span>
+            </Tip>
+            <Button size="sm" disabled={!rangeCandidates.length || readonly}
+              onClick={() => setRangeOpen(true)}>{t("workspace.confirmRange")}</Button>
+            <Button size="sm" variant="ghost"
+              disabled={!activeBlock || readonly}
+              onClick={async () => {
+                if (!activeBlock) return;
+                const parked = !activeBlock.parked;
+                await api.park(wid, unitId, activeBlock.id, parked, parked ? "等待答复" : "");
+                toast.push(parked ? t("toast.parked") : t("toast.unparked"), "ok");
+                refresh();
+              }}>
+              {activeBlock?.parked ? <PlayCircle size={12} /> : <PauseCircle size={12} />}
+              {activeBlock?.parked ? t("workspace.unpark") : t("workspace.park")}
+            </Button>
+            <Button size="sm" variant={showStep3 ? "primary" : "ghost"}
+              onClick={() => setShowStep3((value) => !value)}>
+              {showStep3 ? t("workspace.step3") : t("workspace.step4")}
+            </Button>
+            <Button size="sm" variant="ghost" disabled={!unit}
+              onClick={() => void openWizard()}>
+              <Gavel size={12} /> {t("workspace.commit")}
+            </Button>
+          </div>
+        </div>
+
+        {searchText.trim().length >= 2 && searchQ.data ? (
+          <div className="max-h-64 overflow-auto border-b border-[#d9cdb6] bg-[#fffdf7] px-3 py-2 scroll-thin">
+            <div className="mb-1 text-[10px] text-[#8a7b62]">
+              {searchQ.data.total} hits {searchQ.data.truncated ? "（已截断）" : ""}
+            </div>
+            {searchQ.data.hits.slice(0, 30).map((hit, index) => (
+              <button key={index} className="block w-full border-b border-[#eee4cf] py-1 text-left text-[11px] hover:bg-[#f7f0df]"
+                onClick={async () => {
+                  if (hit.unit_id !== unitId) {
+                    // 跨单元跳转也会卸载编辑器：先落盘当前草稿，失败则停在原处。
+                    const current = activeBlockRef.current;
+                    if (current && !readonly && !(await flushBlock(current))) return;
+                    navigate(unitPath("w", wid, hit.unit_id, hit.block_id));
+                  } else {
+                    switchBlock(hit.block_id);
+                  }
+                  setSearchText("");
+                }}>
+                <span className="mr-1 font-mono text-[9px] text-[#8a7b62]">{hit.unit_name} · {hit.block_id}</span>
+                {hit.snippet}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
+        {readonly ? (
+          <div className="border-b border-[#e8cfa4] bg-[#fdf6e7] px-3 py-1 text-[11px] text-[#a15c07]">
+            {t("workspace.readonlyNotice")}
+          </div>
+        ) : null}
+
+        {bufferBanner ? (
+          <div className="flex items-center gap-2 border-b border-[#d3c4f3] bg-[#f6f2ff] px-3 py-1 text-[11px]">
+            <span>{t("workspace.draftBanner")}</span>
+            <Button size="sm" onClick={() => {
+              setDraftText(bufferBanner);
+              setSaveState("dirty");
+              setBufferBanner(null);
+            }}>{t("workspace.restore")}</Button>
+            <Button size="sm" variant="ghost" onClick={async () => {
+              await clearBuffer(bufferKey);
+              setBufferBanner(null);
+            }}>{t("workspace.discard")}</Button>
+          </div>
+        ) : null}
+
+        <div className="scroll-area scroll-thin" ref={scrollRef}>
+          {unitQ.isLoading ? <div className="p-8"><Spinner label={t("common.loading")} /></div> : null}
+          {unitQ.error ? (
+            <div className="p-6 text-[12px] text-[#b42318]">{(unitQ.error as Error).message}</div>
+          ) : null}
+          {!visibleBlocks.length && unit ? <EmptyState text={t("workspace.emptyFilter")} /> : null}
+          <div style={{ height: virtualizer.getTotalSize(), position: "relative", width: "100%" }}>
+            {virtualizer.getVirtualItems().map((virtualItem) => {
+              const block = visibleBlocks[virtualItem.index];
+              const glossary = (unit?.glossary ?? []).filter((hit) => hit.block_ids.includes(block.id));
+              const text = block.id === activeId
+                ? draftText
+                : (draftMap.get(block.id) ?? block.en);
+              return (
+                <div key={block.id} data-index={virtualItem.index}
+                  ref={virtualizer.measureElement}
+                  style={{
+                    position: "absolute", top: 0, left: 0, width: "100%",
+                    transform: "translateY(" + virtualItem.start + "px)",
+                  }}>
+                  <BlockRow
+                    block={block}
+                    active={block.id === activeId}
+                    readonly={readonly}
+                    reading={mode === "reading"}
+                    expanded={expandedIds.has(block.id)}
+                    sentenceOpen={sentenceId === block.id}
+                    text={text}
+                    dirty={block.id === activeId && draftText !== baseline}
+                    saveState={saveState}
+                    qc={block.id === activeId ? qc : undefined}
+                    glossary={glossary}
+                    showStep3={showStep3}
+                    onActivate={() => switchBlock(block.id)}
+                    onToggleExpand={() => setExpandedIds((current) => {
+                      const next = new Set(current);
+                      if (next.has(block.id)) next.delete(block.id); else next.add(block.id);
+                      return next;
+                    })}
+                    onToggleSentence={() => setSentenceId((current) => current === block.id ? null : block.id)}
+                    onChange={(value) => { setDraftText(value); draftTextRef.current = value; }}
+                    onBlur={() => { if (activeBlock) void flushBlock(activeBlock); }}
+                    onOpenGuard={() => { setInspectorTab("opinions"); setDrawer(true); }}
+                    onOpenOpinions={() => { setInspectorTab("opinions"); setDrawer(true); }}
+                    onOpenPdf={() => { setInspectorTab("pdf"); setDrawer(true); }}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="truthbar">
+          <span>{t("truth.track")}: {unit?.track ?? "—"}</span>
+          <span className="truth-sep">|</span>
+          <span>{t("truth.structure")}: r{unit?.structure_revision ?? 0}</span>
+          <span className="truth-sep">|</span>
+          <span>{t("truth.pipeline")}: {unit?.pipeline_version || "—"}</span>
+          <span className="truth-sep">|</span>
+          <span>{t("truth.contract")}: {contractOk}/{contractTotal}</span>
+          <span className="truth-sep">|</span>
+          <span>{t("truth.cert")}: {unit?.human_review ? t("truth.humanReview") : t("truth.aiDraft")}</span>
+          <span className="truth-sep">|</span>
+          <span>{t("truth.coverage")}: {Math.round(coverage * 100)}%</span>
+          <span className="truth-sep">|</span>
+          <span>{t("truth.save")}: {
+            saveState === "saving" ? t("workspace.saving")
+              : saveState === "saved" ? t("workspace.saved")
+              : saveState === "error" ? t("workspace.saveError")
+              : saveState === "dirty" ? t("workspace.pendingSave") : "—"
+          }</span>
+          <span className="ml-auto flex items-center gap-1">
+            {activeBlock ? <Badge tone="plain">{activeBlock.id}</Badge> : null}
+            <span>{activeIndex >= 0 ? activeIndex + 1 : 0}/{visibleBlocks.length}</span>
+            <button className="btn btn-ghost btn-sm" onClick={() => move(-1)} aria-label="上一段"><ArrowUp size={11} /></button>
+            <button className="btn btn-ghost btn-sm" onClick={() => move(1)} aria-label="下一段"><ArrowDown size={11} /></button>
+          </span>
+        </div>
+      </section>
+
+      <DrawerLike
+        open={drawerOpen}
+        onClose={() => setDrawer(false)}
+        title={(unit?.label ?? "") + (activeBlock ? " · " + activeBlock.id : "")}
+        tab={inspectorTab}
+      >
+        {activeBlock && unit ? (
+          <Inspector wid={wid} unitId={unitId} unit={unit} block={activeBlock}
+            comments={commentsQ.data ?? []} onChanged={refresh} />
+        ) : <EmptyState text={t("workspace.emptyFilter")} />}
+      </DrawerLike>
+
+      <ConflictModal conflict={conflict} onClose={() => setConflict(null)}
+        onResolve={resolveConflict} />
+      <ExportModal wid={wid} unitId={unitId} open={exportOpen} onOpenChange={setExportOpen} />
+      <RangeConfirmModal open={rangeOpen} blocks={rangeCandidates}
+        onClose={() => setRangeOpen(false)}
+        onConfirm={async (ids, seenTexts) => {
+          try {
+            if (activeBlock && !(await flushBlock(activeBlock))) return;
+            const result = await api.confirm(wid, unitId, ids, "range", "", seenTexts);
+            setRangeOpen(false);
+            const message = t("toast.rangeConfirmed") + " · " + result.confirmed.length
+              + (result.blocked.length ? `；阻断 ${result.blocked.length}` : "");
+            toast.push(message, result.blocked.length ? "error" : "ok");
+            refresh();
+          } catch (error) {
+            toast.push((error as Error).message, "error");
+          }
+        }} />
+    </div>
+  );
+}
+
+function DrawerLike({
+  open, onClose, title, children, tab,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  tab: string;
+}) {
+  if (!open) return null;
+  return (
+    <>
+      <div className="drawer-overlay" onClick={onClose} />
+      <div className="drawer-panel" role="dialog" aria-label={title} data-tab={tab}>
+        <div className="flex items-center justify-between border-b border-[#d9cdb6] px-4 py-2.5">
+          <div className="text-[12px] font-semibold">{title}</div>
+          <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="关闭"><X size={14} /></button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
+      </div>
+    </>
+  );
+}

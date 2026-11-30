@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""生成「四方案对比分析报告」的四张讲解图（SVG）。
+"""生成「五方案对比分析报告」的四张讲解图（SVG）。
 
-用法：python3 build_figs.py <输出目录>
+用法：python3 build_figures.py <输出目录>
 文字按估算宽度折行；凡是给了固定高度的框，装不下就直接报错，便于发现重叠。
 """
 import html

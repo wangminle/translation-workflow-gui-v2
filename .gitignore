@@ -1,0 +1,92 @@
+# ---- OS / editor ----
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---- Claude 本地配置（仓库内共享的 settings/hook 仍入库）----
+.claude/settings.local.json
+.claude/**/*.local.json
+
+# ---- 任务台账锁 ----
+task-list.md.lock
+
+# ---- Python（FastAPI / Pydantic / pytest）----
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.venv/
+venv/
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+coverage/
+
+# ---- Node / Vite / TypeScript ----
+node_modules/
+.vite/
+.turbo/
+*.tsbuildinfo
+src/web/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.stylelintcache
+
+# ---- 测试 / 浏览器探针 ----
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+.nyc_output/
+
+# ---- 运行期数据与本地配置（不随仓库版本化）----
+runtime/*
+!runtime/.gitkeep
+config/workbench.toml
+config/*.local.toml
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ---- 密钥 / 环境变量 ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# ---- 日志 / 备份 / 临时文件 ----
+*.log
+logs/
+*.bak
+*.orig
+*.rej
+*.pid
