@@ -94,6 +94,16 @@ def test_i11_no_secret_in_responses_and_errors(client, monkeypatch):
     assert canary not in resp.text
 
 
+def test_root_health_probe_returns_json_before_spa(client):
+    """LWA 从源码发现 /health 作能力探针：必须命中 JSON 路由而不是 SPA 兜底 HTML。"""
+    resp = client.get("/health")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("application/json")
+    body = resp.json()
+    assert body["status"] == "ok"
+    assert body["version"]
+
+
 def test_i12_version_mismatch_blocks_writes(client, monkeypatch):
     def bad_bridge(self, op, payload, *, timeout=120):
         return {"version": "V0.3.1", "modules": {}, "errors": []}

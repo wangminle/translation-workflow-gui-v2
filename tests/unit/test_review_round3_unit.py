@@ -273,7 +273,7 @@ def test_deploy_passes_the_explicit_workspace_to_every_lwa_command(tmp_path, mon
 
     monkeypatch.setattr(module, "run", fake_run)
     monkeypatch.setattr(module, "patch_manifest",
-                        lambda app_dir, *, mount_mode: recorded.append(("patch", app_dir)))
+                        lambda app_dir, *, mount_mode, alias=None: recorded.append(("patch", app_dir)))
     monkeypatch.setattr(module, "ensure_env_local",
                         lambda app_dir, config: recorded.append(("env", app_dir)))
     monkeypatch.setattr(module, "workspace_root",
@@ -287,6 +287,88 @@ def test_deploy_passes_the_explicit_workspace_to_every_lwa_command(tmp_path, mon
     assert all(cmd[1:3] == ["--workspace", str(workspace)] for cmd in lwa_commands), lwa_commands
     direct = [cmd for cmd in recorded if isinstance(cmd, tuple)]
     assert direct and all(path == workspace / "apps" / module.INSTANCE_ID for _, path in direct)
+
+
+def test_deploy_discovers_instance_id_derived_by_lwa(tmp_path):
+    """首次导入时 lwa 会按显示名称推导实例 ID，部署脚本要按别名找回目录。"""
+    import json
+
+    module = _load_script("deploy_lwa")
+    workspace = tmp_path / "ws"
+    app = workspace / "apps" / "m5"
+    app.mkdir(parents=True)
+    (app / "local-web.json").write_text(
+        json.dumps({"desiredAlias": "translation-workbench-demo"}), encoding="utf-8")
+    requested = workspace / "apps" / "lwa-demo"
+    assert module.select_app_dir(requested, workspace, "translation-workbench-demo") == app
+    assert module.select_app_dir(requested, workspace, "another-alias") is None
+
+
+def test_deploy_honours_instance_alias_and_name_options(tmp_path, monkeypatch):
+    module = _load_script("deploy_lwa")
+    workspace = tmp_path / "lwa-workspace"
+    (workspace / "apps").mkdir(parents=True)
+    pipeline = tmp_path / "pipeline"
+    (pipeline / "3-基础设施" / "src").mkdir(parents=True)
+    (pipeline / "3-基础设施" / "src" / "run.py").write_text("", encoding="utf-8")
+    recorded = []
+
+    def fake_run(argv, *, capture=False):
+        recorded.append(list(argv))
+        return types.SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(module, "run", fake_run)
+    monkeypatch.setattr(module, "patch_manifest",
+                        lambda app_dir, *, mount_mode, alias=None: recorded.append(("patch", app_dir)))
+    monkeypatch.setattr(module, "ensure_env_local",
+                        lambda app_dir, config: recorded.append(("env", app_dir)))
+    monkeypatch.setattr(module, "workspace_root", lambda explicit: workspace)
+    monkeypatch.setattr(sys, "argv", [
+        "deploy_lwa.py", "--pipeline", str(pipeline), "--workspace", str(workspace),
+        "--mode", "test-write", "--instance", "lwa-demo",
+        "--alias", "translation-workbench-demo", "--name", "翻译工作台（M5 可写演示）",
+    ])
+
+    assert module.main() == 0
+    assert module.INSTANCE_ID == "lwa-demo"
+    imported = next(cmd for cmd in recorded if isinstance(cmd, list) and "import" in cmd)
+    assert "--name" in imported and "翻译工作台（M5 可写演示）" in imported
+    assert "translation-workbench-demo" in imported
+    direct = [cmd for cmd in recorded if isinstance(cmd, tuple)]
+    assert direct and all(path == workspace / "apps" / "lwa-demo" for _, path in direct)
+
+
+def test_deploy_new_instance_rebuilds_when_frontend_dist_is_missing(tmp_path, monkeypatch):
+    """首次导入只做 restart 不会执行 hostBuild，镜像内没有 dist，首页会 404。"""
+    module = _load_script("deploy_lwa")
+    workspace = tmp_path / "lwa-workspace"
+    (workspace / "apps").mkdir(parents=True)
+    pipeline = tmp_path / "pipeline"
+    (pipeline / "3-基础设施" / "src").mkdir(parents=True)
+    (pipeline / "3-基础设施" / "src" / "run.py").write_text("", encoding="utf-8")
+    recorded = []
+
+    def fake_run(argv, *, capture=False):
+        recorded.append(list(argv))
+        if "import" in argv:
+            (workspace / "apps" / "lwa-demo" / "current" / "src" / "web").mkdir(parents=True)
+        return types.SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(module, "run", fake_run)
+    monkeypatch.setattr(module, "patch_manifest",
+                        lambda app_dir, *, mount_mode, alias=None: recorded.append(("patch", app_dir)))
+    monkeypatch.setattr(module, "ensure_env_local",
+                        lambda app_dir, config: recorded.append(("env", app_dir)))
+    monkeypatch.setattr(module, "workspace_root", lambda explicit: workspace)
+    monkeypatch.setattr(sys, "argv", [
+        "deploy_lwa.py", "--pipeline", str(pipeline), "--workspace", str(workspace),
+        "--mode", "test-write", "--instance", "lwa-demo",
+        "--alias", "translation-workbench-demo",
+    ])
+
+    assert module.main() == 0
+    actions = [cmd[3] for cmd in recorded if isinstance(cmd, list) and cmd[0] == "lwa"]
+    assert actions == ["import", "configure", "configure", "rebuild"]
 
 
 def test_deploy_refuses_a_missing_workspace_instead_of_falling_back(tmp_path, monkeypatch):

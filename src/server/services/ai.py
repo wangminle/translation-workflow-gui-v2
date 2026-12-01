@@ -227,8 +227,12 @@ class AiService:
 
     # ---------------- 4.1 提案作业 ----------------
     def list_proposals(self, wid: str, unit_id: str, block_id: str | None = None) -> list[AiProposal]:
-        ws = self.workspaces.unit(wid, unit_id)
+        # 先查库再决定是否装配整章：绝大多数章节没有待处置提案，避免前端打开/轮询白跑一次全章装配。
+        self.workspaces.find_unit(wid, unit_id)
         rows = self.repo.list_proposals(wid, unit_id, block_id=block_id)
+        if not rows:
+            return []
+        ws = self.workspaces.unit(wid, unit_id)
         return [self._project(row, ws) for row in rows]
 
     def request(self, wid: str, unit_id: str, req: ProposalRequest, actor: str) -> AiProposal:

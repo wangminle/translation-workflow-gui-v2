@@ -3,12 +3,16 @@ from __future__ import annotations
 
 import json
 import re
+import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 from ..config import Settings, get_settings
 from ..db import Repository, get_database
 from ..db.database import Database
 from ..domain.errors import NotFound
+from .. import __version__
 from ..domain.models import (
     Block, CheckupReport, Confirmation, Decision, Draft, GlossaryHit, Opinion,
     ReadingPosition, SearchHit, SearchResponse, SentenceGroup, UnitStats, UnitSummary,
@@ -21,6 +25,19 @@ from ..gateway.cache import AssemblyCache
 from ..gateway.runner import EngineGateway, get_gateway
 from ..util import now_iso, sha256_sentences, sha256_text, today
 
+# 同时存在的装配键上限；users 归零即回收，正常只有并发中的键留在表里。
+ASSEMBLE_LOCK_CAP = 512
+
+
+class _AssemblyLock:
+    """同一装配键的互斥锁 + 借用计数（含等待者），供池内回收判断。"""
+
+    __slots__ = ("lock", "users")
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.users = 0
+
 
 class WorkspaceService:
     def __init__(self, *, settings: Settings | None = None, gateway: EngineGateway | None = None,
@@ -29,10 +46,19 @@ class WorkspaceService:
         self.gateway = gateway or get_gateway()
         self.repo = repo or Repository(get_database())
         self.scanner = WorkspaceScanner(self.settings)
-        self.cache = AssemblyCache(self.settings.runtime_dir / "cache" / "assembled")
+        # 键里绑定工作台版本与绑定的流水线版本：升级后旧结构缓存自然失效。
+        self.cache = AssemblyCache(
+            self.settings.runtime_dir / "cache" / "assembled",
+            version=f"{__version__}|{self.settings.pipeline_version}",
+        )
         # 同一批草稿文本在每次 unit() 装配时都会重切句；按文本指纹缓存，
         # 避免为每个草稿/每次刷新都启动一个桥接子进程。
         self._split_cache: dict[str, list[str]] = {}
+        # 按缓存键去重（singleflight）：冷加载同章并发请求只跑一次桥接装配。
+        # 借用与等待者都计入 users，只有 users 归零时才回收条目——只看 locked()
+        # 会把「已取到锁、尚未进入 with」的线程漏判为空闲。
+        self._assemble_locks: dict[str, _AssemblyLock] = {}
+        self._assemble_locks_guard = threading.Lock()
 
     def _split_en(self, text: str) -> list[str]:
         key = sha256_text(text)
@@ -202,6 +228,29 @@ class WorkspaceService:
         if ref.review_json:
             paths.append(ref.review_json)
         book = self.gateway.book(ref.book_slug) if ref.book_slug else None
+        config_candidates: list[Path] = []
+        if book:
+            # 书目 TOML 决定书名、源稿路径与源段解析口径：正文与证书都不变时，
+            # 只改配置也会改变装配结果，必须计入缓存指纹（缓存已持久化且 TTL 7 天）。
+            configured = book.get("config_files")
+            if not configured and book.get("config"):
+                configured = [book["config"]]
+            for item in configured or []:
+                cfg_path = Path(str(item))
+                config_candidates.append(cfg_path)
+                # 实时扫主配置同级 <stem>/*.toml，避免运行期新增/删除覆盖文件受 gateway.books() 300s 缓存影响。
+                extra_dir = cfg_path.parent / cfg_path.stem
+                if extra_dir.is_dir():
+                    config_candidates.extend(sorted(extra_dir.glob("*.toml")))
+        if self.settings.pipeline_root and ref.book_slug:
+            books_dir = self.settings.pipeline_root / "3-基础设施" / "books"
+            main_toml = books_dir / f"{ref.book_slug}.toml"
+            if main_toml.is_file():
+                config_candidates.append(main_toml)
+            extra_dir = books_dir / ref.book_slug
+            if extra_dir.is_dir():
+                config_candidates.extend(sorted(extra_dir.glob("*.toml")))
+        paths.extend(config_candidates)
         if book and book.get("ledger_dir"):
             ledger = Path(str(book["ledger_dir"]))
             rev = int(book.get("structure_revision") or 0)
@@ -219,7 +268,30 @@ class WorkspaceService:
         alignment_dir = ref.batch_path / "json" / "sentence-alignment"
         if alignment_dir.exists():
             paths.extend(path for path in alignment_dir.glob("*.json") if path.is_file())
-        return paths
+        return list(dict.fromkeys(paths))
+
+    @contextmanager
+    def _assembly_guard(self, key: str) -> Iterator[None]:
+        """singleflight 守卫：借用与等待都计数，归零才回收，避免同键并发拿到两把锁。"""
+        with self._assemble_locks_guard:
+            entry = self._assemble_locks.get(key)
+            if entry is None:
+                if len(self._assemble_locks) >= ASSEMBLE_LOCK_CAP:
+                    # 只清理确定无人持有/等待的条目（正常已随手回收，这里兜底）。
+                    self._assemble_locks = {
+                        k: v for k, v in self._assemble_locks.items() if v.users
+                    }
+                entry = _AssemblyLock()
+                self._assemble_locks[key] = entry
+            entry.users += 1
+        try:
+            with entry.lock:
+                yield
+        finally:
+            with self._assemble_locks_guard:
+                entry.users -= 1
+                if entry.users == 0 and self._assemble_locks.get(key) is entry:
+                    self._assemble_locks.pop(key, None)
 
     def assemble(self, ref: UnitRef, *, use_cache: bool = True) -> dict:
         key = self.cache.key(
@@ -231,20 +303,25 @@ class WorkspaceService:
             cached = self.cache.get(key)
             if cached:
                 return cached
-        payload = {
-            "book": ref.book_slug or ref.book_name,
-            "output_root": str(ref.batch_path),
-            "volume": ref.volume,
-            "unit": ref.unit,
-            "candidate": ref.candidate,
-            "mode": ref.batch_kind if ref.batch_kind in {"test", "production"} else "production",
-            "batch_date": ref.date or self.gateway.batch_date(ref.batch_path),
-        }
-        data = self.gateway.bridge("assemble", payload, timeout=300)
-        data.pop("_elapsed_ms", None)
-        if use_cache:
-            self.cache.put(key, data)
-        return data
+        with self._assembly_guard(key):
+            if use_cache:
+                cached = self.cache.get(key)
+                if cached:
+                    return cached
+            payload = {
+                "book": ref.book_slug or ref.book_name,
+                "output_root": str(ref.batch_path),
+                "volume": ref.volume,
+                "unit": ref.unit,
+                "candidate": ref.candidate,
+                "mode": ref.batch_kind if ref.batch_kind in {"test", "production"} else "production",
+                "batch_date": ref.date or self.gateway.batch_date(ref.batch_path),
+            }
+            data = self.gateway.bridge("assemble", payload, timeout=300)
+            data.pop("_elapsed_ms", None)
+            if use_cache:
+                self.cache.put(key, data)
+            return data
 
     def unit(self, wid: str, unit_id: str, *, use_cache: bool = True) -> UnitWorkspace:
         ref = self.find_unit(wid, unit_id)
@@ -454,6 +531,7 @@ class WorkspaceService:
         return sorted(seen.values(), key=lambda h: h.term)
 
     def clear_cache(self) -> int:
+        self.gateway.close_workers()
         return self.cache.clear()
 
 

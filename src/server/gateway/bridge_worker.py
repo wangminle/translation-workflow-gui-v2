@@ -13,6 +13,7 @@
 """
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import re
@@ -20,6 +21,7 @@ import sys
 import traceback
 from contextlib import redirect_stdout
 from pathlib import Path
+from typing import Any
 
 MAX_PARAGRAPHS = 4000
 
@@ -43,7 +45,9 @@ def _setup_path(pipeline_root: str) -> Path:
     src = Path(pipeline_root) / "3-基础设施" / "src"
     if not src.exists():
         raise RuntimeError(f"流水线 src 不存在：{src}")
-    sys.path.insert(0, str(src))
+    text = str(src)
+    if text not in sys.path:
+        sys.path.insert(0, text)
     return src
 
 
@@ -80,6 +84,100 @@ def _modules():
     import sentence_alignment as sa  # noqa: F401
     import translate_pipeline as tp  # noqa: F401
     return book_config, pa, rp, sa, tp
+
+
+# 常驻进程首次导入书目配置时的 books/*.toml 指纹；变化后在进程内重载，
+# 否则 BOOKS 与 current() 缓存会一直停在首次导入的版本（R-05 写前检查会误判）。
+_BOOK_CONFIG_SIGNATURE: tuple | None = None
+
+
+def _file_signature(path: Path) -> tuple:
+    try:
+        stat = path.stat()
+    except OSError:
+        return (str(path), "missing")
+    return (str(path), stat.st_mtime_ns, stat.st_size)
+
+
+def _book_config_signature(books_dir: Path) -> tuple:
+    """书目主 TOML 与其 ``<slug>/`` 覆盖目录的 (mtime, size) 指纹。"""
+    signature: list[tuple] = []
+    try:
+        tomls = sorted(books_dir.glob("*.toml"))
+    except OSError:
+        return ()
+    for path in tomls:
+        signature.append(_file_signature(path))
+        extra_dir = books_dir / path.stem
+        if extra_dir.is_dir():
+            signature.extend(_file_signature(p) for p in sorted(extra_dir.glob("*.toml")))
+    return tuple(signature)
+
+
+def _refresh_book_config(pinned_book: str = "") -> None:
+    """书目配置变化后重载 book_config；失败保留旧配置，下次请求再试。
+
+    若常驻进程已绑定某本书（pinned_book），重载后若该书不存在或 book_config.reload()
+    把 TRANSLATION_BOOK 静默回落成了默认书，必须报错阻止跨书串台（R-01）。
+    """
+    global _BOOK_CONFIG_SIGNATURE
+    module = sys.modules.get("book_config")
+    if module is None:
+        return
+    books_dir = getattr(module, "BOOKS_DIR", None)
+    if books_dir is None:
+        return
+    signature = _book_config_signature(Path(books_dir))
+    if signature == _BOOK_CONFIG_SIGNATURE:
+        return
+    book_env = getattr(module, "BOOK_ENV", "TRANSLATION_BOOK")
+    prev_env = os.environ.get(book_env)
+    try:
+        reload_fn = getattr(module, "reload", None)
+        if callable(reload_fn):
+            reload_fn()
+        else:  # 旧版流水线没有 reload()：直接重载模块，至少刷新 BOOKS。
+            importlib.reload(module)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001
+        # 配置可能正写到一半或刚写坏（book_config 用 SystemExit 报配置错误）：
+        # 保留旧配置继续服务，下次请求再试，不让常驻桥接进程直接退出。
+        if prev_env is not None:
+            os.environ[book_env] = prev_env
+        print(f"[bridge] 书目配置重载失败：{exc}", file=sys.stderr)
+        return
+    _BOOK_CONFIG_SIGNATURE = _book_config_signature(Path(books_dir))
+    if pinned_book:
+        # book_config.reload() 在目标书目被删除/改名时会静默把环境变量改回 DEFAULT_BOOK；
+        # 必须立刻拦截，避免常驻进程后续悄悄返回别的书（R-01）。
+        lookup = getattr(module, "_lookup", None)
+        resolved = lookup(pinned_book) if callable(lookup) else getattr(module, "BOOKS", {}).get(pinned_book)
+        if resolved is None:
+            os.environ[book_env] = pinned_book
+            reset_cache = getattr(module, "reset_cache", None)
+            if callable(reset_cache):
+                reset_cache()
+            raise RuntimeError(f"书目配置变更后找不到当前书目：{pinned_book}")
+        if os.environ.get(book_env) != resolved.slug:
+            os.environ[book_env] = resolved.slug
+            set_book = getattr(module, "set_book", None)
+            if callable(set_book):
+                set_book(resolved.slug)
+
+
+def _book_config_files(book) -> list[str]:
+    """书目装配实际读取的 TOML：主配置与 ``<slug>/`` 覆盖目录。"""
+    getter = getattr(book, "toml_path", None)
+    if not callable(getter):
+        return []
+    try:
+        main = Path(getter())
+    except (OSError, TypeError, ValueError):
+        return []
+    files = [str(main)]
+    extra_dir = main.parent / main.stem
+    if extra_dir.is_dir():
+        files.extend(str(p) for p in sorted(extra_dir.glob("*.toml")))
+    return files
 
 
 def op_doctor(src: Path) -> dict:
@@ -122,6 +220,7 @@ def op_books(src: Path) -> dict:
     book_config, _, rp, _, tp = _modules()
     out = []
     for book in book_config.BOOKS.values():
+        config_files = _book_config_files(book)
         volumes: dict[str, list[str]] = {}
         try:
             text = book.source_md.read_text(encoding="utf-8")
@@ -143,6 +242,9 @@ def op_books(src: Path) -> dict:
             "structure_revision": int(book.ledger.structure_revision) if book.ledger else 0,
             "ledger_dir": str(book.canonical_ledger_dir()),
             "reference_pdf": _reference_pdf(src.parents[1], book),
+            # 装配缓存指纹用：书目 TOML 变化必须让旧装配结果失效。
+            "config": config_files[0] if config_files else "",
+            "config_files": config_files,
         })
     return {"books": out}
 
@@ -1423,7 +1525,115 @@ def op_text(req: dict) -> dict:
     return _fail(f"未知 text action: {action}")
 
 
+def _dispatch(req: dict, src: Path) -> Any:
+    op = req.get("op")
+    if op == "doctor":
+        return op_doctor(src)
+    if op == "books":
+        return op_books(src)
+    if op == "lease":
+        return op_lease(req)
+    if op == "validate_refresh":
+        return op_validate_refresh(req)
+    if op == "approval_status":
+        return op_approval_status(req)
+    if op == "locate_issues":
+        return op_locate_issues(req)
+    if op == "verify_docx":
+        return op_verify_docx(req)
+    if op == "delivery_commit":
+        return op_delivery_commit(req)
+    if op == "gap_fill":
+        return op_gap_fill(req)
+    if op == "align_suggest":
+        return op_align_suggest(req)
+    if op == "assemble":
+        return op_assemble(req)
+    if op == "glossary":
+        return op_glossary(req)
+    if op == "text":
+        return op_text(req)
+    return _fail(f"未知 op: {op}")
+
+
+def _context_key(req: dict) -> tuple[str, str, str, str, str]:
+    return (
+        str(req.get("pipeline_root") or ""),
+        str(req.get("book") or ""),
+        str(req.get("output_root") or ""),
+        str(req.get("mode") or ""),
+        str(req.get("batch_date") or ""),
+    )
+
+
+def _serve_loop() -> int:
+    """WBS 3.9 常驻只读桥接模式（一书/一输出根一进程，stdio JSON 行协议）。
+
+    协议输出独占原始 stdout；所有流水线业务代码的 print 一律重定向到 stderr，
+    不会污染 JSON 行协议。进程绑定首个请求的上下文键，拒绝跨书/跨输出根复用（R-01）。
+    """
+    global _BOOK_CONFIG_SIGNATURE
+    protocol_out = sys.stdout
+    pinned: tuple[str, str, str, str, str] | None = None
+    src: Path | None = None
+    for raw in sys.stdin:
+        if not raw.strip():
+            continue
+        try:
+            req = json.loads(raw)
+        except Exception as exc:  # noqa: BLE001
+            protocol_out.write(json.dumps(_fail(f"请求解析失败：{exc}"), ensure_ascii=False) + "\n")
+            protocol_out.flush()
+            continue
+        try:
+            key = _context_key(req)
+            if pinned is None:
+                src = _setup_path(req["pipeline_root"])
+                _set_env(req)
+                pinned = key
+            elif key != pinned:
+                protocol_out.write(json.dumps(
+                    _fail("常驻桥接进程上下文不匹配（禁止跨书/跨输出根复用）"),
+                    ensure_ascii=False,
+                ) + "\n")
+                protocol_out.flush()
+                continue
+            assert src is not None
+            op = req.get("op")
+            pinned_book = str(req.get("book") or "")
+            # 重载与首次指纹采集全部放在 redirect_stdout(sys.stderr) 内，
+            # 防止 book_config.reload() 意外打印污染 JSON 行协议；首次请求前先采集
+            # books/*.toml 快照，避免首次请求刚导入完又白跑一次 reload()。
+            with redirect_stdout(sys.stderr):
+                had_book_config = "book_config" in sys.modules
+                pre_sig = (
+                    _book_config_signature(src.parent / "books")
+                    if not had_book_config else None
+                )
+                if had_book_config:
+                    _refresh_book_config(pinned_book)
+                data = _dispatch(req, src)
+                if not had_book_config and "book_config" in sys.modules:
+                    module = sys.modules["book_config"]
+                    books_dir = getattr(module, "BOOKS_DIR", None)
+                    if books_dir is not None and Path(books_dir) == src.parent / "books":
+                        _BOOK_CONFIG_SIGNATURE = pre_sig
+                    elif books_dir is not None:
+                        _BOOK_CONFIG_SIGNATURE = _book_config_signature(Path(books_dir))
+            if isinstance(data, dict) and data.get("ok") is False and op != "verify_docx":
+                envelope = data
+            else:
+                envelope = {"ok": True, "data": data}
+        except Exception as exc:  # noqa: BLE001
+            envelope = _fail(str(exc), trace=traceback.format_exc())
+        protocol_out.write(json.dumps(envelope, ensure_ascii=False) + "\n")
+        protocol_out.flush()
+    return 0
+
+
 def main() -> int:
+    if "--serve" in sys.argv:
+        return _serve_loop()
     try:
         req = _read_request()
     except Exception as exc:  # noqa: BLE001
@@ -1432,36 +1642,9 @@ def main() -> int:
     try:
         src = _setup_path(req["pipeline_root"])
         _set_env(req)
+        op = req.get("op")
         with redirect_stdout(sys.stderr):
-            op = req.get("op")
-            if op == "doctor":
-                data = op_doctor(src)
-            elif op == "books":
-                data = op_books(src)
-            elif op == "lease":
-                data = op_lease(req)
-            elif op == "validate_refresh":
-                data = op_validate_refresh(req)
-            elif op == "approval_status":
-                data = op_approval_status(req)
-            elif op == "locate_issues":
-                data = op_locate_issues(req)
-            elif op == "verify_docx":
-                data = op_verify_docx(req)
-            elif op == "delivery_commit":
-                data = op_delivery_commit(req)
-            elif op == "gap_fill":
-                data = op_gap_fill(req)
-            elif op == "align_suggest":
-                data = op_align_suggest(req)
-            elif op == "assemble":
-                data = op_assemble(req)
-            elif op == "glossary":
-                data = op_glossary(req)
-            elif op == "text":
-                data = op_text(req)
-            else:
-                data = _fail(f"未知 op: {op}")
+            data = _dispatch(req, src)
         if isinstance(data, dict) and data.get("ok") is False and op != "verify_docx":
             print(json.dumps(data, ensure_ascii=False))
             return 1

@@ -24,10 +24,7 @@ class GateRunRequest(BaseModel):
 
 
 def _kind(service, wid: str, key: str) -> str:
-    for target in service.targets(wid).targets:
-        if target.key == key:
-            return target.kind
-    raise NotFound(f"发布目标不存在：{key}", code="RELEASE_TARGET_NOT_FOUND")
+    return service.target_kind(wid, key)
 
 
 @router.get("/workspaces/{wid}/release/targets", response_model=ReleaseTargets)

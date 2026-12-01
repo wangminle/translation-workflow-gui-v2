@@ -15,6 +15,7 @@ from .config import get_settings
 from .db import Repository, get_database
 from .domain.errors import WorkbenchError
 from .gateway.runner import get_gateway
+from .middleware import SafeGZipMiddleware
 from .routers import ai, attention, commit, editing, exchange, release, system, workspaces
 from . import __version__
 
@@ -52,17 +53,30 @@ async def lifespan(app: FastAPI):
     logger.info("引擎状态：available=%s version=%s readonly=%s reason=%s",
                 status.available, status.version, status.readonly, status.reason)
     try:
+        from .services.workspaces import get_workspace_service
+
+        removed = get_workspace_service().cache.purge()
+        if removed:
+            logger.info("已清理过期装配缓存 %s 份", removed)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("装配缓存清理失败：%s", exc)
+    try:
         from .services.jobs import get_job_service
 
         get_job_service().recover_on_startup()
     except Exception as exc:  # noqa: BLE001
         logger.warning("作业恢复失败：%s", exc)
     yield
+    try:
+        get_gateway().close_workers()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("关闭常驻桥接进程失败：%s", exc)
 
 
 def create_app() -> FastAPI:
     app = FastAPI(title="网页版中英对照翻译编辑工作台", version=__version__,
                   lifespan=lifespan)
+    app.add_middleware(SafeGZipMiddleware, minimum_size=1024)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://127.0.0.1:5173", "http://localhost:5173",
@@ -100,6 +114,16 @@ def create_app() -> FastAPI:
     app.include_router(ai.router, prefix=api)
     app.include_router(exchange.router, prefix=api)
     app.include_router(attention.router, prefix=api)
+
+    @app.get("/health", include_in_schema=False)
+    def health_probe() -> dict:
+        """容器/网关存活探针：必须返回 JSON，不能被 SPA 兜底页顶替。
+
+        LWA 会从源码发现 ``/health`` 并把它当作 API 能力证据；此前该路径落到
+        SPA 兜底返回 HTML，实例验证因此长期为 ``degraded``（可选探针未计入
+        API 证据）。这里只做轻量存活应答，完整就绪信息仍走 ``/api/v1/health``。
+        """
+        return {"status": "ok", "version": __version__}
 
     dist = Path(__file__).resolve().parents[1] / "web" / "dist"
     if dist.exists():

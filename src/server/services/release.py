@@ -213,13 +213,25 @@ class ReleaseService:
             raise NotFound(f"发布目标不存在：{key}", code="RELEASE_TARGET_NOT_FOUND")
         return batch, units
 
-    def targets(self, wid: str) -> ReleaseTargets:
-        batch = self._batch(wid)
+    @staticmethod
+    def _target_list(batch: BatchRef) -> list[ReleaseTarget]:
         volumes = list(dict.fromkeys(u.volume for u in batch.units if u.volume))
         out = [ReleaseTarget(key=v, label=v, kind="volume",
                              unit_count=sum(1 for u in batch.units if u.volume == v)) for v in volumes]
         out += [ReleaseTarget(key=u.unit, label=u.unit, kind="unit", unit_count=1)
                 for u in batch.units if not u.volume]
+        return out
+
+    def target_kind(self, wid: str, key: str) -> str:
+        batch = self._batch(wid)
+        for item in self._target_list(batch):
+            if item.key == key:
+                return item.kind
+        raise NotFound(f"发布目标不存在：{key}", code="RELEASE_TARGET_NOT_FOUND")
+
+    def targets(self, wid: str) -> ReleaseTargets:
+        batch = self._batch(wid)
+        out = self._target_list(batch)
         track = "legacy"
         if batch.units:
             try:
@@ -484,14 +496,27 @@ class ReleaseService:
                 return ref.unit_id, block_id
         return "", ""
 
+    @staticmethod
+    def _has_approval_file(batch: BatchRef, target_key: str) -> bool:
+        return (batch.path / target_key / "发布批准.json").is_file() or (batch.path / "发布批准.json").is_file()
+
     def status(self, wid: str, key: str | None = None, kind: str = "volume") -> ReleaseStatus:
         """门禁页与顶栏用：批准是否存在且仍有效；只做投影，不缓存成布尔值。"""
-        all_targets = [(t.key, t.kind) for t in self.targets(wid).targets]
+        batch = self._batch(wid)
+        all_targets = [(t.key, t.kind) for t in self._target_list(batch)]
         wanted = [(key, kind)] if key else all_targets
         summary: list[dict] = []
         approval: ApprovalStatus | None = None
         stale = False
         for target_key, target_kind in wanted:
+            # 顶栏全量轮询只关心「已有批准是否失效」：磁盘上根本没有 发布批准.json 且缓存里也没有
+            # 记录时，直接判定未批准，避免每次冷轮询为整书 5 个卷串行启动桥接子进程。
+            if not key and not self._has_approval_file(batch, target_key):
+                hit = self._status_cache.get((wid, target_key, target_kind))
+                if not hit or not hit[1].exists:
+                    summary.append({"key": target_key, "kind": target_kind, "exists": False,
+                                    "valid": False, "stale": False})
+                    continue
             try:
                 current = self.approval(wid, target_key, target_kind)
             except (NotFound, WorkbenchError):

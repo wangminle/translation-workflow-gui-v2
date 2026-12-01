@@ -13,7 +13,8 @@ allow_write = false
 # 生产写入闸门默认关闭；只读部署下不涉及写入，但显式保留以保证配置可审计。
 allow_production_write = false
 
-# LWA 只持久化 apps/<id>/data → /app/runtime/data；运行期数据全部落在这里。
+# LWA 只持久化 apps/<id>/data → /app/runtime/data；运行期数据（含装配缓存）全部落在这里。
+runtime_dir = "runtime/data"
 db_path = "runtime/data/workbench.db"
 exports_dir = "runtime/data/exports"
 backup_dir = "runtime/data/backups"

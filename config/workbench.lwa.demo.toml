@@ -10,6 +10,7 @@ allow_write = true
 # 演示模式只挂 6-测试和对比；生产写入闸门保持关闭（无生产路径可写）。
 allow_production_write = false
 
+runtime_dir = "runtime/data"
 db_path = "runtime/data/workbench.db"
 exports_dir = "runtime/data/exports"
 backup_dir = "runtime/data/backups"
