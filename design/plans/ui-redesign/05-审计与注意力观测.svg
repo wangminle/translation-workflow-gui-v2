@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1316" viewBox="0 0 1760 1316">
+<title>新版 UI · 审计与注意力观测</title>
+<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1E2330" flood-opacity="0.08"/></filter><filter id="sh2" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1E2330" flood-opacity="0.16"/></filter><filter id="sh3" x="-4%" y="-4%" width="108%" height="110%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1E2330" flood-opacity="0.18"/></filter><marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#4B5366"/></marker><marker id="arwp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#3647A6"/></marker></defs>
+<rect width="1760" height="1316" fill="#E9EAE5"/>
+<rect x="40" y="34" width="46" height="26" rx="13" fill="#3647A6" />
+<text x="63" y="52" font-size="13" fill="#FFFFFF" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">05</text>
+<text x="100" y="54" font-size="26" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">观测中心 · 审计日志 + 注意力体检</text>
+<text x="40" y="86" font-size="13.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">把「审计」与「注意力试点体检卡」合并为一个入口两个标签；审计页顶部给出 8 项注意力指标的达标摘要；详情面板并排常驻，不再遮罩整页</text>
+<rect x="40" y="110" width="1680" height="904" rx="14" fill="#F2F3EF" stroke="#CCD0C6" stroke-width="1" filter="url(#sh3)" />
+<clipPath id="c1"><rect x="40" y="110" width="1680" height="904" rx="14"/></clipPath><g clip-path="url(#c1)">
+<rect x="40" y="110" width="72" height="904" fill="#171C2E" />
+<rect x="56" y="124" width="40" height="40" rx="11" fill="#3647A6" />
+<text x="76" y="151" font-size="21" fill="#FFFFFF" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" font-weight="700" text-anchor="middle" xml:space="preserve">译</text>
+<rect x="68.6667" y="192.667" width="5.5" height="5.5" rx="1.2" fill="none" stroke="#AEB6CF" stroke-width="1.8" />
+<rect x="77.8333" y="192.667" width="5.5" height="5.5" rx="1.2" fill="none" stroke="#AEB6CF" stroke-width="1.8" />
+<rect x="68.6667" y="201.833" width="5.5" height="5.5" rx="1.2" fill="none" stroke="#AEB6CF" stroke-width="1.8" />
+<rect x="77.8333" y="201.833" width="5.5" height="5.5" rx="1.2" fill="none" stroke="#AEB6CF" stroke-width="1.8" />
+<text x="76" y="228" font-size="11.5" fill="#AEB6CF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">计划</text>
+<rect x="67.4444" y="260.667" width="7.33333" height="14.6667" rx="1.5" fill="none" stroke="#AEB6CF" stroke-width="1.8" />
+<rect x="77.2222" y="260.667" width="7.33333" height="14.6667" rx="1.5" fill="none" stroke="#AEB6CF" stroke-width="1.8" />
+<text x="76" y="296" font-size="11.5" fill="#AEB6CF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">工作区</text>
+<path d="M76 327.444 L83.3333 330.5 V336 C83.3333 340.278 79.6667 343.333 76 344.922 C72.3333 343.333 68.6667 340.278 68.6667 336 V330.5 Z M72.5778 336.244 L75.0222 338.689 L79.6667 333.8" fill="none" stroke="#AEB6CF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="76" y="364" font-size="11.5" fill="#AEB6CF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">发布</text>
+<rect x="48" y="384" width="56" height="58" rx="10" fill="#2A3354" />
+<rect x="40" y="398" width="3" height="28" rx="1.5" fill="#8EA0FF" />
+<path d="M67.4444 404 H71.7222 L74.1667 397.889 L77.8333 410.111 L80.2778 404 H84.5556" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="76" y="432" font-size="11.5" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" text-anchor="middle" xml:space="preserve">观测</text>
+<circle cx="76" cy="936" r="7.22222" fill="none" stroke="#AEB6CF" stroke-width="1.7" />
+<path d="M68.7778 936 H83.2222 M76 928.778 C72.1111 932.667 72.1111 939.333 76 943.222 C79.8889 939.333 79.8889 932.667 76 928.778" fill="none" stroke="#AEB6CF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="76" y="962" font-size="10.5" fill="#AEB6CF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">中/EN</text>
+<circle cx="76" cy="990" r="13" fill="#4B5A9E" />
+<text x="76" y="994.68" font-size="12.35" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" text-anchor="middle" xml:space="preserve">林</text>
+<rect x="112" y="110" width="1608" height="56" fill="#FFFFFF" />
+<line x1="112" y1="166" x2="1720" y2="166" stroke="#E2E4DD" stroke-width="1"/>
+<text x="132" y="144" font-size="13" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">观测中心</text>
+<path d="M193.167 135.639 L196.528 139 L193.167 142.361" fill="none" stroke="#656D82" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="208" y="144" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">审计日志</text>
+<rect x="1597.87" y="127" width="106.13" height="22" rx="11" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<circle cx="1609.87" cy="138" r="3.2" fill="#23704F" />
+<text x="1618.87" y="142.025" font-size="11.5" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">审计链 ✓ 完整</text>
+<rect x="1375.87" y="122" width="214" height="32" rx="8" fill="#F7F8F5" stroke="#E2E4DD" stroke-width="1" />
+<circle cx="1392.98" cy="137.111" r="4.26667" fill="none" stroke="#656D82" stroke-width="1.7" />
+<path d="M1396.18 140.311 L1399.65 143.778" fill="none" stroke="#656D82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1409.87" y="143" font-size="12.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">搜索 / 跳转 / 命令</text>
+<rect x="1543.87" y="128" width="30.04" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1543.87" y="145" width="30.04" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1558.89" y="142" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">⌘K</text>
+<rect x="112" y="984" width="1608" height="30" fill="#F7F8F5" />
+<line x1="112" y1="984" x2="1720" y2="984" stroke="#E2E4DD" stroke-width="1"/>
+<text x="128" y="1003.5" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">审计与指标只写本机 SQLite 与 runtime/logs，零外传</text>
+<line x1="414.62" y1="992" x2="414.62" y2="1006" stroke="#CCD0C6" stroke-width="1"/>
+<text x="426.62" y="1003.5" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">仅追加 · 哈希链防篡改</text>
+<line x1="560.52" y1="992" x2="560.52" y2="1006" stroke="#CCD0C6" stroke-width="1"/>
+<text x="572.52" y="1003.5" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">保留 365 天</text>
+</g>
+<rect x="112" y="166" width="1608" height="818" fill="#F2F3EF" />
+<rect x="140" y="186" width="136.01" height="38" rx="10" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" filter="url(#sh)" />
+<text x="158" y="210" font-size="14" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">审计日志</text>
+<text x="224.8" y="210" font-size="11.5" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">1,284</text>
+<text x="300.01" y="210" font-size="14" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">注意力体检卡</text>
+<text x="392.01" y="210" font-size="11.5" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">8 项</text>
+<rect x="1558" y="188" width="134" height="34" rx="7" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<path d="M1576.5 206.125 L1578.75 203.875 M1576.88 202.375 L1578 201.25 A1.8 1.8 0 0 1 1580.62 203.875 L1579.5 205 M1578.38 207.625 L1577.25 208.75 A1.8 1.8 0 0 1 1574.62 206.125 L1575.75 205" fill="none" stroke="#1E2330" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1590.5" y="209.5" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">重新校验哈希链</text>
+<text x="1536" y="210" font-size="12" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">上次校验 19:50 · 无断点</text>
+<rect x="140" y="242" width="259.6" height="104" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="140" y="256" width="4" height="76" rx="2" fill="#23704F" />
+<text x="158" y="270" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">正文区占比</text>
+<text x="158" y="310" font-size="26" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">62.7%</text>
+<rect x="247.532" y="288" width="52.86" height="20" rx="10" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<text x="256.532" y="301.675" font-size="10.5" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">✓ 达标</text>
+<text x="158" y="334" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">目标 ≥ 60%</text>
+<path d="M315.6 328.0 L326.6 322.0 L337.6 316.1 L348.6 310.1 L359.6 304.2 L370.6 301.2 L381.6 300.0" fill="none" stroke="#23704F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="381.6" cy="300" r="3" fill="#23704F" />
+<rect x="413.6" y="242" width="259.6" height="104" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="413.6" y="256" width="4" height="76" rx="2" fill="#23704F" />
+<text x="431.6" y="270" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">单段确认击键数</text>
+<text x="431.6" y="310" font-size="26" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">2.0</text>
+<rect x="482.366" y="288" width="52.86" height="20" rx="10" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<text x="491.366" y="301.675" font-size="10.5" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">✓ 达标</text>
+<text x="431.6" y="334" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">目标 ≤ 3</text>
+<path d="M589.2 300.0 L600.2 304.7 L611.2 314.0 L622.2 318.7 L633.2 323.3 L644.2 325.7 L655.2 328.0" fill="none" stroke="#23704F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="655.2" cy="328" r="3" fill="#23704F" />
+<rect x="687.2" y="242" width="259.6" height="104" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="687.2" y="256" width="4" height="76" rx="2" fill="#23704F" />
+<text x="705.2" y="270" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">非预期滚动位移</text>
+<text x="705.2" y="310" font-size="26" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">0</text>
+<rect x="732.488" y="288" width="52.86" height="20" rx="10" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<text x="741.488" y="301.675" font-size="10.5" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">✓ 达标</text>
+<text x="705.2" y="334" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">目标 = 0</text>
+<path d="M862.8 300.0 L873.8 307.0 L884.8 314.0 L895.8 321.0 L906.8 328.0 L917.8 328.0 L928.8 328.0" fill="none" stroke="#23704F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="928.8" cy="328" r="3" fill="#23704F" />
+<rect x="960.8" y="242" width="259.6" height="104" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="960.8" y="256" width="4" height="76" rx="2" fill="#23704F" />
+<text x="978.8" y="270" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">无解释状态失效</text>
+<text x="978.8" y="310" font-size="26" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">0</text>
+<rect x="1006.09" y="288" width="52.86" height="20" rx="10" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<text x="1015.09" y="301.675" font-size="10.5" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">✓ 达标</text>
+<text x="978.8" y="334" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">目标 = 0</text>
+<path d="M1136.4 300.0 L1147.4 300.0 L1158.4 328.0 L1169.4 328.0 L1180.4 328.0 L1191.4 328.0 L1202.4 328.0" fill="none" stroke="#23704F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1202.4" cy="328" r="3" fill="#23704F" />
+<rect x="1234.4" y="242" width="259.6" height="104" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="1234.4" y="256" width="4" height="76" rx="2" fill="#9A5F0C" />
+<text x="1252.4" y="270" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">非冲突模态打断</text>
+<text x="1252.4" y="310" font-size="26" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">1</text>
+<rect x="1279.69" y="288" width="55.8" height="20" rx="10" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1" />
+<text x="1288.69" y="301.675" font-size="10.5" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">! 未达标</text>
+<text x="1252.4" y="334" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">目标 = 0</text>
+<path d="M1410.0 300.0 L1421.0 307.0 L1432.0 314.0 L1443.0 321.0 L1454.0 321.0 L1465.0 328.0 L1476.0 328.0" fill="none" stroke="#9A5F0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1476" cy="328" r="3" fill="#9A5F0C" />
+<rect x="1508" y="242" width="184" height="104" rx="14" fill="#E9ECFA" stroke="#C6CEF0" stroke-width="1" />
+<text x="1524" y="270" font-size="12.5" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">近 7 天 · 全部 8 项</text>
+<text x="1524" y="292" font-size="12" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">7 达标 · 1 未达标</text>
+<text x="1524" y="312" font-size="10.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">续接 1 · 吞吐 38/h · 驳回 8%</text>
+<text x="1524" y="333" font-size="12" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">完整体检卡 →</text>
+<rect x="140" y="366" width="92.19" height="32" rx="16" fill="#3647A6" />
+<text x="156" y="387" font-size="12.5" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">全部</text>
+<text x="188.25" y="387" font-size="11" fill="#DDE2FF" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">1,284</text>
+<rect x="240.19" y="366" width="81.48" height="32" rx="16" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="254.19" cy="382" r="4" fill="#23704F" />
+<text x="266.19" y="387" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">确认</text>
+<text x="297.19" y="387" font-size="11" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">612</text>
+<rect x="329.67" y="366" width="106.48" height="32" rx="16" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="343.67" cy="382" r="4" fill="#6B42C9" />
+<text x="355.67" y="387" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">采纳意见</text>
+<text x="411.67" y="387" font-size="11" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">318</text>
+<rect x="444.15" y="366" width="81.48" height="32" rx="16" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="458.15" cy="382" r="4" fill="#3647A6" />
+<text x="470.15" y="387" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">编辑</text>
+<text x="501.15" y="387" font-size="11" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">201</text>
+<rect x="533.63" y="366" width="91.82" height="32" rx="16" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="547.63" cy="382" r="4" fill="#9A5F0C" />
+<text x="559.63" y="387" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">落稿 ★</text>
+<text x="607.13" y="387" font-size="11" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">12</text>
+<rect x="633.45" y="366" width="85.66" height="32" rx="16" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="647.45" cy="382" r="4" fill="#9A5F0C" />
+<text x="659.45" y="387" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">签收 ★</text>
+<text x="706.95" y="387" font-size="11" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">6</text>
+<rect x="727.11" y="366" width="110.66" height="32" rx="16" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="741.11" cy="382" r="4" fill="#0A7074" />
+<text x="753.11" y="387" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">导入导出 ★</text>
+<text x="825.61" y="387" font-size="11" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">9</text>
+<rect x="845.77" y="366" width="81.48" height="32" rx="16" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="859.77" cy="382" r="4" fill="#5F6B7E" />
+<text x="871.77" y="387" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">系统</text>
+<text x="902.77" y="387" font-size="11" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">126</text>
+<rect x="140" y="410" width="330" height="34" rx="9" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="159.167" cy="426.167" r="4" fill="none" stroke="#656D82" stroke-width="1.7" />
+<path d="M162.167 429.167 L165.417 432.417" fill="none" stroke="#656D82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="178" y="432" font-size="12.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">搜索动作 / 操作者 / 单元 / 作业…</text>
+<rect x="482" y="410" width="190" height="34" rx="9" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="496" y="432" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">批次：全部</text>
+<path d="M652.028 425.194 L656 429.167 L659.972 425.194" fill="none" stroke="#656D82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="684" y="410" width="240" height="34" rx="9" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="702" cy="427" r="5.05556" fill="none" stroke="#656D82" stroke-width="1.7" />
+<path d="M702 424.278 V427 L703.944 428.167" fill="none" stroke="#656D82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="720" y="432" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">今天 00:00 – 现在</text>
+<rect x="936" y="410" width="96.5" height="34" rx="7" fill="none" />
+<circle cx="955.625" cy="427" r="2.4" fill="none" stroke="#4B5366" stroke-width="1.7" />
+<path d="M955.625 421.9 V423.4 M955.625 430.6 V432.1 M950.525 427 H952.025 M959.225 427 H960.725 M952.025 423.4 L953.075 424.45 M958.175 429.55 L959.225 430.6 M959.225 423.4 L958.175 424.45 M953.075 429.55 L952.025 430.6" fill="none" stroke="#4B5366" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="968.5" y="431.5" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">更多筛选</text>
+<text x="1320" y="432" font-size="12" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">共 1,284 条 · 已显示 9 条</text>
+<rect x="140" y="456" width="1180" height="460" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="141" y="457" width="1178" height="38" rx="13" fill="#F7F8F5" />
+<text x="164" y="480" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">时间</text>
+<text x="276" y="480" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">操作者</text>
+<text x="358" y="480" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">类别</text>
+<text x="478" y="480" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">动作</text>
+<text x="640" y="480" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">摘要</text>
+<text x="1100" y="480" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">目标</text>
+<text x="1230" y="480" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">结果</text>
+<text x="164" y="522" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:52:08</text>
+<text x="276" y="522" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">林编辑</text>
+<rect x="354" y="505" width="52" height="24" rx="12" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<circle cx="366" cy="517" r="3.2" fill="#23704F" />
+<text x="375" y="520.85" font-size="11" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">确认</text>
+<text x="478" y="522" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">block.confirm</text>
+<text x="640" y="522" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">确认 §2 · 单段确认</text>
+<text x="1100" y="522" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">U03-P0002</text>
+<path d="M1233.42 517.417 L1236.75 520.75 L1242.58 513.667" fill="none" stroke="#23704F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="156" y1="540" x2="1304" y2="540" stroke="#E2E4DD" stroke-width="1"/>
+<text x="164" y="568" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:50:41</text>
+<text x="276" y="568" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">系统</text>
+<rect x="354" y="551" width="52" height="24" rx="12" fill="#ECEFF3" stroke="#CDD3DC" stroke-width="1" />
+<circle cx="366" cy="563" r="3.2" fill="#5F6B7E" />
+<text x="375" y="566.85" font-size="11" fill="#5F6B7E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">系统</text>
+<text x="478" y="568" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">audit.verify</text>
+<text x="640" y="568" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">审计链校验通过 · 1,284 条</text>
+<text x="1100" y="568" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">—</text>
+<path d="M1233.42 563.417 L1236.75 566.75 L1242.58 559.667" fill="none" stroke="#23704F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="156" y1="586" x2="1304" y2="586" stroke="#E2E4DD" stroke-width="1"/>
+<text x="164" y="614" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:48:12</text>
+<text x="276" y="614" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">林编辑</text>
+<rect x="354" y="597" width="66.52" height="24" rx="12" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1" />
+<circle cx="366" cy="609" r="3.2" fill="#9A5F0C" />
+<text x="375" y="612.85" font-size="11" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">签收 ★</text>
+<text x="478" y="614" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">release.gate</text>
+<text x="640" y="614" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">运行门禁检查 · 通过 18 / 警告 3</text>
+<text x="1100" y="614" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">w-01f3</text>
+<path d="M1238 603.833 L1243.83 614 H1232.17 Z M1238 607.75 V610.5 M1238 612.167 V612.333" fill="none" stroke="#9A5F0C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="156" y1="632" x2="1304" y2="632" stroke="#E2E4DD" stroke-width="1"/>
+<text x="164" y="660" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:46:03</text>
+<text x="276" y="660" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">林编辑</text>
+<rect x="354" y="643" width="74" height="24" rx="12" fill="#F0EAFC" stroke="#D4C6F2" stroke-width="1" />
+<circle cx="366" cy="655" r="3.2" fill="#6B42C9" />
+<text x="375" y="658.85" font-size="11" fill="#6B42C9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">采纳意见</text>
+<text x="478" y="660" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">opinion.accept</text>
+<text x="640" y="660" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">采纳意见 ① · 2.1.1 第一人称</text>
+<text x="1100" y="660" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">U03-P0003</text>
+<path d="M1233.42 655.417 L1236.75 658.75 L1242.58 651.667" fill="none" stroke="#23704F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="156" y1="678" x2="1304" y2="678" stroke="#E2E4DD" stroke-width="1"/>
+<text x="164" y="706" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:40:27</text>
+<text x="276" y="706" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">林编辑</text>
+<rect x="354" y="689" width="52" height="24" rx="12" fill="#E9ECFA" stroke="#C6CEF0" stroke-width="1" />
+<circle cx="366" cy="701" r="3.2" fill="#3647A6" />
+<text x="375" y="704.85" font-size="11" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">编辑</text>
+<text x="478" y="706" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">block.save</text>
+<text x="640" y="706" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">保存草稿 · 英文 r8</text>
+<text x="1100" y="706" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">U03-P0003</text>
+<path d="M1233.42 701.417 L1236.75 704.75 L1242.58 697.667" fill="none" stroke="#23704F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="156" y1="724" x2="1304" y2="724" stroke="#E2E4DD" stroke-width="1"/>
+<text x="164" y="752" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:33:55</text>
+<text x="276" y="752" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">林编辑</text>
+<rect x="354" y="735" width="88.52" height="24" rx="12" fill="#DFF3F2" stroke="#AEDBDA" stroke-width="1" />
+<circle cx="366" cy="747" r="3.2" fill="#0A7074" />
+<text x="375" y="750.85" font-size="11" fill="#0A7074" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">导入导出 ★</text>
+<text x="478" y="752" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">exchange.import</text>
+<text x="640" y="752" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">导入外部校对 Word · 4 条提案</text>
+<text x="1100" y="752" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">w-01f3</text>
+<path d="M1233.42 747.417 L1236.75 750.75 L1242.58 743.667" fill="none" stroke="#23704F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="156" y1="770" x2="1304" y2="770" stroke="#E2E4DD" stroke-width="1"/>
+<rect x="141" y="771" width="1178" height="45" fill="#E9ECFA" />
+<rect x="141" y="778" width="3" height="30" rx="1.5" fill="#3647A6" />
+<text x="164" y="798" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:21:09</text>
+<text x="276" y="798" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">林编辑</text>
+<rect x="354" y="781" width="66.52" height="24" rx="12" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1" />
+<circle cx="366" cy="793" r="3.2" fill="#9A5F0C" />
+<text x="375" y="796.85" font-size="11" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">落稿 ★</text>
+<text x="478" y="798" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">commit.run</text>
+<text x="640" y="798" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">核定落稿 U02 · 3 块改写</text>
+<text x="1100" y="798" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">U02</text>
+<path d="M1233.42 793.417 L1236.75 796.75 L1242.58 789.667" fill="none" stroke="#23704F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="156" y1="816" x2="1304" y2="816" stroke="#E2E4DD" stroke-width="1"/>
+<text x="164" y="844" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:20:41</text>
+<text x="276" y="844" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">系统</text>
+<rect x="354" y="827" width="66.52" height="24" rx="12" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1" />
+<circle cx="366" cy="839" r="3.2" fill="#9A5F0C" />
+<text x="375" y="842.85" font-size="11" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">落稿 ★</text>
+<text x="478" y="844" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">backup.step4</text>
+<text x="640" y="844" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">落稿前备份 Step4 与证书</text>
+<text x="1100" y="844" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">U02</text>
+<path d="M1233.42 839.417 L1236.75 842.75 L1242.58 835.667" fill="none" stroke="#23704F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="156" y1="862" x2="1304" y2="862" stroke="#E2E4DD" stroke-width="1"/>
+<text x="164" y="890" font-size="12.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">18:58:02</text>
+<text x="276" y="890" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">林编辑</text>
+<rect x="354" y="873" width="66.52" height="24" rx="12" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1" />
+<circle cx="366" cy="885" r="3.2" fill="#9A5F0C" />
+<text x="375" y="888.85" font-size="11" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">签收 ★</text>
+<text x="478" y="890" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">release.approve</text>
+<text x="640" y="890" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">批准签收（已因 delivery.md 变化失效）</text>
+<text x="1100" y="890" font-size="12" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">w-01f3</text>
+<path d="M1238 879.833 L1243.83 890 H1232.17 Z M1238 883.75 V886.5 M1238 888.167 V888.333" fill="none" stroke="#9A5F0C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1344" y="366" width="348" height="550" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh2)" />
+<text x="1364" y="400" font-size="15" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">事件上下文</text>
+<text x="1448" y="400" font-size="12.5" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">#1281</text>
+<path d="M1660.11 390.111 L1667.89 397.889 M1667.89 390.111 L1660.11 397.889" fill="none" stroke="#656D82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1364" y="422" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">前后各 5 条 · 点击切换，无遮罩</text>
+<text x="1368" y="455" font-size="11.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:33</text>
+<text x="1424" y="455" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">exchange.import</text>
+<rect x="1356" y="468" width="324" height="28" rx="8" fill="#E9ECFA" />
+<text x="1368" y="487" font-size="11.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:21</text>
+<text x="1424" y="487" font-size="12" fill="#1E2330" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" xml:space="preserve">commit.run</text>
+<text x="1368" y="519" font-size="11.5" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">19:20</text>
+<text x="1424" y="519" font-size="12" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">backup.step4</text>
+<text x="1364" y="558" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">详情</text>
+<rect x="1360" y="568" width="316" height="188" rx="10" fill="#F7F8F5" stroke="#E2E4DD" stroke-width="1" />
+<text x="1372" y="590" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">{</text>
+<text x="1372" y="609" font-size="11" fill="#0A7074" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">action</text>
+<text x="1488" y="609" font-size="11" fill="#6B42C9" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">"commit.run"</text>
+<text x="1372" y="628" font-size="11" fill="#0A7074" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">workspace</text>
+<text x="1488" y="628" font-size="11" fill="#6B42C9" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">"w-01f3"</text>
+<text x="1372" y="647" font-size="11" fill="#0A7074" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">unit</text>
+<text x="1488" y="647" font-size="11" fill="#6B42C9" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">"U02"</text>
+<text x="1372" y="666" font-size="11" fill="#0A7074" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">job</text>
+<text x="1488" y="666" font-size="11" fill="#6B42C9" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">"job-7f3a"</text>
+<text x="1372" y="685" font-size="11" fill="#0A7074" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">changed</text>
+<text x="1488" y="685" font-size="11" fill="#3647A6" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">["P0003","P0004","P0006"]</text>
+<text x="1372" y="704" font-size="11" fill="#0A7074" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">cert_sha256</text>
+<text x="1488" y="704" font-size="11" fill="#6B42C9" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">"3fa2c1e9…"</text>
+<text x="1372" y="723" font-size="11" fill="#0A7074" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">result</text>
+<text x="1488" y="723" font-size="11" fill="#6B42C9" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">"ok"</text>
+<text x="1372" y="742" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+<path d="M1372.67 781.333 L1375.33 778.667 M1373.11 776.889 L1374.44 775.556 A2.13333 2.13333 0 0 1 1377.56 778.667 L1376.22 780 M1374.89 783.111 L1373.56 784.444 A2.13333 2.13333 0 0 1 1370.44 781.333 L1371.78 780" fill="none" stroke="#23704F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1392" y="784" font-size="12.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">哈希链</text>
+<text x="1392" y="804" font-size="11" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">prev  8c1e…a40f  →  this  3b97…d2e1</text>
+<rect x="1614" y="770" width="52" height="22" rx="11" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<circle cx="1626" cy="781" r="3.2" fill="#23704F" />
+<text x="1635" y="784.85" font-size="11" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">有效</text>
+<rect x="1364" y="822" width="85.84" height="32" rx="7" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="1378" y="842.32" font-size="12" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">复制 JSON</text>
+<rect x="1556.16" y="822" width="115.84" height="32" rx="7" fill="none" />
+<text x="1570.16" y="842.32" font-size="12" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">跳转到该单元 →</text>
+<circle cx="126" cy="206" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="126" y="210.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">1</text>
+<circle cx="126" cy="294" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="126" y="298.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">2</text>
+<circle cx="126" cy="382" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="126" y="386.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">3</text>
+<circle cx="126" cy="609" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="126" y="613.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">4</text>
+<circle cx="1330" cy="400" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="1330" y="404.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<circle cx="1364" cy="205" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="1364" y="209.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">6</text>
+<text x="40" y="1074" font-size="17" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">设计说明</text>
+<line x1="40" y1="1086" x2="1720" y2="1086" stroke="#CCD0C6" stroke-width="1"/>
+<circle cx="51" cy="1116" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="51" y="1120.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">1</text>
+<text x="70" y="1121" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">一个入口，两个标签</text>
+<text x="70" y="1144" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">审计日志与注意力体检卡合并为「观测中心」；旧版顶栏里并列的「审计」「注意力」两个</text>
+<text x="70" y="1163" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">文字入口收进左侧「观测」。</text>
+<circle cx="621.667" cy="1116" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="621.667" y="1120.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">2</text>
+<text x="640.667" y="1121" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">指标先给结论</text>
+<text x="640.667" y="1144" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">审计页顶部展示 5 张注意力 KPI 卡：数值 + 达标徽章（形状 + 颜色）+ 7 日迷你趋势；右侧</text>
+<text x="640.667" y="1163" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">卡片引导到完整的 8 项体检卡。</text>
+<circle cx="1192.33" cy="1116" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="1192.33" y="1120.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">3</text>
+<text x="1211.33" y="1121" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">筛选从 8 个输入框收敛为 3 层</text>
+<text x="1211.33" y="1144" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">第一层类别芯片（带计数，高敏感类别带 ★）；第二层搜索 + 批次 + 时间范围；其余（单元</text>
+<text x="1211.33" y="1163" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">/ 段 / 作业 / 起止时间）收进「更多筛选」。</text>
+<circle cx="51" cy="1204" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="51" y="1208.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">4</text>
+<text x="70" y="1209" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">表格行高 46、等宽编号</text>
+<text x="70" y="1232" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">时间与动作用等宽字体便于比对；类别用色点芯片；选中行靛墨浅底 + 左条；结果只用 ✓ /</text>
+<text x="70" y="1251" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">⚠ 图标，避免文字噪声。</text>
+<circle cx="621.667" cy="1204" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="621.667" y="1208.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<text x="640.667" y="1209" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">详情面板与表格并排</text>
+<text x="640.667" y="1232" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">替换旧版全屏半透明遮罩 + 抽屉：右侧并排的「事件上下文」面板，前后事件点击即换，不</text>
+<text x="640.667" y="1251" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">打断浏览；含 JSON 语法着色与哈希链校验结果。</text>
+<circle cx="1192.33" cy="1204" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="1192.33" y="1208.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">6</text>
+<text x="1211.33" y="1209" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">完整性始终可见</text>
+<text x="1211.33" y="1232" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">顶栏「审计链 ✓ 完整」常驻；点击「重新校验哈希链」后在按钮旁回显校验时间与断点（若</text>
+<text x="1211.33" y="1251" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">有则整条链变红并指向首个断点）。</text>
+</svg>

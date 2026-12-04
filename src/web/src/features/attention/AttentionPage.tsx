@@ -46,7 +46,7 @@ export function AttentionPage() {
   return (
     <div className="mx-auto max-w-[1180px] p-4">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Activity size={16} className="text-[#8a6a35]" />
+        <Activity size={16} className="text-[var(--primary-bg)]" />
         <h1 className="serif text-[18px] font-semibold">{t4("attention.title")}</h1>
         {disabled ? <Badge tone="amber">{t4("attention.disabled")}</Badge> : <Badge tone="green">local</Badge>}
         <div className="ml-auto flex items-center gap-1">
@@ -62,10 +62,10 @@ export function AttentionPage() {
         </div>
       </div>
 
-      <p className="mb-3 text-[11px] text-[#6b5a3c]">{t4("attention.hint")}</p>
+      <p className="mb-3 text-[11px] text-[var(--text-secondary)]">{t4("attention.hint")}</p>
 
       {query.isLoading ? <Spinner /> : query.isError ? (
-        <div className="flex items-center gap-2 text-[12px] text-[var(--red)]">
+        <div className="flex items-center gap-2 text-[12px] text-[var(--danger-text)]">
           <ShieldAlert size={14} /> {(query.error as Error).message}
         </div>
       ) : rows.length === 0 ? (
@@ -73,7 +73,7 @@ export function AttentionPage() {
       ) : (
         <div className="card overflow-hidden">
           <table className="w-full text-[11px]">
-            <thead className="bg-[#f7f0df] text-left text-[10px] uppercase tracking-wide text-[#8a7b62]">
+            <thead className="bg-[var(--surface-muted)] text-left text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
               <tr>
                 <th className="px-3 py-2">{t4("attention.metric")}</th>
                 <th className="px-3 py-2 text-right">{t4("attention.value")}</th>
@@ -85,15 +85,15 @@ export function AttentionPage() {
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.metric} className="border-t border-[#eee4cf]">
+                <tr key={row.metric} className="border-t border-[var(--line-subtle)]">
                   <td className="px-3 py-2">
-                    <div className="font-medium text-[#3c352a]">{metricLabel(row, t4)}</div>
-                    <div className="font-mono text-[9px] text-[#8a7b62]">{row.metric}</div>
+                    <div className="font-medium text-[var(--text)]">{metricLabel(row, t4)}</div>
+                    <div className="font-mono text-[9px] text-[var(--text-muted)]">{row.metric}</div>
                   </td>
                   <td className="px-3 py-2 text-right">
                     <Badge tone={tone(row)}>{fmt(row.value, row.unit)}</Badge>
                   </td>
-                  <td className="px-3 py-2 text-[#6b5a3c]">{row.target || "—"}</td>
+                  <td className="px-3 py-2 text-[var(--text-secondary)]">{row.target || "—"}</td>
                   <td className="px-3 py-2 text-right">{row.n}</td>
                   <td className="px-3 py-2 text-right">{fmt(row.n ? row.avg : null)}</td>
                   <td className="px-3 py-2 text-right">{fmt(row.n ? row.peak : null)}</td>
@@ -104,7 +104,7 @@ export function AttentionPage() {
         </div>
       )}
 
-      <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-[#8a7b62]">
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-[var(--text-muted)]">
         {(rows.filter((row) => row.source === "derived")).length ? (
           <Badge tone="plain">{t4("attention.derived")}：{rows
             .filter((row) => row.source === "derived").map((row) => metricLabel(row, t4)).join("、")}</Badge>

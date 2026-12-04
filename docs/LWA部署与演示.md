@@ -1,7 +1,7 @@
 # LWA 部署与演示
 
 - 日期：2026-12-01
-- 应用版本：`0.2.0`（2026-12-01 重新部署第四轮评审 BUG-127～135 修复；历史实例记录见第 6 节，以 `/api/v1/health` 返回为准）
+- 应用版本：`0.2.1`（2026-12-03 重新部署双皮肤 UI、语言/主题开关与页面版本号；历史实例记录见第 6 节，以 `/api/v1/health` 返回为准）
 - 当前部署：**仅保留可写演示实例 `m5`**（生产只读实例 `lwa-source` 已按指示移除）
   - 实例：`m5`（LWA 显示名“翻译工作台（M5 可写演示）”）
   - 别名 / 地址：`https://<LAN-IP>:8443/translation-workbench-demo/`
@@ -205,3 +205,16 @@ lwa access review m5
 - **部署日志里的 A.R01**：`未确认应用消费 DATABASE_URL，跳过自动注入` 是 LWA 对
   SQLite 实例的保护性提示——本项目用 `runtime/data/workbench.db`，不读取
   `DATABASE_URL`，平台按设计不注入，不影响运行；不应为了消掉这行而伪造消费信号。
+
+### 6.9 0.2.1 双皮肤与页面版本号（2026-12-03 16:23，实例 `m5`）
+
+- 版本号统一升到 `0.2.1`：`src/server/__init__.py`、`pyproject.toml`、
+  `src/web/package.json`、`src/web/package-lock.json`。
+- 顶栏在引擎徽标左侧显示应用版本 `v0.2.1`，数据取自 `/api/v1/health` 的
+  `version` 字段，不写死在前端；引擎徽标继续表示流水线版本 `V0.3.2`，两者不再混淆。
+- 重新部署后 `/api/v1/health` 返回 `status=ok`、`version=0.2.1`、引擎 `V0.3.2`
+  可写、`db.ok=true`；`verificationSummary=passed`，启动状态 `RUNNING`。
+- Chrome 实测顶栏显示 `v0.2.1`；语言双段开关（中文高亮，切换后 English 高亮）与
+  太阳/月亮主题图标在两套皮肤下均正常；560px 窄屏顶栏不横向溢出。
+- 部署的 `App.tsx`、`i18n.ts`、`theme.css`、`package.json` 与工作区 SHA-256
+  逐文件一致；容器日志无 traceback。

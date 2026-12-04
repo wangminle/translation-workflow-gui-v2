@@ -37,7 +37,7 @@ const markField = StateField.define<DecorationSet>({
 const editorTheme = EditorView.theme({
   "&": { minHeight: "72px" },
   ".cm-scroller": { overflow: "visible" },
-  ".cm-content": { caretColor: "#2c261e" },
+  ".cm-content": { caretColor: "var(--caret)" },
   "&.cm-focused": { outline: "none" },
 });
 

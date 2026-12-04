@@ -1,0 +1,336 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1744" viewBox="0 0 1760 1744">
+<title>新版 UI · 关键交互状态与流转</title>
+<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1E2330" flood-opacity="0.08"/></filter><filter id="sh2" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1E2330" flood-opacity="0.16"/></filter><filter id="sh3" x="-4%" y="-4%" width="108%" height="110%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1E2330" flood-opacity="0.18"/></filter><marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#4B5366"/></marker><marker id="arwp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#3647A6"/></marker></defs>
+<rect width="1760" height="1744" fill="#E9EAE5"/>
+<rect x="40" y="34" width="46" height="26" rx="13" fill="#3647A6" />
+<text x="63" y="52" font-size="13" fill="#FFFFFF" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">06</text>
+<text x="100" y="54" font-size="26" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">关键交互状态与流转</text>
+<text x="40" y="86" font-size="13.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">页面流转、段落状态机、键盘流、反馈分层、专注夜读、命令面板与保存冲突态——把「怎么动」讲清楚</text>
+<rect x="40" y="110" width="1680" height="250" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="60" y="128" width="26" height="22" rx="7" fill="#E9ECFA" />
+<text x="73" y="144" font-size="12" fill="#3647A6" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">A</text>
+<text x="96" y="146" font-size="15" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">页面流转</text>
+<text x="1700" y="146" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">任何页面都可回到「继续上次位置」；观测中心是旁路，只读审计所有节点</text>
+<rect x="70" y="202" width="208" height="66" rx="12" fill="#E9ECFA" stroke="#C6CEF0" stroke-width="1.6" filter="url(#sh)" />
+<text x="174" y="233" font-size="14" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">计划</text>
+<text x="174" y="253" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">首页 · 继续卡</text>
+<rect x="350" y="202" width="208" height="66" rx="12" fill="#E9ECFA" stroke="#C6CEF0" stroke-width="1.6" filter="url(#sh)" />
+<text x="454" y="233" font-size="14" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">工作区</text>
+<text x="454" y="253" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">三栏常驻 · 审校</text>
+<rect x="630" y="202" width="208" height="66" rx="12" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1.6" filter="url(#sh)" />
+<text x="734" y="233" font-size="14" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">核定落稿</text>
+<text x="734" y="253" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">五步向导</text>
+<rect x="910" y="202" width="208" height="66" rx="12" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1.6" filter="url(#sh)" />
+<text x="1014" y="233" font-size="14" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">门禁发布</text>
+<text x="1014" y="253" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">WARN 就地签收</text>
+<rect x="1190" y="202" width="208" height="66" rx="12" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1.6" filter="url(#sh)" />
+<text x="1294" y="233" font-size="14" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">导出正式 Word</text>
+<text x="1294" y="253" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">批准有效后解锁</text>
+<line x1="282" y1="235" x2="346" y2="235" stroke="#4B5366" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="277.74" y="172" width="72.52" height="20" rx="10" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="314" y="186.5" font-size="11" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">继续审校 ⏎</text>
+<line x1="314" y1="192" x2="314" y2="231" stroke="#CCD0C6" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="562" y1="235" x2="626" y2="235" stroke="#4B5366" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="556.09" y="172" width="75.82" height="20" rx="10" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="594" y="186.5" font-size="11" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">阶段 ② 落稿</text>
+<line x1="594" y1="192" x2="594" y2="231" stroke="#CCD0C6" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="842" y1="235" x2="906" y2="235" stroke="#4B5366" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="833.285" y="172" width="81.43" height="20" rx="10" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="874" y="186.5" font-size="11" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">无 FAIL → ③</text>
+<line x1="874" y1="192" x2="874" y2="231" stroke="#CCD0C6" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="1122" y1="235" x2="1186" y2="235" stroke="#4B5366" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="1125" y="172" width="58" height="20" rx="10" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="1154" y="186.5" font-size="11" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">批准有效</text>
+<line x1="1154" y1="192" x2="1154" y2="231" stroke="#CCD0C6" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M734 270 C734 308 474 308 474 276" fill="none" stroke="#656D82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arw)" />
+<path d="M1014 270 C1014 330 434 330 434 276" fill="none" stroke="#656D82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arw)" />
+<text x="734" y="342" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">覆盖不足 / 门禁 FAIL：带锚点回到该段</text>
+<rect x="1454" y="202" width="246" height="66" rx="12" fill="#ECEFF3" stroke="#CDD3DC" stroke-width="1.6" stroke-dasharray="5 4" />
+<text x="1577" y="232" font-size="14" fill="#5F6B7E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">观测中心（旁路）</text>
+<text x="1577" y="252" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="middle" xml:space="preserve">审计日志 · 注意力体检</text>
+<text x="1700" y="298" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">所有节点的动作追加写入审计链</text>
+<text x="1700" y="316" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">（只读回看，不参与流转）</text>
+<rect x="40" y="378" width="830" height="632" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="60" y="396" width="26" height="22" rx="7" fill="#E9ECFA" />
+<text x="73" y="412" font-size="12" fill="#3647A6" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">B</text>
+<text x="96" y="414" font-size="15" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">段落状态机</text>
+<text x="850" y="414" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">形状 + 颜色 + 文字；状态变化必须有可见原因</text>
+<rect x="60" y="438" width="790" height="82" rx="11" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" />
+<rect x="60" y="448" width="4" height="62" rx="2" fill="#4B5366" opacity="0.4" />
+<circle cx="92" cy="462" r="14" fill="#F7F8F5" stroke="#CCD0C6" stroke-width="1" />
+<circle cx="92" cy="462" r="4.16667" fill="none" stroke="#4B5366" stroke-width="1.7" />
+<text x="116" y="467" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">未确认</text>
+<rect x="172.1" y="451" width="51" height="22" rx="11" fill="#ECEFF3" stroke="#CDD3DC" stroke-width="1" />
+<text x="181.1" y="465.85" font-size="11" fill="#5F6B7E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">待处理</text>
+<text x="116" y="494" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">初始状态。进入章节自动聚焦首个未确认段。</text>
+<rect x="60" y="528" width="790" height="82" rx="11" fill="#FFFFFF" stroke="#3647A6" stroke-width="1.6" filter="url(#sh2)" />
+<rect x="60" y="538" width="4" height="62" rx="2" fill="#3647A6" opacity="1" />
+<circle cx="92" cy="552" r="14" fill="#E9ECFA" stroke="#C6CEF0" stroke-width="1" />
+<circle cx="92" cy="552" r="2.91667" fill="#3647A6" />
+<text x="116" y="557" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">当前段</text>
+<rect x="172.1" y="541" width="102.59" height="22" rx="11" fill="#F0EAFC" stroke="#D4C6F2" stroke-width="1" />
+<text x="181.1" y="555.85" font-size="11" fill="#6B42C9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">AI 意见 1 · 未决</text>
+<text x="116" y="584" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">点击 / J K 选中：描边 + 阴影，展开操作条。</text>
+<rect x="732.31" y="540" width="97.69" height="28" rx="7" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="746.31" y="558.14" font-size="11.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">编辑英文</text>
+<text x="806.31" y="557.42" font-size="9.5" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" xml:space="preserve">⏎</text>
+<rect x="60" y="618" width="790" height="82" rx="11" fill="#F7F8F5" stroke="#E2E4DD" stroke-width="1" />
+<rect x="60" y="628" width="4" height="62" rx="2" fill="#23704F" opacity="0.4" />
+<circle cx="92" cy="642" r="14" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<path d="M87.4167 642.417 L90.75 645.75 L96.5833 638.667" fill="none" stroke="#23704F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="116" y="647" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">已确认</text>
+<rect x="172.1" y="631" width="51" height="22" rx="11" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<text x="181.1" y="645.85" font-size="11" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">已确认</text>
+<text x="116" y="674" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">确认后折叠为一行；文本变动自动转「待重看」并说明。</text>
+<text x="830" y="647" font-size="12" fill="#656D82" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" text-anchor="end" xml:space="preserve">§2 · 佛陀，是证得万事万物……  ✓</text>
+<rect x="60" y="708" width="790" height="82" rx="11" fill="#FFFFFF" stroke="#F0C4BE" stroke-width="1" />
+<rect x="60" y="718" width="4" height="62" rx="2" fill="#C23B2E" opacity="1" />
+<circle cx="92" cy="732" r="14" fill="#FCECEA" stroke="#F0C4BE" stroke-width="1" />
+<rect x="87.4167" y="731.167" width="9.16667" height="6.25" rx="2" fill="none" stroke="#C23B2E" stroke-width="1.7" />
+<path d="M89.5 731.167 V729.5 C89.5 727 94.5 727 94.5 729.5 V731.167" fill="none" stroke="#C23B2E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="116" y="737" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">阻断</text>
+<rect x="157.4" y="721" width="112.6" height="22" rx="11" fill="#FCECEA" stroke="#F0C4BE" stroke-width="1" />
+<text x="166.4" y="735.85" font-size="11" fill="#C23B2E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">阻断 · 红线未裁决</text>
+<text x="116" y="764" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">确认键置灰，气泡写明原因并给 ⌘J 直达。</text>
+<rect x="738.5" y="720" width="91.5" height="28" rx="7" fill="#F7F8F5" stroke="#E2E4DD" stroke-width="1" />
+<rect x="753.856" y="733.306" width="7.63889" height="5.20833" rx="2" fill="none" stroke="#656D82" stroke-width="1.7" />
+<path d="M755.592 733.306 V731.917 C755.592 729.833 759.758 729.833 759.758 731.917 V733.306" fill="none" stroke="#656D82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="770" y="738.14" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">确认本段</text>
+<text x="830" y="770" font-size="11.5" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" text-anchor="end" xml:space="preserve">先处理意见  ⌘J 转到</text>
+<rect x="60" y="798" width="790" height="82" rx="11" fill="#FFFFFF" stroke="#D4C6F2" stroke-width="1" />
+<rect x="60" y="808" width="4" height="62" rx="2" fill="#6B42C9" opacity="1" />
+<circle cx="92" cy="822" r="14" fill="#F0EAFC" stroke="#D4C6F2" stroke-width="1" />
+<path d="M92.8333 816.167 L88.25 822.833 H92 L91.1667 827.833 L95.75 821.167 H92 Z" fill="none" stroke="#6B42C9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="116" y="827" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">被拦补丁</text>
+<rect x="186.8" y="811" width="161.99" height="22" rx="11" fill="#F0EAFC" stroke="#D4C6F2" stroke-width="1" />
+<text x="195.8" y="825.85" font-size="11" fill="#6B42C9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">补丁被拦 · span_not_unique</text>
+<text x="116" y="854" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">展开「补丁手动救援」；AI 重试仅此处出现。</text>
+<rect x="710" y="810" width="120" height="28" rx="7" fill="#F0EAFC" stroke="#D4C6F2" stroke-width="1" />
+<text x="724" y="828.14" font-size="11.5" fill="#6B42C9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">展开补丁手动救援</text>
+<text x="830" y="860" font-size="11.5" fill="#6B42C9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">或  AI 重试 (--select)</text>
+<rect x="60" y="888" width="790" height="82" rx="11" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" stroke-dasharray="5 4" />
+<rect x="60" y="898" width="4" height="62" rx="2" fill="#5F6B7E" opacity="1" />
+<circle cx="92" cy="912" r="14" fill="#ECEFF3" stroke="#CDD3DC" stroke-width="1" />
+<path d="M89.9167 907.833 V916.167 M94.0833 907.833 V916.167" fill="none" stroke="#5F6B7E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="116" y="917" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">暂挂</text>
+<rect x="157.4" y="901" width="62" height="22" rx="11" fill="#ECEFF3" stroke="#CDD3DC" stroke-width="1" />
+<text x="166.4" y="915.85" font-size="11" fill="#5F6B7E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">等待答复</text>
+<text x="116" y="944" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">不计入阻断，可「取消等待」恢复；首页计数单列。</text>
+<rect x="756" y="900" width="74" height="28" rx="7" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="770" y="918.14" font-size="11.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">取消等待</text>
+<text x="64" y="994" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">转换：未确认 →（处理完意见）→ 可确认 →（确认）→ 已确认 →（文本变动）→ 待重看 →（再确认）→ 已确认</text>
+<rect x="40" y="1026" width="830" height="420" rx="14" fill="#10131D" stroke="#3A4260" stroke-width="1" filter="url(#sh)" />
+<rect x="60" y="1044" width="26" height="22" rx="7" fill="#232B52" />
+<text x="73" y="1060" font-size="12" fill="#8EA0FF" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">E</text>
+<text x="96" y="1062" font-size="15" fill="#E6E9F2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">专注模式 · 夜读主题</text>
+<text x="850" y="1062" font-size="11.5" fill="#8089A0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">F 进入 / Esc 退出 · 自动隐藏导航轨、目录、意见栏</text>
+<rect x="64" y="1082" width="782" height="40" rx="10" fill="#1A1F2D" stroke="#2A3042" stroke-width="1" />
+<rect x="78" y="1091" width="40" height="22" rx="11" fill="#232B52" stroke="#3B4682" stroke-width="1" />
+<text x="87" y="1105.85" font-size="11" fill="#8EA0FF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">专注</text>
+<text x="140" y="1107" font-size="12.5" fill="#AEB6CA" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">人生苦旅 · §3 / 7</text>
+<rect x="340" y="1099" width="200" height="6" rx="3" fill="#2A3042" />
+<rect x="340" y="1099" width="85.7143" height="6" rx="3" fill="#8EA0FF" />
+<text x="832" y="1107" font-size="12" fill="#8089A0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">☾ 夜读   Esc 退出</text>
+<text x="74" y="1150" font-size="13" fill="#8089A0" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" opacity="0.6" xml:space="preserve">①“苦”，是指身体和心灵感受的种种痛苦……</text>
+<text x="465" y="1150" font-size="13" fill="#8089A0" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" opacity="0.6" xml:space="preserve">①“Suffering” refers to all the various pains…</text>
+<rect x="64" y="1166" width="782" height="210" rx="12" fill="#1A1F2D" stroke="#8EA0FF" stroke-width="1.6" filter="url(#sh2)" />
+<rect x="64" y="1178" width="4" height="186" rx="2" fill="#8EA0FF" />
+<rect x="81" y="1188.5" width="344.3" height="19.8" rx="3" fill="#17355E" />
+<text x="82" y="1202" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">②轮回主要有三种根本大苦——苦苦、变苦、行苦，</text>
+<rect x="81" y="1215.5" width="122" height="19.8" rx="3" fill="#17355E" />
+<text x="82" y="1229" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">这是不变的真理。</text>
+<rect x="201" y="1215.5" width="227.3" height="19.8" rx="3" fill="#18431F" />
+<text x="202" y="1229" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">③苦苦，就是前苦未尽，后苦又来</text>
+<rect x="81" y="1242.5" width="344.6" height="19.8" rx="3" fill="#18431F" />
+<text x="82" y="1256" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">的痛苦，或说是“得到了”就会感受到的苦，例如生病</text>
+<rect x="81" y="1269.5" width="152" height="19.8" rx="3" fill="#18431F" />
+<text x="82" y="1283" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">、遇上天灾人祸等等。</text>
+<rect x="464" y="1188.5" width="337.925" height="19.8" rx="3" fill="#17355E" />
+<text x="465" y="1202" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">②Samsara has three fundamental kinds of suffering</text>
+<rect x="464" y="1215.5" width="329.825" height="19.8" rx="3" fill="#17355E" />
+<text x="465" y="1229" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">—the suffering of pain, the suffering of change, and</text>
+<rect x="464" y="1242.5" width="150.95" height="19.8" rx="3" fill="#17355E" />
+<text x="465" y="1256" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">all-pervasive suffering</text>
+<line x1="465" y1="1259.5" x2="613.95" y2="1259.5" stroke="#5FD6D6" stroke-width="1.4" stroke-dasharray="1.5 2.5"/>
+<rect x="612.95" y="1242.5" width="189.65" height="19.8" rx="3" fill="#17355E" />
+<text x="613.95" y="1256" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">. This is an unchanging truth.</text>
+<rect x="464" y="1269.5" width="327.8" height="19.8" rx="3" fill="#18431F" />
+<text x="465" y="1283" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">③The suffering of pain means that before one pain</text>
+<rect x="464" y="1296.5" width="170.75" height="19.8" rx="3" fill="#18431F" />
+<text x="465" y="1310" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">ends, another arrives, or </text>
+<rect x="632.75" y="1296.5" width="87.5" height="19.8" rx="3" fill="#18431F" />
+<text x="633.75" y="1310" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">we might say</text>
+<path d="M633.75 1314 Q635.5 1312.2 637.25 1314 Q639 1315.8 640.75 1314 Q642.5 1312.2 644.25 1314 Q646 1315.8 647.75 1314 Q649.5 1312.2 651.25 1314 Q653 1315.8 654.75 1314 Q656.5 1312.2 658.25 1314 Q660 1315.8 661.75 1314 Q663.5 1312.2 665.25 1314 Q667 1315.8 668.75 1314 Q670.5 1312.2 672.25 1314 Q674 1315.8 675.75 1314 Q677.5 1312.2 679.25 1314 Q681 1315.8 682.75 1314 Q684.5 1312.2 686.25 1314 Q688 1315.8 689.75 1314 Q691.5 1312.2 693.25 1314 Q695 1315.8 696.75 1314 Q698.5 1312.2 700.25 1314 Q702 1315.8 703.75 1314 Q705.5 1312.2 707.25 1314 Q709 1315.8 710.75 1314 Q712.5 1312.2 714.25 1314 Q716 1315.8 717.75 1314 Q718.5 1312.2 719.25 1314" fill="none" stroke="#FF8A7D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="718.25" y="1296.5" width="52.4" height="19.8" rx="3" fill="#18431F" />
+<text x="719.25" y="1310" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve"> it’s the</text>
+<rect x="464" y="1323.5" width="125.9" height="19.8" rx="3" fill="#18431F" />
+<text x="465" y="1337" font-size="15" fill="#E6E9F2" font-family="'Songti SC','Noto Serif SC','Iowan Old Style','Source Serif 4',Georgia,serif" xml:space="preserve">suffering we feel…</text>
+<line x1="455" y1="1166" x2="455" y2="1376" stroke="#2A3042" stroke-width="1"/>
+<rect x="220" y="1388" width="470" height="40" rx="20" fill="#1A1F2D" stroke="#3A4260" stroke-width="1" filter="url(#sh2)" />
+<text x="244" y="1413" font-size="12.5" fill="#AEB6CA" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">A 采纳</text>
+<text x="320" y="1413" font-size="12.5" fill="#AEB6CA" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">R 不采纳</text>
+<text x="410" y="1413" font-size="12.5" fill="#AEB6CA" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">⏎ 编辑</text>
+<rect x="490" y="1394" width="188" height="28" rx="14" fill="#8EA0FF" />
+<text x="584" y="1413" font-size="12" fill="#10131D" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">确认并下一段  ⌘⇧⏎</text>
+<rect x="890" y="378" width="830" height="284" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="910" y="396" width="26" height="22" rx="7" fill="#E9ECFA" />
+<text x="923" y="412" font-size="12" fill="#3647A6" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">C</text>
+<text x="946" y="414" font-size="15" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">键盘流</text>
+<text x="1700" y="414" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">编辑英文时单键快捷键自动停用，避免误触</text>
+<text x="910" y="448" font-size="12" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" letter-spacing="1.5" xml:space="preserve">导航</text>
+<rect x="910" y="462" width="46.1" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="910" y="479" width="46.1" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="933.05" y="476" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">J / K</text>
+<text x="966.1" y="477" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">下一段 / 上一段</text>
+<rect x="910" y="496" width="30.04" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="910" y="513" width="30.04" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="925.02" y="510" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">⌘J</text>
+<text x="950.04" y="511" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">跳到当前段意见</text>
+<rect x="910" y="530" width="22" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="910" y="547" width="22" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="921" y="544" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">/</text>
+<text x="942" y="545" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">搜索本章 / 全批</text>
+<rect x="910" y="564" width="30.04" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="910" y="581" width="30.04" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="925.02" y="578" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">⌘K</text>
+<text x="950.04" y="579" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">命令面板</text>
+<text x="1178.67" y="448" font-size="12" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" letter-spacing="1.5" xml:space="preserve">审校</text>
+<rect x="1178.67" y="462" width="22" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1178.67" y="479" width="22" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1189.67" y="476" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">A</text>
+<text x="1210.67" y="477" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">采纳意见</text>
+<rect x="1178.67" y="496" width="22" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1178.67" y="513" width="22" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1189.67" y="510" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">R</text>
+<text x="1210.67" y="511" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">不采纳（须填理由）</text>
+<rect x="1178.67" y="530" width="22" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1178.67" y="547" width="22" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1189.67" y="544" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">U</text>
+<text x="1210.67" y="545" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">待定 / 存疑</text>
+<rect x="1178.67" y="564" width="45.66" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1178.67" y="581" width="45.66" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1201.5" y="578" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">⌘⇧⏎</text>
+<text x="1234.33" y="579" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">确认并跳下一待办</text>
+<text x="1447.33" y="448" font-size="12" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" letter-spacing="1.5" xml:space="preserve">视图</text>
+<rect x="1447.33" y="462" width="22" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1447.33" y="479" width="22" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1458.33" y="476" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">F</text>
+<text x="1479.33" y="477" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">专注模式</text>
+<rect x="1447.33" y="496" width="22" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1447.33" y="513" width="22" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1458.33" y="510" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">G</text>
+<text x="1479.33" y="511" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">对照 / 通读</text>
+<rect x="1447.33" y="530" width="23.22" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1447.33" y="547" width="23.22" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1458.94" y="544" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">⏎</text>
+<text x="1480.55" y="545" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">进入编辑</text>
+<rect x="1447.33" y="564" width="32.46" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1447.33" y="581" width="32.46" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1463.56" y="578" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">Esc</text>
+<text x="1489.79" y="579" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">退出编辑（自动保存）</text>
+<rect x="910" y="610" width="790" height="34" rx="9" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1" />
+<rect x="925.722" y="626.222" width="8.55556" height="5.83333" rx="2" fill="none" stroke="#9A5F0C" stroke-width="1.7" />
+<path d="M927.667 626.222 V624.667 C927.667 622.333 932.333 622.333 932.333 624.667 V626.222" fill="none" stroke="#9A5F0C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="946" y="631" font-size="12.5" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">编辑态：单键快捷键已停用 — 仅保留 Esc、⌘⇧⏎、⌘S 等带修饰键的组合</text>
+<rect x="890" y="678" width="830" height="262" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="910" y="696" width="26" height="22" rx="7" fill="#E9ECFA" />
+<text x="923" y="712" font-size="12" fill="#3647A6" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">D</text>
+<text x="946" y="714" font-size="15" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">反馈分层：行内 / 并排面板 / 模态</text>
+<text x="1700" y="714" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">越不可逆，越重；平时一律不打断</text>
+<rect x="910" y="734" width="254" height="188" rx="12" fill="#F7F8F5" stroke="#E2E4DD" stroke-width="1" />
+<rect x="967" y="754" width="140" height="30" rx="9" fill="#1E2330" filter="url(#sh2)" />
+<path d="M980.722 769.389 L983.833 772.5 L989.278 765.889" fill="none" stroke="#6FD0A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="999" y="774" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">已确认 §3</text>
+<text x="924" y="818" font-size="13.5" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">行内 · Toast</text>
+<text x="924" y="840" font-size="11.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">保存成功、已确认、已采纳…</text>
+<text x="924" y="862" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">底部居中 3s 自动消失；失败常驻直至处理</text>
+<rect x="1178" y="734" width="254" height="188" rx="12" fill="#F7F8F5" stroke="#E2E4DD" stroke-width="1" />
+<rect x="1196" y="750" width="218" height="40" rx="7" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1338" y="750" width="76" height="40" rx="7" fill="#E9ECFA" stroke="#C6CEF0" stroke-width="1" />
+<text x="1376" y="775" font-size="11.5" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">意见栏</text>
+<text x="1208" y="775" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">正文 · 不被遮挡</text>
+<text x="1192" y="818" font-size="13.5" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">并排面板</text>
+<text x="1192" y="840" font-size="11.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">意见 / 批注 / 上下文 / 术语</text>
+<text x="1192" y="862" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">常驻右栏，随当前段联动；无遮罩，不抢焦</text>
+<text x="1192" y="879" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">点</text>
+<rect x="1446" y="734" width="254" height="188" rx="12" fill="#F7F8F5" stroke="#E2E4DD" stroke-width="1" />
+<rect x="1464" y="750" width="218" height="44" rx="7" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" opacity="0.6" />
+<rect x="1480" y="758" width="186" height="40" rx="9" fill="#FFFFFF" stroke="#F0C4BE" stroke-width="1.6" filter="url(#sh2)" />
+<text x="1573" y="782" font-size="12" fill="#C23B2E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">确认开始落稿？</text>
+<text x="1460" y="818" font-size="13.5" fill="#C23B2E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">模态 · 仅 3 类</text>
+<text x="1460" y="840" font-size="11.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">开始落稿 · 回滚 · 三方冲突合并</text>
+<text x="1460" y="862" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">必须写明影响范围；Esc 等同取消</text>
+<rect x="890" y="956" width="830" height="326" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="910" y="974" width="26" height="22" rx="7" fill="#E9ECFA" />
+<text x="923" y="990" font-size="12" fill="#3647A6" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">F</text>
+<text x="946" y="992" font-size="15" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">命令面板 ⌘K</text>
+<text x="1700" y="992" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">搜索 + 跳转 + 动作，减少找按钮的时间</text>
+<rect x="910" y="1012" width="520" height="254" rx="12" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" filter="url(#sh2)" />
+<circle cx="933.111" cy="1035.11" r="4.26667" fill="none" stroke="#656D82" stroke-width="1.7" />
+<path d="M936.311 1038.31 L939.778 1041.78" fill="none" stroke="#656D82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="954" y="1041" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">确认</text>
+<rect x="984" y="1026" width="1.5" height="20" fill="#3647A6" />
+<rect x="1380" y="1026" width="32.46" height="20" rx="5" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<rect x="1380" y="1043" width="32.46" height="3" rx="1.5" fill="#E2E4DD" opacity="0.9" />
+<text x="1396.23" y="1040" font-size="11" fill="#4B5366" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="middle" xml:space="preserve">Esc</text>
+<line x1="910" y1="1058" x2="1430" y2="1058" stroke="#E2E4DD" stroke-width="1"/>
+<text x="928" y="1080" font-size="11" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" letter-spacing="1" xml:space="preserve">动作</text>
+<rect x="918" y="1088" width="504" height="32" rx="8" fill="#E9ECFA" />
+<path d="M933.417 1104.42 L936.75 1107.75 L942.583 1100.67" fill="none" stroke="#3647A6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="958" y="1109" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">确认本段</text>
+<text x="1410" y="1109" font-size="11.5" fill="#656D82" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" text-anchor="end" xml:space="preserve">⌘⇧⏎</text>
+<path d="M933.417 1138.42 L936.75 1141.75 L942.583 1134.67" fill="none" stroke="#4B5366" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="958" y="1143" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">确认以上已读连续无阻断段</text>
+<text x="928" y="1168" font-size="11" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" letter-spacing="1" xml:space="preserve">跳转</text>
+<path d="M934.25 1186.58 H939.667 L942.583 1189.5 V1197.42 H934.25 Z M939.667 1186.58 V1189.5 H942.583" fill="none" stroke="#4B5366" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="958" y="1197" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">跳到 §5 · U03-P0005</text>
+<path d="M938 1220.17 L943 1222.25 V1226 C943 1228.92 940.5 1231 938 1232.08 C935.5 1231 933 1228.92 933 1226 V1222.25 Z M935.667 1226.17 L937.333 1227.83 L940.5 1224.5" fill="none" stroke="#4B5366" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="958" y="1231" font-size="13" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">打开：核定与发布</text>
+<text x="1454" y="1032" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">命令按当前上下文过滤：未满足条件的动作</text>
+<text x="1454" y="1052" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">灰显并附原因（如「确认本段 — 还有 1 条</text>
+<text x="1454" y="1072" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">意见未决」）；最近使用的命令置顶；支持</text>
+<text x="1454" y="1092" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">中英文模糊匹配与段号直达（输入 § 或</text>
+<text x="1454" y="1112" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">P0005）。</text>
+<rect x="890" y="1298" width="830" height="232" rx="14" fill="#FFFFFF" stroke="#E2E4DD" stroke-width="1" filter="url(#sh)" />
+<rect x="910" y="1316" width="26" height="22" rx="7" fill="#E9ECFA" />
+<text x="923" y="1332" font-size="12" fill="#3647A6" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" xml:space="preserve">G</text>
+<text x="946" y="1334" font-size="15" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">保存 · 冲突 · 只读</text>
+<text x="1700" y="1334" font-size="11.5" fill="#656D82" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" text-anchor="end" xml:space="preserve">保存状态永远在同一位置，失败不静默</text>
+<rect x="910" y="1354" width="103.92" height="26" rx="13" fill="#E4F4EB" stroke="#B6DEC8" stroke-width="1" />
+<text x="919" y="1371.2" font-size="12" fill="#23704F" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">✓ 已保存 19:52</text>
+<rect x="1021.92" y="1354" width="81.84" height="26" rx="13" fill="#E9ECFA" stroke="#C6CEF0" stroke-width="1" />
+<text x="1030.92" y="1371.2" font-size="12" fill="#3647A6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">◌ 保存中…</text>
+<rect x="1111.76" y="1354" width="97.2" height="26" rx="13" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1" />
+<text x="1120.76" y="1371.2" font-size="12" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">! 有未同步修改</text>
+<rect x="1216.96" y="1354" width="125.04" height="26" rx="13" fill="#FCECEA" stroke="#F0C4BE" stroke-width="1" />
+<text x="1225.96" y="1371.2" font-size="12" fill="#C23B2E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">✕ 保存失败 · 重试</text>
+<rect x="910" y="1396" width="790" height="40" rx="10" fill="#FFF3DA" stroke="#EBCF9A" stroke-width="1" />
+<path d="M932 1410.83 L937.833 1421 H926.167 Z M932 1414.75 V1417.5 M932 1419.17 V1419.33" fill="none" stroke="#9A5F0C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="950" y="1421" font-size="12.5" fill="#9A5F0C" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="600" xml:space="preserve">检测到浏览器缓存的未同步草稿（19:31）</text>
+<rect x="1496" y="1402" width="74" height="28" rx="7" fill="#FFFFFF" stroke="#CCD0C6" stroke-width="1" />
+<text x="1510" y="1420.14" font-size="11.5" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">恢复草稿</text>
+<rect x="1633" y="1402" width="51" height="28" rx="7" fill="none" />
+<text x="1647" y="1420.14" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="500" xml:space="preserve">丢弃</text>
+<rect x="910" y="1446" width="790" height="66" rx="10" fill="#ECEFF3" stroke="#CDD3DC" stroke-width="1" />
+<rect x="927.417" y="1467.17" width="9.16667" height="6.25" rx="2" fill="none" stroke="#5F6B7E" stroke-width="1.7" />
+<path d="M929.5 1467.17 V1465.5 C929.5 1463 934.5 1463 934.5 1465.5 V1467.17" fill="none" stroke="#5F6B7E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="950" y="1473" font-size="12.5" fill="#5F6B7E" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">当前工作区只读（批次已归档或引擎全局降级）</text>
+<text x="950" y="1495" font-size="11.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">正文与确认不可写；顶栏「引擎」徽章同步变为琥珀「只读降级」，并给出原因</text>
+<text x="40" y="1590" font-size="17" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">交互原则</text>
+<line x1="40" y1="1602" x2="1720" y2="1602" stroke="#CCD0C6" stroke-width="1"/>
+<circle cx="51" cy="1632" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="51" y="1636.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">1</text>
+<text x="70" y="1637" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">单一真相的流转</text>
+<text x="70" y="1660" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">阶段步进器、首页阶段点、向导步骤、发布时间线使用同一套「已完成 / 当前 / 待办」三态，</text>
+<text x="70" y="1679" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">用户在任何页面都能说出自己在哪一步。</text>
+<circle cx="621.667" cy="1632" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="621.667" y="1636.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">2</text>
+<text x="640.667" y="1637" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">不打断是默认</text>
+<text x="640.667" y="1660" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">仅「开始落稿 / 回滚 / 三方冲突合并」使用模态；其余反馈走行内、并排面板或 Toast。非</text>
+<text x="640.667" y="1679" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">冲突模态打断次数是注意力体检的核心指标之一。</text>
+<circle cx="1192.33" cy="1632" r="11" fill="#1E2330" stroke="#FFFFFF" stroke-width="2" />
+<text x="1192.33" y="1636.2" font-size="12" fill="#FFFFFF" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">3</text>
+<text x="1211.33" y="1637" font-size="14" fill="#1E2330" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" font-weight="700" xml:space="preserve">错误可见、可恢复</text>
+<text x="1211.33" y="1660" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">保存失败常驻并提供重试；未同步草稿给出恢复 / 丢弃；只读降级给出原因；所有失败都有</text>
+<text x="1211.33" y="1679" font-size="12.5" fill="#4B5366" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,sans-serif" xml:space="preserve">下一步动作而不是只报错。</text>
+</svg>

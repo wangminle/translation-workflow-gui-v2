@@ -38,9 +38,9 @@ export function CheckupPage() {
       <div className="mb-3 flex items-center gap-2">
         <Link className="btn btn-ghost btn-sm" to={"/w/" + encodeURIComponent(wid)}><ArrowLeft size={13} /></Link>
         <h1 className="serif text-[18px] font-semibold">{t("checkup.title")}</h1>
-        <span className="ml-auto text-[10px] text-[#8a7b62]">{report?.generated_at}</span>
+        <span className="ml-auto text-[10px] text-[var(--text-muted)]">{report?.generated_at}</span>
       </div>
-      <div className="mb-2 text-[11px] text-[#6b5a3c]">{t("checkup.hint")}</div>
+      <div className="mb-2 text-[11px] text-[var(--text-secondary)]">{t("checkup.hint")}</div>
 
       {query.isLoading ? <Spinner label={t("common.loading")} /> : null}
       {report ? (
@@ -53,7 +53,7 @@ export function CheckupPage() {
               ["checkup.info", report.summary.info, "plain"],
             ].map(([label, value, tone]) => (
               <div key={String(label)} className="card p-3">
-                <div className="text-[10px] text-[#8a7b62]">{t(String(label))}</div>
+                <div className="text-[10px] text-[var(--text-muted)]">{t(String(label))}</div>
                 <div className="mt-1 flex items-center gap-2">
                   <span className="text-[22px] font-semibold">{String(value)}</span>
                   <Badge tone={tone as "plain"}>{t(String(label))}</Badge>
@@ -67,11 +67,11 @@ export function CheckupPage() {
               <Chip key={key} active={category === key} onClick={() => setCategory(key)}>
                 {t("checkup.category." + key)}
                 {report.summary.by_category[key] ? (
-                  <span className="text-[9px] opacity-70">{report.summary.by_category[key]}</span>
+                  <span className="text-[9px]">{report.summary.by_category[key]}</span>
                 ) : null}
               </Chip>
             ))}
-            <span className="mx-1 text-[#c9bda6]">|</span>
+            <span className="mx-1 text-[var(--line)]">|</span>
             {(["all", "error", "warn", "info"] as const).map((key) => (
               <Chip key={key} active={severity === key} onClick={() => setSeverity(key)}>
                 {key === "all" ? t("filters.all") : t("checkup." + key)}
@@ -79,17 +79,17 @@ export function CheckupPage() {
             ))}
           </div>
 
-          <div className="card mt-3 divide-y divide-[#eee4cf]">
+          <div className="card mt-3 divide-y divide-[var(--line-subtle)]">
             {items.length ? items.map((item, index) => (
               <div key={index} className="flex items-start gap-2 px-3 py-2">
                 <Badge tone={severityTone(item.severity) as "red"}>{t("checkup." + item.severity)}</Badge>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
-                    <span className="font-mono text-[10px] text-[#8a7b62]">{item.code}</span>
+                    <span className="font-mono text-[10px] text-[var(--text-muted)]">{item.code}</span>
                     <span>{item.message}</span>
                     {item.is_upstream_defect ? <Badge tone="purple">{t("checkup.upstream")}</Badge> : null}
                   </div>
-                  <div className="text-[10px] text-[#8a7b62]">
+                  <div className="text-[10px] text-[var(--text-muted)]">
                     {item.unit_name}{item.block_id ? " · " + item.block_id : ""}
                     {item.detail ? " · " + item.detail.slice(0, 120) : ""}
                   </div>

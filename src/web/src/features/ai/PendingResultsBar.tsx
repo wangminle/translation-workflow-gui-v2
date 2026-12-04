@@ -23,17 +23,17 @@ export function PendingResultsBar({ wid, unitId, onJump }: {
   if (!open.length) return null;
   const staleCount = open.filter((proposal) => proposal.status === "stale").length;
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-[#d9cdb6] bg-[#fbf3e4] px-3 py-1.5 text-[11px]"
+    <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line)] bg-[var(--surface-muted)] px-3 py-1.5 text-[11px]"
       data-testid="pending-results">
-      <span className="font-semibold text-[#8a5a12]">{t4("pending.title")}（{open.length}）</span>
+      <span className="font-semibold text-[var(--warning-text)]">{t4("pending.title")}（{open.length}）</span>
       {staleCount ? <Badge tone="amber">{t4("ai.status.stale")} {staleCount}</Badge> : null}
-      <span className="text-[10px] text-[#8a7b62]">{t4("pending.hint")}</span>
+      <span className="text-[10px] text-[var(--text-muted)]">{t4("pending.hint")}</span>
       <div className="flex max-h-16 flex-wrap gap-1 overflow-auto scroll-thin">
         {open.map((proposal) => (
           <button key={proposal.id} onClick={() => onJump(proposal.block_id)}
             className={"rounded border px-1.5 py-0.5 font-mono text-[10px] " +
-              (proposal.status === "stale" ? "border-[#e8cfa4] bg-[#fdf6e7] text-[#a15c07]"
-                : "border-[#cfe3d6] bg-[#eff8f2] text-[#2f6f4e]")}>
+              (proposal.status === "stale" ? "border-[var(--warning-border)] bg-[var(--warning-bg)] text-[var(--warning-text)]"
+                : "border-[var(--success-border)] bg-[var(--success-bg)] text-[var(--success-text)]")}>
             {proposal.block_id} · {proposal.kind}
           </button>
         ))}

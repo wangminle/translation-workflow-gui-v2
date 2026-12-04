@@ -21,10 +21,13 @@ export function StaleApprovalBadge() {
   });
   const stale = (status.data?.targets ?? []).filter((item) => item.stale);
   if (!stale.length) return null;
+  const detail = `${t4("release.staleBadge")}：${stale.map((item) => item.key).join("、")}`;
   return (
-    <Link to={`/release/${wid}`} data-testid="stale-approval">
-      <span className="badge badge-red inline-flex items-center gap-1">
-        <AlertTriangle size={11} /> {t4("release.staleBadge")}：{stale.map((item) => item.key).join("、")}
+    <Link to={`/release/${wid}`} className="stale-approval-link" data-testid="stale-approval"
+      title={detail} aria-label={detail}>
+      <span className="badge badge-red stale-approval-badge">
+        <AlertTriangle size={11} className="shrink-0" />
+        <span className="truncate">{t4("release.staleBadge")}：{stale.length}</span>
       </span>
     </Link>
   );

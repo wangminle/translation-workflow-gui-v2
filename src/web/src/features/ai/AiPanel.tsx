@@ -18,9 +18,9 @@ function ProposalBadge({ status, t4 }: { status: string; t4: ReturnType<typeof u
 function MiniDiff({ oldText, newText }: { oldText: string; newText: string }) {
   return (
     <span className="font-mono text-[11px]">
-      <span className="bg-[#fdecea] text-[#b42318] line-through">{oldText}</span>
-      <span className="mx-1 text-[#8a7b62]">→</span>
-      <span className="bg-[#eff8f2] text-[#2f6f4e]">{newText}</span>
+      <span className="bg-[var(--danger-bg)] text-[var(--danger-text)] line-through">{oldText}</span>
+      <span className="mx-1 text-[var(--text-muted)]">→</span>
+      <span className="bg-[var(--success-bg)] text-[var(--success-text)]">{newText}</span>
     </span>
   );
 }
@@ -147,7 +147,7 @@ export function AiPanel({ wid, unitId, block, track, marked, markKind, guard, pe
       {marked || guards.length ? (
         <section className="card p-2.5">
           <div className="font-semibold">{t4("ai.propose")}</div>
-          <div className="mt-1 text-[10px] text-[#8a7b62]">{t4("ai.endpointLocked")}</div>
+          <div className="mt-1 text-[10px] text-[var(--text-muted)]">{t4("ai.endpointLocked")}</div>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span>{t4("ai.endpoint")}</span>
             <label className="flex items-center gap-1">
@@ -178,7 +178,7 @@ export function AiPanel({ wid, unitId, block, track, marked, markKind, guard, pe
             </div>
           ) : null}
           {kind === "block_rerun" && ledger ? (
-            <div className="mt-1 text-[10px] text-[#a15c07]">{t4("ai.rerunTestOnly")}</div>
+            <div className="mt-1 text-[10px] text-[var(--warning-text)]">{t4("ai.rerunTestOnly")}</div>
           ) : null}
           <textarea className="textarea mt-2 w-full" rows={3} value={instruction} placeholder={t4("ai.instructionPlaceholder")}
             onChange={(event) => setInstruction(event.target.value)} />
@@ -211,20 +211,20 @@ export function AiPanel({ wid, unitId, block, track, marked, markKind, guard, pe
             const isAlignment = proposal.kind === "align_suggest";
             const open = proposal.status === "pending_review" || proposal.status === "stale";
             return (
-              <div key={proposal.id} className="mt-2 rounded border border-[#e4dac6] p-2" data-status={proposal.status}>
+              <div key={proposal.id} className="mt-2 rounded border border-[var(--line)] p-2" data-status={proposal.status}>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <ProposalBadge status={proposal.status} t4={t4} />
-                  <span className="font-mono text-[9px] text-[#8a7b62]">{proposal.kind} · {proposal.endpoint}</span>
+                  <span className="font-mono text-[9px] text-[var(--text-muted)]">{proposal.kind} · {proposal.endpoint}</span>
                   {proposal.status === "running" || proposal.status === "queued" ? <Spinner /> : null}
                 </div>
-                {proposal.error ? <div className="mt-1 text-[#b42318]">{proposal.error}</div> : null}
+                {proposal.error ? <div className="mt-1 text-[var(--danger-text)]">{proposal.error}</div> : null}
                 {open && proposal.status === "stale" ? (
-                  <div className="mt-1 rounded bg-[#fdf6e7] p-1.5 text-[10px] text-[#a15c07]">
+                  <div className="mt-1 rounded bg-[var(--warning-bg)] p-1.5 text-[10px] text-[var(--warning-text)]">
                     {t4("ai.pendingHint", { rev: proposal.base_rev, version: proposal.base_output_version.slice(0, 12) })}
                   </div>
                   ) : null}
                 {open && proposal.status === "pending_review" ? (
-                  <div className="mt-1 text-[10px] text-[#2f6f4e]">{t4("ai.stillCurrent")}</div>
+                  <div className="mt-1 text-[10px] text-[var(--success-text)]">{t4("ai.stillCurrent")}</div>
                 ) : null}
                 {isAlignment ? (
                   <div className="mt-1">
@@ -245,7 +245,7 @@ export function AiPanel({ wid, unitId, block, track, marked, markKind, guard, pe
                     {data.old !== undefined && data.new !== undefined ? (
                       <MiniDiff oldText={String(data.old)} newText={String(data.new)} />
                     ) : null}
-                    {data.note ? <div className="text-[10px] text-[#6b5a3c]">{String(data.note)}</div> : null}
+                    {data.note ? <div className="text-[10px] text-[var(--text-secondary)]">{String(data.note)}</div> : null}
                     <textarea className="textarea w-full font-mono text-[11px]" rows={5}
                       value={edits[proposal.id] ?? proposal.result_text}
                       onChange={(event) => setEdits((current) => ({ ...current, [proposal.id]: event.target.value }))} />
@@ -274,7 +274,7 @@ function GroupSummary({ groups }: { groups: { cn_ids: number[]; en_ids: number[]
   return (
     <div className="flex flex-wrap gap-1">
       {groups.map((group, index) => (
-        <span key={index} className="rounded bg-[#f1e8d3] px-1.5 py-0.5 font-mono text-[10px]">
+        <span key={index} className="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
           S{group.cn_ids.join(",")} ↔ E{group.en_ids.join(",")}
         </span>
       ))}
@@ -314,10 +314,10 @@ function UnlockModal({ open, onClose, wid, phrase, onDone }: {
           </Button>
         </>
         }>
-      <div className="text-[11px] text-[#6b5a3c]">{t4("ai.endpointLocked")}</div>
+      <div className="text-[11px] text-[var(--text-secondary)]">{t4("ai.endpointLocked")}</div>
       <label className="mt-2 block text-[11px] font-semibold">{t4("ai.unlockPhrase")}
         <input className="input mt-1 w-full" value={typed} onChange={(event) => setTyped(event.target.value)} />
-        <span className="text-[10px] font-normal text-[#8a7b62]">{t4("ai.unlockPhraseHint", { phrase })}</span>
+        <span className="text-[10px] font-normal text-[var(--text-muted)]">{t4("ai.unlockPhraseHint", { phrase })}</span>
       </label>
       <label className="mt-2 block text-[11px] font-semibold">{t4("ai.unlockReason")}
         <input className="input mt-1 w-full" value={reason} onChange={(event) => setReason(event.target.value)} />
@@ -326,7 +326,7 @@ function UnlockModal({ open, onClose, wid, phrase, onDone }: {
         <input className="input mt-1 w-[120px]" type="number" min={1} max={240} value={minutes}
           onChange={(event) => setMinutes(Number(event.target.value))} />
       </label>
-      {error ? <div className="mt-2 text-[11px] text-[#b42318]">{error}</div> : null}
+      {error ? <div className="mt-2 text-[11px] text-[var(--danger-text)]">{error}</div> : null}
     </Modal>
   );
 }
@@ -419,9 +419,9 @@ export function AlignmentEditor({ wid, unitId, blockId, cn, en, endpoint, propos
   return (
     <div data-testid="alignment-editor">
       <div className="font-semibold">{t4("align.title")}</div>
-      <div className="mt-1 text-[10px] text-[#8a7b62]">{t4("align.pendingHint")}</div>
+      <div className="mt-1 text-[10px] text-[var(--text-muted)]">{t4("align.pendingHint")}</div>
       {(!cn.length || !en.length) ? (
-        <div className="mt-1 rounded border border-[#e8cfa4] bg-[#fdf6e7] p-2 text-[10px] text-[#a15c07]">
+        <div className="mt-1 rounded border border-[var(--warning-border)] bg-[var(--warning-bg)] p-2 text-[10px] text-[var(--warning-text)]">
           {t4("align.emptySide")}
         </div>
       ) : null}
@@ -447,10 +447,10 @@ export function AlignmentEditor({ wid, unitId, blockId, cn, en, endpoint, propos
       </div>
       <div className="mt-2 flex flex-wrap gap-1">
         {ordered.map((group, index) => (
-          <span key={index} className="inline-flex items-center gap-1 rounded bg-[#f1e8d3] px-1.5 py-0.5 font-mono text-[10px]">
+          <span key={index} className="inline-flex items-center gap-1 rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
             S{group.cn_ids.join(",")} ↔ E{group.en_ids.join(",")}
             {(group.cn_ids.length > 1 || group.en_ids.length > 1) ? (
-              <button className="ml-1 text-[#8a7b62] underline" onClick={() => split(index)}>拆</button>
+              <button className="ml-1 text-[var(--text-muted)] underline" onClick={() => split(index)}>拆</button>
             ) : null}
           </span>
         ))}
@@ -467,7 +467,7 @@ export function AlignmentEditor({ wid, unitId, blockId, cn, en, endpoint, propos
         </Button>
       </div>
       {proposals.length ? (
-        <div className="mt-2 rounded border border-[#e4dac6] p-2">
+        <div className="mt-2 rounded border border-[var(--line)] p-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <ProposalBadge status={proposals[0].status} t4={t4} />
             <GroupSummary groups={(proposals[0].result_json.groups as { cn_ids: number[]; en_ids: number[] }[]) ?? []} />

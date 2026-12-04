@@ -47,10 +47,10 @@ export function ExportModal({
           </Button>
         </>
       }>
-      <div className="mb-2 text-[11px] text-[#6b5a3c]">{t("export.hint")}</div>
+      <div className="mb-2 text-[11px] text-[var(--text-secondary)]">{t("export.hint")}</div>
       <div className="grid grid-cols-2 gap-1.5">
         {KINDS.map((kind) => (
-          <label key={kind} className="flex cursor-pointer items-center gap-2 rounded border border-[#d9cdb6] px-2 py-1.5 text-[12px]">
+          <label key={kind} className="flex cursor-pointer items-center gap-2 rounded border border-[var(--line)] px-2 py-1.5 text-[12px]">
             <input type="checkbox" checked={kinds.includes(kind)}
               onChange={(event) => setKinds((current) =>
                 event.target.checked ? [...current, kind] : current.filter((k) => k !== kind))} />
@@ -66,18 +66,18 @@ export function ExportModal({
       {result ? (
         <div className="mt-4">
           <div className="mb-1 text-[11px] font-semibold">{t("export.files")}</div>
-          <div className="rounded border border-[#d9cdb6]">
+          <div className="rounded border border-[var(--line)]">
             {result.files.map((file) => (
-              <div key={file.path} className="flex items-center gap-2 border-b border-[#eee4cf] px-2 py-1.5 text-[11px] last:border-b-0">
+              <div key={file.path} className="flex items-center gap-2 border-b border-[var(--line-subtle)] px-2 py-1.5 text-[11px] last:border-b-0">
                 <span className="truncate">{file.name}</span>
-                <span className="ml-auto text-[#8a7b62]">{file.bytes} B</span>
+                <span className="ml-auto text-[var(--text-muted)]">{file.bytes} B</span>
                 <a className="btn btn-sm" href={api.exportDownloadUrl(file.path)}>
                   <Download size={11} /> {t("export.download")}
                 </a>
               </div>
             ))}
           </div>
-          <div className="mt-1 break-all text-[10px] text-[#8a7b62]">{result.export_dir}</div>
+          <div className="mt-1 break-all text-[10px] text-[var(--text-muted)]">{result.export_dir}</div>
         </div>
       ) : null}
     </Modal>

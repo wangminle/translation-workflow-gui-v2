@@ -30,15 +30,15 @@ export function RangeConfirmModal({
           }}>{t("range.confirm")}</Button>
         </>
       }>
-      <div className="mb-2 text-[11px] text-[#6b5a3c]">{t("range.hint")}</div>
+      <div className="mb-2 text-[11px] text-[var(--text-secondary)]">{t("range.hint")}</div>
       {blocks.length ? (
         <div className="max-h-[52vh] overflow-auto scroll-thin">
           {blocks.map((block) => (
-            <div key={block.id} className="border-b border-[#e4dac6] py-1.5 text-[11px]">
+            <div key={block.id} className="border-b border-[var(--line)] py-1.5 text-[11px]">
               <div className="flex items-center gap-2">
                 <Badge tone="plain">{block.id}</Badge>
-                <span className="truncate text-[#6b5a3c]">{(block.cn || "").slice(0, 40)}</span>
-                <span className="ml-auto font-mono text-[9px] text-[#8a7b62]">
+                <span className="truncate text-[var(--text-secondary)]">{(block.cn || "").slice(0, 40)}</span>
+                <span className="ml-auto font-mono text-[9px] text-[var(--text-muted)]">
                   {block.fingerprint.slice(0, 12)}
                 </span>
               </div>
@@ -48,7 +48,7 @@ export function RangeConfirmModal({
             </div>
           ))}
         </div>
-      ) : <div className="p-4 text-center text-[12px] text-[#8a7b62]">{t("workspace.emptyFilter")}</div>}
+      ) : <div className="p-4 text-center text-[12px] text-[var(--text-muted)]">{t("workspace.emptyFilter")}</div>}
     </Modal>
   );
 }

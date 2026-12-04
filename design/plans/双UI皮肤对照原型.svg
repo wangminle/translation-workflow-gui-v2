@@ -1,0 +1,426 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="2240" height="1116" viewBox="0 0 2240 1116" role="img" aria-labelledby="title description">
+<title id="title">翻译审校工作台 · 清衡浅色与靛墨夜读</title>
+<desc id="description">并排展示同一个精审工作区。左侧为默认的清衡浅色，冷雾灰与正文表面融入约一成纸黄。右侧为靛墨夜读，基础表面各融入约一成银灰和淡青，并柔化文字与高亮的明暗反差。两侧的目录、审校操作、中英对照、段落状态与切换按钮位置一致。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}.serif{font-family:"Iowan Old Style","Songti SC","Noto Serif SC",Georgia,serif}.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace}</style>
+<rect x="0" y="0" width="2240" height="1116" fill="#EAEEEF" />
+<text x="48" y="76" fill="#18282E" font-size="42" font-weight="650" text-anchor="start">翻译审校工作台 · 双皮肤对照</text>
+<text x="50" y="113" fill="#485A62" font-size="18" font-weight="400" text-anchor="start">同一批次、同一段落与操作位置。月亮图标是拟新增的切换入口。</text>
+<path d="M48 138H2192" stroke="#CAD4D8" stroke-width="1" />
+<text x="48" y="182" fill="#18282E" font-size="28" font-weight="650" text-anchor="start">清衡浅色</text>
+<text x="193" y="182" fill="#485A62" font-size="16" font-weight="400" text-anchor="start">冷雾灰加一层纸黄 · 靛墨主操作</text>
+<rect x="1031" y="158" width="69" height="30" fill="#DEE5E8" rx="15" />
+<text x="1065.5" y="179" fill="#3B5058" font-size="13" font-weight="650" text-anchor="middle">默认</text>
+<g id="light-preview" transform="translate(48 211)" aria-label="清衡浅色">
+<clipPath id="light-screen"><rect width="1052" height="756" rx="13" /></clipPath><g clip-path="url(#light-screen)">
+<rect x="0" y="0" width="1052" height="756" fill="#F3F3F0" />
+<rect x="0" y="0" width="1052" height="52" fill="#F7F7F2" />
+<path d="M2 3h3c1.5 0 2.5 .5 3 1.5C8.5 3.5 9.5 3 11 3h3v10h-3c-1.5 0-2.5 .3-3 1-.5-.7-1.5-1-3-1H2ZM8 4.5V14" transform="translate(16 17) scale(1.125)" fill="none" stroke="#3647A6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="43" y="31" fill="#17252B" font-size="15" font-weight="650" text-anchor="start" data-max="181">中英对照翻译编辑工作台</text>
+<path d="M5 3H3v11h10V3h-2M5 2h6v3H5ZM5.5 8h5M5.5 11h5" transform="translate(241 19.0) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="261" y="30.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="54">审校计划</text>
+<path d="M4 2h6l3 3v9H4ZM10 2v4h3M6 8.5h5M6 11h5" transform="translate(335 19.0) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="355" y="30.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="30">审计</text>
+<path d="M8 2 13 4v4c0 3-2 5-5 6-3-1-5-3-5-6V4ZM6 8l1.4 1.4L10.4 6" transform="translate(405 19.0) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="425" y="30.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="67">核定与发布</text>
+<path d="M1 8h3l2-4 3 8 2-4h4" transform="translate(512 19.0) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="532" y="30.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="102">注意力试点体检卡</text>
+<rect x="801" y="15" width="115" height="22" fill="#E4F4EB" rx="11" />
+<path d="m3 8 3 3 7-7" transform="translate(808 20) scale(0.75)" fill="none" stroke="#23704F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="824" y="30" fill="#23704F" font-size="11" font-weight="600" text-anchor="start" data-max="89">引擎 · 就绪</text>
+<text x="958.5" y="30.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="60">English</text>
+<rect x="1001" y="12" width="31" height="28" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<path d="M13.3 10.1A5.7 5.7 0 0 1 6 2.7a5.9 5.9 0 1 0 7.3 7.4Z" transform="translate(1010 19.0) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<path d="M0 51.5H1052" stroke="#DCE4EA" stroke-width="1" />
+<rect x="0" y="52" width="180" height="704" fill="#F7F7F2" />
+<path d="M179.5 52L179.5 756" stroke="#DCE4EA" stroke-width="1" />
+<text x="16" y="81" fill="#17252B" font-size="17" font-weight="650" text-anchor="start">日常里的觉察</text>
+<text x="16" y="104" fill="#56666F" font-size="12" font-weight="400" text-anchor="start">示例批次  ·  译稿审校</text>
+<rect x="15" y="119" width="51" height="22" fill="#EDF4FF" rx="11" />
+<text x="40.5" y="134" fill="#1D4E89" font-size="11" font-weight="600" text-anchor="middle" data-max="45">正式</text>
+<rect x="72" y="119" width="59" height="22" fill="#E4F4EB" rx="11" />
+<text x="101.5" y="134" fill="#23704F" font-size="11" font-weight="600" text-anchor="middle" data-max="53">可编辑</text>
+<rect x="15" y="154" width="150" height="29" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<path d="M11 7A4 4 0 1 1 3 7a4 4 0 0 1 8 0Zm-1 3 4 4" transform="translate(24 161.5) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="44" y="172.8" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="116">批次体检</text>
+<path d="M8 2v8m-3-3 3 3 3-3m-8 4v3h10v-3" transform="translate(24 197.0) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="44" y="208.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="116">导出预览</text>
+<path d="M0 230.5H180" stroke="#DCE4EA" stroke-width="1" />
+<text x="16" y="259" fill="#56666F" font-size="12" font-weight="650" text-anchor="start">卷一</text>
+<text x="17" y="286" fill="#4B5366" font-size="13" font-weight="400" text-anchor="start" data-max="145">01  把注意力带回来</text>
+<rect x="17" y="295" width="137" height="3" fill="#DCE4EA" rx="1.5" />
+<rect x="17" y="295" width="114" height="3" fill="#3647A6" rx="1.5" />
+<rect x="8" y="315" width="164" height="39" fill="#E9ECFA" rx="6" />
+<text x="17" y="332" fill="#3647A6" font-size="13" font-weight="600" text-anchor="start" data-max="145">02  在日常中练习</text>
+<rect x="17" y="341" width="137" height="3" fill="#DCE4EA" rx="1.5" />
+<rect x="17" y="341" width="55" height="3" fill="#3647A6" rx="1.5" />
+<text x="17" y="378" fill="#4B5366" font-size="13" font-weight="400" text-anchor="start" data-max="145">03  从一件小事开始</text>
+<rect x="17" y="387" width="137" height="3" fill="#DCE4EA" rx="1.5" />
+<rect x="17" y="387" width="25" height="3" fill="#3647A6" rx="1.5" />
+<text x="17" y="424" fill="#4B5366" font-size="13" font-weight="400" text-anchor="start" data-max="145">04  与分心共处</text>
+<rect x="17" y="433" width="137" height="3" fill="#DCE4EA" rx="1.5" />
+<text x="16" y="481" fill="#56666F" font-size="12" font-weight="650" text-anchor="start">卷二</text>
+<text x="17" y="509" fill="#4B5366" font-size="13" font-weight="400" text-anchor="start" data-max="145">01  把练习带入对话</text>
+<rect x="17" y="518" width="137" height="3" fill="#DCE4EA" rx="1.5" />
+<rect x="180" y="52" width="872" height="122" fill="#F7F7F2" />
+<text x="198" y="81" fill="#17252B" font-size="18" font-weight="650" text-anchor="start" data-max="139">在日常中练习</text>
+<text x="199" y="103" fill="#56666F" font-size="12" font-weight="400" text-anchor="start" data-max="150">台账轨  ·  10 块  ·  40%</text>
+<text x="324" y="103" fill="#56666F" font-size="12" font-weight="600" text-anchor="start">候选 A</text>
+<rect x="348" y="65" width="109" height="29" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<rect x="351" y="68" width="50" height="23" fill="#E9ECFA" rx="6" />
+<text x="376" y="83.8" fill="#3647A6" font-size="12" font-weight="500" text-anchor="middle" data-max="41">对照</text>
+<text x="428" y="83.8" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="41">通读</text>
+<rect x="465" y="66" width="56" height="26" fill="#E9ECFA" rx="6" />
+<text x="493" y="83.3" fill="#3647A6" font-size="12" font-weight="500" text-anchor="middle" data-max="47">全部 10</text>
+<rect x="527" y="66" width="53" height="26" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="553.5" y="83.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="44">阻断 2</text>
+<rect x="586" y="66" width="54" height="26" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="613" y="83.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="45">红线 1</text>
+<rect x="646" y="66" width="73" height="26" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="682.5" y="83.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="64">被拦补丁 1</text>
+<rect x="725" y="66" width="61" height="26" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="755.5" y="83.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="52">待重看 1</text>
+<rect x="792" y="66" width="63" height="26" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="823.5" y="83.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="54">未确认 6</text>
+<rect x="197" y="126" width="147" height="28" fill="#FEFCF5" rx="6" stroke="#7D889B" />
+<path d="M11 7A4 4 0 1 1 3 7a4 4 0 0 1 8 0Zm-1 3 4 4" transform="translate(206 133.0) scale(0.875)" fill="none" stroke="#56666F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="226" y="144.3" fill="#56666F" font-size="12" font-weight="500" text-anchor="start" data-max="113">检索本章 / 全批</text>
+<rect x="350" y="126" width="31" height="28" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<path d="M5 2H2v3m12 0V2h-3m0 12h3v-3m-12 0v3h3" transform="translate(359 133.0) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<rect x="387" y="126" width="89" height="28" fill="#3647A6" rx="6" />
+<path d="m3 8 3 3 7-7" transform="translate(396 133.0) scale(0.875)" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="416" y="144.3" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="start" data-max="55">确认本段</text>
+<rect x="482" y="126" width="156" height="28" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="560.0" y="144.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="147">确认以上已读连续无阻断段</text>
+<path d="M6 4v8m4-8v8" transform="translate(653 133.0) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="673" y="144.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="54">等待答复</text>
+<text x="739" y="144" fill="#56666F" font-size="11" font-weight="400" text-anchor="start">标记</text>
+<text x="783.5" y="144.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="26">漏译</text>
+<text x="820.5" y="144.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="26">错译</text>
+<text x="882.0" y="144.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="75">术语未落实</text>
+<text x="979.0" y="144.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="97">当前有效稿</text>
+<path d="M180 173.5H1052" stroke="#DCE4EA" stroke-width="1" />
+<rect x="180" y="174" width="872" height="47" fill="#F3F3F0" />
+<path d="M2 5h11l-3-3m4 9H3l3 3" transform="translate(200 189) scale(1)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="223" y="204" fill="#17252B" font-size="13" font-weight="650" text-anchor="start">外部校对往返</text>
+<rect x="322" y="186" width="82" height="22" fill="#F0EAFC" rx="11" />
+<text x="363.0" y="201" fill="#6B42C9" font-size="11" font-weight="600" text-anchor="middle" data-max="76">待处置 1</text>
+<rect x="426" y="184" width="89" height="27" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<path d="M8 2v8m-3-3 3 3 3-3m-8 4v3h10v-3" transform="translate(435 190.5) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="452" y="201.8" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="59">导出 Word</text>
+<rect x="517" y="184" width="81" height="27" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="557.5" y="201.8" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="72">导入 Word</text>
+<rect x="604" y="184" width="89" height="27" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="648.5" y="201.8" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="80">导出审核表</text>
+<rect x="699" y="184" width="89" height="27" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="743.5" y="201.8" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="80">导入审核表</text>
+<path d="M8 2 13 4v4c0 3-2 5-5 6-3-1-5-3-5-6V4ZM6 8l1.4 1.4L10.4 6" transform="translate(872 70) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="892" y="83.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="54">核定落稿</text>
+<path d="M8 2 13 4v4c0 3-2 5-5 6-3-1-5-3-5-6V4ZM6 8l1.4 1.4L10.4 6" transform="translate(949 70) scale(0.875)" fill="none" stroke="#4B5366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="969" y="83.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="start" data-max="84">核定与发布</text>
+<path d="M180 220.5H1052" stroke="#DCE4EA" stroke-width="1" />
+<rect x="180" y="221" width="872" height="45" fill="#F7F7F2" />
+<path d="m3 8 3 3 7-7" transform="translate(199 236) scale(0.9375)" fill="none" stroke="#23704F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="223" y="248" fill="#17252B" font-size="12" font-weight="650" text-anchor="start" class="mono">P0004</text>
+<text x="286" y="248" fill="#4B5366" font-size="14" font-weight="400" text-anchor="start" class="serif" data-max="594">A little stillness makes room for what often goes unnoticed.</text>
+<rect x="943" y="232" width="87" height="22" fill="#E4F4EB" rx="11" />
+<path d="m3 8 3 3 7-7" transform="translate(950 237) scale(0.75)" fill="none" stroke="#23704F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="966" y="247" fill="#23704F" font-size="11" font-weight="600" text-anchor="start" data-max="61">已确认</text>
+<path d="M180 265.5H1052" stroke="#DCE4EA" stroke-width="1" />
+<rect x="180" y="266" width="436" height="166" fill="#F5F2E7" />
+<rect x="616" y="266" width="436" height="166" fill="#FEFCF5" />
+<path d="M615.5 266L615.5 710" stroke="#DCE4EA" stroke-width="1" />
+<rect x="180" y="266" width="4" height="166" fill="#4F46E5" />
+<text x="199" y="292" fill="#56666F" font-size="12" font-weight="600" text-anchor="start" class="mono">P0005  ·  p.12</text>
+<rect x="196" y="306" width="296" height="28" fill="#E9ECFA" rx="4" />
+<text x="202" y="326" fill="#17252B" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="290">察觉心走远了，就轻轻把注意力带回来。</text>
+<text x="202" y="356" fill="#17252B" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="395">不必责怪自己，只要重新回到手头的事情。</text>
+<rect x="201" y="383" width="82" height="24" fill="#E9ECFA" rx="6" />
+<text x="242.0" y="399.3" fill="#3647A6" font-size="12" font-weight="500" text-anchor="middle" data-max="73">S1 ↔ E1</text>
+<rect x="290" y="383" width="83" height="24" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="331.5" y="399.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="74">S2 ↔ E2</text>
+<text x="637" y="292" fill="#56666F" font-size="12" font-weight="600" text-anchor="start">候选 A  ·  英文工作稿</text>
+<rect x="931" y="274" width="94" height="24" fill="#FEFCF5" rx="6" stroke="#DCE4EA" />
+<text x="978.0" y="290.3" fill="#4B5366" font-size="12" font-weight="500" text-anchor="middle" data-max="85">意见 1</text>
+<rect x="630" y="306" width="394" height="52" fill="#E9ECFA" rx="5" />
+<text x="638" y="325" fill="#17252B" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="380">When you notice that the mind has wandered,</text>
+<text x="638" y="348" fill="#17252B" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="380">gently bring your attention back.</text>
+<text x="638" y="381" fill="#17252B" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="385">There is no need to blame yourself. Just return</text>
+<text x="638" y="404" fill="#17252B" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="385">to the task at hand.</text>
+<path d="M758 389L758 409" stroke="#3647A6" stroke-width="1.4" />
+<path d="M180 431.5H1052" stroke="#DCE4EA" stroke-width="1" />
+<rect x="180" y="432" width="436" height="139" fill="#F5F2E7" />
+<rect x="616" y="432" width="436" height="139" fill="#FEFCF5" />
+<text x="200" y="458" fill="#56666F" font-size="12" font-weight="600" text-anchor="start" class="mono">P0006  ·  p.12</text>
+<text x="202" y="488" fill="#17252B" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="393">练习不在于让所有念头消失，</text>
+<text x="202" y="514" fill="#17252B" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="393">而在于看清念头是怎样生起的。</text>
+<text x="637" y="458" fill="#56666F" font-size="12" font-weight="600" text-anchor="start">候选 A  ·  英文工作稿</text>
+<rect x="929" y="442" width="96" height="22" fill="#FFF0F1" rx="11" />
+<path d="M3 14V2m0 1c3-2 6 2 10 0v7c-4 2-7-2-10 0" transform="translate(936 447) scale(0.75)" fill="none" stroke="#B42318" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="952" y="457" fill="#B42318" font-size="11" font-weight="600" text-anchor="start" data-max="70">红线 1</text>
+<rect x="634" y="469" width="198" height="25" fill="#FFF0F1" rx="4" />
+<text x="638" y="487" fill="#B42318" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="189">Eliminate every thought</text>
+<text x="839" y="487" fill="#17252B" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="196">and observe</text>
+<path d="M638 491q3-3 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0" stroke="#B42318" stroke-width="1.4" fill="none" />
+<text x="638" y="514" fill="#17252B" font-size="17" font-weight="400" text-anchor="start" class="serif">how thoughts arise.</text>
+<text x="638" y="547" fill="#B42318" font-size="12" font-weight="600" text-anchor="start">确认受阻 · 1 条未决红线</text>
+<path d="M180 570.5H1052" stroke="#DCE4EA" stroke-width="1" />
+<rect x="180" y="571" width="436" height="139" fill="#F5F2E7" />
+<rect x="616" y="571" width="436" height="139" fill="#FEFCF5" />
+<text x="200" y="597" fill="#56666F" font-size="12" font-weight="600" text-anchor="start" class="mono">P0007  ·  p.13</text>
+<text x="202" y="627" fill="#17252B" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="393">也可以从行走开始，留意脚掌触地，</text>
+<text x="202" y="653" fill="#17252B" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="393">体会身体的重量怎样在两脚之间转移。</text>
+<text x="637" y="597" fill="#56666F" font-size="12" font-weight="600" text-anchor="start">候选 A  ·  英文工作稿</text>
+<rect x="929" y="581" width="96" height="22" fill="#FFF3DA" rx="11" />
+<path d="M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0ZM8 5v3l2 1" transform="translate(936 586) scale(0.75)" fill="none" stroke="#8D5409" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="952" y="596" fill="#8D5409" font-size="11" font-weight="600" text-anchor="start" data-max="70">待重看</text>
+<text x="638" y="627" fill="#17252B" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="389">You can also begin by walking. Notice each foot</text>
+<text x="638" y="653" fill="#17252B" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="389">touch the ground and feel your weight shift.</text>
+<path d="M615.5 266L615.5 710" stroke="#DCE4EA" stroke-width="1" />
+<rect x="1042" y="270" width="5" height="417" fill="#F7F7F2" rx="2.5" />
+<rect x="1042" y="281" width="5" height="122" fill="#7D889B" rx="2.5" />
+<rect x="180" y="710" width="872" height="46" fill="#102E33" />
+<text x="198" y="738" fill="#D9E8EA" font-size="12" font-weight="400" text-anchor="start" data-max="388">轨道 台账  ·  结构 r2  ·  流水线 V0.3.2  ·  契约 5/5  ·  覆盖 40%</text>
+<rect x="595" y="722" width="101" height="22" fill="#FFF3DA" rx="11" />
+<path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4Z" transform="translate(602 727) scale(0.75)" fill="none" stroke="#8D5409" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="618" y="737" fill="#8D5409" font-size="11" font-weight="600" text-anchor="start" data-max="75">写入未解锁</text>
+<rect x="704" y="722" width="82" height="22" fill="#E4F4EB" rx="11" />
+<text x="745.0" y="737" fill="#23704F" font-size="11" font-weight="600" text-anchor="middle" data-max="76">审计链正常</text>
+<text x="798" y="737" fill="#D9E8EA" font-size="12" font-weight="600" text-anchor="start">已保存</text>
+<text x="877" y="737" fill="#D9E8EA" font-size="12" font-weight="500" text-anchor="start" class="mono">P0005  /  5·10</text>
+<path d="M4 9l4-4 4 4" transform="translate(993 725) scale(0.9375)" fill="none" stroke="#D9E8EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<path d="M4 6l4 4 4-4" transform="translate(1017 725) scale(0.9375)" fill="none" stroke="#D9E8EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+</g>
+<rect x="0.5" y="0.5" width="1051" height="755" fill="none" rx="13" stroke="#DCE4EA" />
+</g>
+<path d="M48 993H1100" stroke="#CAD4D8" stroke-width="1" />
+<rect x="48" y="1021" width="29" height="29" fill="#F3F3F0" rx="6" stroke="#BDC9CD" />
+<text x="87" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">画布</text>
+<text x="87" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#F3F3F0</text>
+<rect x="198" y="1021" width="29" height="29" fill="#F5F2E7" rx="6" stroke="#BDC9CD" />
+<text x="237" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">源文</text>
+<text x="237" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#F5F2E7</text>
+<rect x="348" y="1021" width="29" height="29" fill="#3647A6" rx="6" stroke="#BDC9CD" />
+<text x="387" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">主操作</text>
+<text x="387" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#3647A6</text>
+<rect x="498" y="1021" width="29" height="29" fill="#23704F" rx="6" stroke="#BDC9CD" />
+<text x="537" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">已确认</text>
+<text x="537" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#23704F</text>
+<rect x="648" y="1021" width="29" height="29" fill="#B42318" rx="6" stroke="#BDC9CD" />
+<text x="687" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">红线</text>
+<text x="687" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#B42318</text>
+<rect x="798" y="1021" width="29" height="29" fill="#8D5409" rx="6" stroke="#BDC9CD" />
+<text x="837" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">待重看</text>
+<text x="837" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#8D5409</text>
+<rect x="948" y="1021" width="29" height="29" fill="#6B42C9" rx="6" stroke="#BDC9CD" />
+<text x="987" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">提案</text>
+<text x="987" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#6B42C9</text>
+<text x="1140" y="182" fill="#18282E" font-size="28" font-weight="650" text-anchor="start">靛墨夜读</text>
+<text x="1285" y="182" fill="#485A62" font-size="16" font-weight="400" text-anchor="start">银灰与淡青融入底色 · 柔和灰蓝主操作</text>
+<rect x="2123" y="158" width="69" height="30" fill="#DEE5E8" rx="15" />
+<text x="2157.5" y="179" fill="#3B5058" font-size="13" font-weight="650" text-anchor="middle">可选</text>
+<g id="night-preview" transform="translate(1140 211)" aria-label="靛墨夜读">
+<clipPath id="night-screen"><rect width="1052" height="756" rx="13" /></clipPath><g clip-path="url(#night-screen)">
+<rect x="0" y="0" width="1052" height="756" fill="#323941" />
+<rect x="0" y="0" width="1052" height="52" fill="#363E49" />
+<path d="M2 3h3c1.5 0 2.5 .5 3 1.5C8.5 3.5 9.5 3 11 3h3v10h-3c-1.5 0-2.5 .3-3 1-.5-.7-1.5-1-3-1H2ZM8 4.5V14" transform="translate(16 17) scale(1.125)" fill="none" stroke="#A8BED2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="43" y="31" fill="#D3DCE1" font-size="15" font-weight="650" text-anchor="start" data-max="181">中英对照翻译编辑工作台</text>
+<path d="M5 3H3v11h10V3h-2M5 2h6v3H5ZM5.5 8h5M5.5 11h5" transform="translate(241 19.0) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="261" y="30.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="54">审校计划</text>
+<path d="M4 2h6l3 3v9H4ZM10 2v4h3M6 8.5h5M6 11h5" transform="translate(335 19.0) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="355" y="30.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="30">审计</text>
+<path d="M8 2 13 4v4c0 3-2 5-5 6-3-1-5-3-5-6V4ZM6 8l1.4 1.4L10.4 6" transform="translate(405 19.0) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="425" y="30.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="67">核定与发布</text>
+<path d="M1 8h3l2-4 3 8 2-4h4" transform="translate(512 19.0) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="532" y="30.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="102">注意力试点体检卡</text>
+<rect x="801" y="15" width="115" height="22" fill="#2E473D" rx="11" />
+<path d="m3 8 3 3 7-7" transform="translate(808 20) scale(0.75)" fill="none" stroke="#9BCDB1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="824" y="30" fill="#9BCDB1" font-size="11" font-weight="600" text-anchor="start" data-max="89">引擎 · 就绪</text>
+<text x="958.5" y="30.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="60">English</text>
+<rect x="1001" y="12" width="31" height="28" fill="#3B4C5D" rx="6" />
+<path d="M13.3 10.1A5.7 5.7 0 0 1 6 2.7a5.9 5.9 0 1 0 7.3 7.4Z" transform="translate(1010 19.0) scale(0.875)" fill="none" stroke="#C1D5E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<path d="M0 51.5H1052" stroke="#4E5864" stroke-width="1" />
+<rect x="0" y="52" width="180" height="704" fill="#363E49" />
+<path d="M179.5 52L179.5 756" stroke="#4E5864" stroke-width="1" />
+<text x="16" y="81" fill="#D3DCE1" font-size="17" font-weight="650" text-anchor="start">日常里的觉察</text>
+<text x="16" y="104" fill="#B6C3CD" font-size="12" font-weight="400" text-anchor="start">示例批次  ·  译稿审校</text>
+<rect x="15" y="119" width="51" height="22" fill="#35475A" rx="11" />
+<text x="40.5" y="134" fill="#ACC8E3" font-size="11" font-weight="600" text-anchor="middle" data-max="45">正式</text>
+<rect x="72" y="119" width="59" height="22" fill="#2E473D" rx="11" />
+<text x="101.5" y="134" fill="#9BCDB1" font-size="11" font-weight="600" text-anchor="middle" data-max="53">可编辑</text>
+<rect x="15" y="154" width="150" height="29" fill="#3A424E" rx="6" stroke="#4E5864" />
+<path d="M11 7A4 4 0 1 1 3 7a4 4 0 0 1 8 0Zm-1 3 4 4" transform="translate(24 161.5) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="44" y="172.8" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="116">批次体检</text>
+<path d="M8 2v8m-3-3 3 3 3-3m-8 4v3h10v-3" transform="translate(24 197.0) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="44" y="208.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="116">导出预览</text>
+<path d="M0 230.5H180" stroke="#4E5864" stroke-width="1" />
+<text x="16" y="259" fill="#B6C3CD" font-size="12" font-weight="650" text-anchor="start">卷一</text>
+<text x="17" y="286" fill="#BEC9D1" font-size="13" font-weight="400" text-anchor="start" data-max="145">01  把注意力带回来</text>
+<rect x="17" y="295" width="137" height="3" fill="#4E5864" rx="1.5" />
+<rect x="17" y="295" width="114" height="3" fill="#A8BED2" rx="1.5" />
+<rect x="8" y="315" width="164" height="39" fill="#3B4C5D" rx="6" />
+<text x="17" y="332" fill="#C1D5E2" font-size="13" font-weight="600" text-anchor="start" data-max="145">02  在日常中练习</text>
+<rect x="17" y="341" width="137" height="3" fill="#4E5864" rx="1.5" />
+<rect x="17" y="341" width="55" height="3" fill="#A8BED2" rx="1.5" />
+<text x="17" y="378" fill="#BEC9D1" font-size="13" font-weight="400" text-anchor="start" data-max="145">03  从一件小事开始</text>
+<rect x="17" y="387" width="137" height="3" fill="#4E5864" rx="1.5" />
+<rect x="17" y="387" width="25" height="3" fill="#A8BED2" rx="1.5" />
+<text x="17" y="424" fill="#BEC9D1" font-size="13" font-weight="400" text-anchor="start" data-max="145">04  与分心共处</text>
+<rect x="17" y="433" width="137" height="3" fill="#4E5864" rx="1.5" />
+<text x="16" y="481" fill="#B6C3CD" font-size="12" font-weight="650" text-anchor="start">卷二</text>
+<text x="17" y="509" fill="#BEC9D1" font-size="13" font-weight="400" text-anchor="start" data-max="145">01  把练习带入对话</text>
+<rect x="17" y="518" width="137" height="3" fill="#4E5864" rx="1.5" />
+<rect x="180" y="52" width="872" height="122" fill="#363E49" />
+<text x="198" y="81" fill="#D3DCE1" font-size="18" font-weight="650" text-anchor="start" data-max="139">在日常中练习</text>
+<text x="199" y="103" fill="#B6C3CD" font-size="12" font-weight="400" text-anchor="start" data-max="150">台账轨  ·  10 块  ·  40%</text>
+<text x="324" y="103" fill="#B6C3CD" font-size="12" font-weight="600" text-anchor="start">候选 A</text>
+<rect x="348" y="65" width="109" height="29" fill="#3A424E" rx="6" stroke="#4E5864" />
+<rect x="351" y="68" width="50" height="23" fill="#3B4C5D" rx="6" />
+<text x="376" y="83.8" fill="#C1D5E2" font-size="12" font-weight="500" text-anchor="middle" data-max="41">对照</text>
+<text x="428" y="83.8" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="41">通读</text>
+<rect x="465" y="66" width="56" height="26" fill="#3B4C5D" rx="6" />
+<text x="493" y="83.3" fill="#C1D5E2" font-size="12" font-weight="500" text-anchor="middle" data-max="47">全部 10</text>
+<rect x="527" y="66" width="53" height="26" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="553.5" y="83.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="44">阻断 2</text>
+<rect x="586" y="66" width="54" height="26" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="613" y="83.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="45">红线 1</text>
+<rect x="646" y="66" width="73" height="26" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="682.5" y="83.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="64">被拦补丁 1</text>
+<rect x="725" y="66" width="61" height="26" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="755.5" y="83.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="52">待重看 1</text>
+<rect x="792" y="66" width="63" height="26" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="823.5" y="83.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="54">未确认 6</text>
+<rect x="197" y="126" width="147" height="28" fill="#3A424E" rx="6" stroke="#94A1AE" />
+<path d="M11 7A4 4 0 1 1 3 7a4 4 0 0 1 8 0Zm-1 3 4 4" transform="translate(206 133.0) scale(0.875)" fill="none" stroke="#B6C3CD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="226" y="144.3" fill="#B6C3CD" font-size="12" font-weight="500" text-anchor="start" data-max="113">检索本章 / 全批</text>
+<rect x="350" y="126" width="31" height="28" fill="#3A424E" rx="6" stroke="#4E5864" />
+<path d="M5 2H2v3m12 0V2h-3m0 12h3v-3m-12 0v3h3" transform="translate(359 133.0) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<rect x="387" y="126" width="89" height="28" fill="#A8BED2" rx="6" />
+<path d="m3 8 3 3 7-7" transform="translate(396 133.0) scale(0.875)" fill="none" stroke="#1D2731" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="416" y="144.3" fill="#1D2731" font-size="12" font-weight="500" text-anchor="start" data-max="55">确认本段</text>
+<rect x="482" y="126" width="156" height="28" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="560.0" y="144.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="147">确认以上已读连续无阻断段</text>
+<path d="M6 4v8m4-8v8" transform="translate(653 133.0) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="673" y="144.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="54">等待答复</text>
+<text x="739" y="144" fill="#B6C3CD" font-size="11" font-weight="400" text-anchor="start">标记</text>
+<text x="783.5" y="144.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="26">漏译</text>
+<text x="820.5" y="144.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="26">错译</text>
+<text x="882.0" y="144.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="75">术语未落实</text>
+<text x="979.0" y="144.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="97">当前有效稿</text>
+<path d="M180 173.5H1052" stroke="#4E5864" stroke-width="1" />
+<rect x="180" y="174" width="872" height="47" fill="#323941" />
+<path d="M2 5h11l-3-3m4 9H3l3 3" transform="translate(200 189) scale(1)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="223" y="204" fill="#D3DCE1" font-size="13" font-weight="650" text-anchor="start">外部校对往返</text>
+<rect x="322" y="186" width="82" height="22" fill="#463E58" rx="11" />
+<text x="363.0" y="201" fill="#C6B5E8" font-size="11" font-weight="600" text-anchor="middle" data-max="76">待处置 1</text>
+<rect x="426" y="184" width="89" height="27" fill="#3A424E" rx="6" stroke="#4E5864" />
+<path d="M8 2v8m-3-3 3 3 3-3m-8 4v3h10v-3" transform="translate(435 190.5) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="452" y="201.8" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="59">导出 Word</text>
+<rect x="517" y="184" width="81" height="27" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="557.5" y="201.8" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="72">导入 Word</text>
+<rect x="604" y="184" width="89" height="27" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="648.5" y="201.8" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="80">导出审核表</text>
+<rect x="699" y="184" width="89" height="27" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="743.5" y="201.8" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="80">导入审核表</text>
+<path d="M8 2 13 4v4c0 3-2 5-5 6-3-1-5-3-5-6V4ZM6 8l1.4 1.4L10.4 6" transform="translate(872 70) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="892" y="83.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="54">核定落稿</text>
+<path d="M8 2 13 4v4c0 3-2 5-5 6-3-1-5-3-5-6V4ZM6 8l1.4 1.4L10.4 6" transform="translate(949 70) scale(0.875)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="969" y="83.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" data-max="84">核定与发布</text>
+<path d="M180 220.5H1052" stroke="#4E5864" stroke-width="1" />
+<rect x="180" y="221" width="872" height="45" fill="#363E49" />
+<path d="m3 8 3 3 7-7" transform="translate(199 236) scale(0.9375)" fill="none" stroke="#9BCDB1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="223" y="248" fill="#D3DCE1" font-size="12" font-weight="650" text-anchor="start" class="mono">P0004</text>
+<text x="286" y="248" fill="#BEC9D1" font-size="14" font-weight="400" text-anchor="start" class="serif" data-max="594">A little stillness makes room for what often goes unnoticed.</text>
+<rect x="943" y="232" width="87" height="22" fill="#2E473D" rx="11" />
+<path d="m3 8 3 3 7-7" transform="translate(950 237) scale(0.75)" fill="none" stroke="#9BCDB1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="966" y="247" fill="#9BCDB1" font-size="11" font-weight="600" text-anchor="start" data-max="61">已确认</text>
+<path d="M180 265.5H1052" stroke="#4E5864" stroke-width="1" />
+<rect x="180" y="266" width="436" height="166" fill="#373E49" />
+<rect x="616" y="266" width="436" height="166" fill="#3A424E" />
+<path d="M615.5 266L615.5 710" stroke="#4E5864" stroke-width="1" />
+<rect x="180" y="266" width="4" height="166" fill="#A8BED2" />
+<text x="199" y="292" fill="#B6C3CD" font-size="12" font-weight="600" text-anchor="start" class="mono">P0005  ·  p.12</text>
+<rect x="196" y="306" width="296" height="28" fill="#3B4C5D" rx="4" />
+<text x="202" y="326" fill="#D3DCE1" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="290">察觉心走远了，就轻轻把注意力带回来。</text>
+<text x="202" y="356" fill="#D3DCE1" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="395">不必责怪自己，只要重新回到手头的事情。</text>
+<rect x="201" y="383" width="82" height="24" fill="#3B4C5D" rx="6" />
+<text x="242.0" y="399.3" fill="#C1D5E2" font-size="12" font-weight="500" text-anchor="middle" data-max="73">S1 ↔ E1</text>
+<rect x="290" y="383" width="83" height="24" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="331.5" y="399.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="74">S2 ↔ E2</text>
+<text x="637" y="292" fill="#B6C3CD" font-size="12" font-weight="600" text-anchor="start">候选 A  ·  英文工作稿</text>
+<rect x="931" y="274" width="94" height="24" fill="#3A424E" rx="6" stroke="#4E5864" />
+<text x="978.0" y="290.3" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="middle" data-max="85">意见 1</text>
+<rect x="630" y="306" width="394" height="52" fill="#3B4C5D" rx="5" />
+<text x="638" y="325" fill="#D3DCE1" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="380">When you notice that the mind has wandered,</text>
+<text x="638" y="348" fill="#D3DCE1" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="380">gently bring your attention back.</text>
+<text x="638" y="381" fill="#D3DCE1" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="385">There is no need to blame yourself. Just return</text>
+<text x="638" y="404" fill="#D3DCE1" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="385">to the task at hand.</text>
+<path d="M758 389L758 409" stroke="#A8BED2" stroke-width="1.4" />
+<path d="M180 431.5H1052" stroke="#4E5864" stroke-width="1" />
+<rect x="180" y="432" width="436" height="139" fill="#373E49" />
+<rect x="616" y="432" width="436" height="139" fill="#3A424E" />
+<text x="200" y="458" fill="#B6C3CD" font-size="12" font-weight="600" text-anchor="start" class="mono">P0006  ·  p.12</text>
+<text x="202" y="488" fill="#D3DCE1" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="393">练习不在于让所有念头消失，</text>
+<text x="202" y="514" fill="#D3DCE1" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="393">而在于看清念头是怎样生起的。</text>
+<text x="637" y="458" fill="#B6C3CD" font-size="12" font-weight="600" text-anchor="start">候选 A  ·  英文工作稿</text>
+<rect x="929" y="442" width="96" height="22" fill="#533736" rx="11" />
+<path d="M3 14V2m0 1c3-2 6 2 10 0v7c-4 2-7-2-10 0" transform="translate(936 447) scale(0.75)" fill="none" stroke="#F7A398" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="952" y="457" fill="#F7A398" font-size="11" font-weight="600" text-anchor="start" data-max="70">红线 1</text>
+<rect x="634" y="469" width="198" height="25" fill="#533736" rx="4" />
+<text x="638" y="487" fill="#F7A398" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="189">Eliminate every thought</text>
+<text x="839" y="487" fill="#D3DCE1" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="196">and observe</text>
+<path d="M638 491q3-3 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0" stroke="#F7A398" stroke-width="1.4" fill="none" />
+<text x="638" y="514" fill="#D3DCE1" font-size="17" font-weight="400" text-anchor="start" class="serif">how thoughts arise.</text>
+<text x="638" y="547" fill="#F7A398" font-size="12" font-weight="600" text-anchor="start">确认受阻 · 1 条未决红线</text>
+<path d="M180 570.5H1052" stroke="#4E5864" stroke-width="1" />
+<rect x="180" y="571" width="436" height="139" fill="#373E49" />
+<rect x="616" y="571" width="436" height="139" fill="#3A424E" />
+<text x="200" y="597" fill="#B6C3CD" font-size="12" font-weight="600" text-anchor="start" class="mono">P0007  ·  p.13</text>
+<text x="202" y="627" fill="#D3DCE1" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="393">也可以从行走开始，留意脚掌触地，</text>
+<text x="202" y="653" fill="#D3DCE1" font-size="16" font-weight="400" text-anchor="start" class="serif" data-max="393">体会身体的重量怎样在两脚之间转移。</text>
+<text x="637" y="597" fill="#B6C3CD" font-size="12" font-weight="600" text-anchor="start">候选 A  ·  英文工作稿</text>
+<rect x="929" y="581" width="96" height="22" fill="#4B3D2B" rx="11" />
+<path d="M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0ZM8 5v3l2 1" transform="translate(936 586) scale(0.75)" fill="none" stroke="#E8C17A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="952" y="596" fill="#E8C17A" font-size="11" font-weight="600" text-anchor="start" data-max="70">待重看</text>
+<text x="638" y="627" fill="#D3DCE1" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="389">You can also begin by walking. Notice each foot</text>
+<text x="638" y="653" fill="#D3DCE1" font-size="17" font-weight="400" text-anchor="start" class="serif" data-max="389">touch the ground and feel your weight shift.</text>
+<path d="M615.5 266L615.5 710" stroke="#4E5864" stroke-width="1" />
+<rect x="1042" y="270" width="5" height="417" fill="#363E49" rx="2.5" />
+<rect x="1042" y="281" width="5" height="122" fill="#94A1AE" rx="2.5" />
+<rect x="180" y="710" width="872" height="46" fill="#2F363D" />
+<text x="198" y="738" fill="#BEC9D1" font-size="12" font-weight="400" text-anchor="start" data-max="388">轨道 台账  ·  结构 r2  ·  流水线 V0.3.2  ·  契约 5/5  ·  覆盖 40%</text>
+<rect x="595" y="722" width="101" height="22" fill="#4B3D2B" rx="11" />
+<path d="M5 7V5a3 3 0 0 1 6 0v2M4 7h8v7H4Z" transform="translate(602 727) scale(0.75)" fill="none" stroke="#E8C17A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<text x="618" y="737" fill="#E8C17A" font-size="11" font-weight="600" text-anchor="start" data-max="75">写入未解锁</text>
+<rect x="704" y="722" width="82" height="22" fill="#2E473D" rx="11" />
+<text x="745.0" y="737" fill="#9BCDB1" font-size="11" font-weight="600" text-anchor="middle" data-max="76">审计链正常</text>
+<text x="798" y="737" fill="#BEC9D1" font-size="12" font-weight="600" text-anchor="start">已保存</text>
+<text x="877" y="737" fill="#BEC9D1" font-size="12" font-weight="500" text-anchor="start" class="mono">P0005  /  5·10</text>
+<path d="M4 9l4-4 4 4" transform="translate(993 725) scale(0.9375)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+<path d="M4 6l4 4 4-4" transform="translate(1017 725) scale(0.9375)" fill="none" stroke="#BEC9D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+</g>
+<rect x="0.5" y="0.5" width="1051" height="755" fill="none" rx="13" stroke="#4E5864" />
+</g>
+<path d="M1140 993H2192" stroke="#CAD4D8" stroke-width="1" />
+<rect x="1140" y="1021" width="29" height="29" fill="#323941" rx="6" stroke="#BDC9CD" />
+<text x="1179" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">画布</text>
+<text x="1179" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#323941</text>
+<rect x="1290" y="1021" width="29" height="29" fill="#373E49" rx="6" stroke="#BDC9CD" />
+<text x="1329" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">源文</text>
+<text x="1329" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#373E49</text>
+<rect x="1440" y="1021" width="29" height="29" fill="#A8BED2" rx="6" stroke="#BDC9CD" />
+<text x="1479" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">主操作</text>
+<text x="1479" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#A8BED2</text>
+<rect x="1590" y="1021" width="29" height="29" fill="#9BCDB1" rx="6" stroke="#BDC9CD" />
+<text x="1629" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">已确认</text>
+<text x="1629" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#9BCDB1</text>
+<rect x="1740" y="1021" width="29" height="29" fill="#F7A398" rx="6" stroke="#BDC9CD" />
+<text x="1779" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">红线</text>
+<text x="1779" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#F7A398</text>
+<rect x="1890" y="1021" width="29" height="29" fill="#E8C17A" rx="6" stroke="#BDC9CD" />
+<text x="1929" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">待重看</text>
+<text x="1929" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#E8C17A</text>
+<rect x="2040" y="1021" width="29" height="29" fill="#C6B5E8" rx="6" stroke="#BDC9CD" />
+<text x="2079" y="1031" fill="#24363D" font-size="13" font-weight="600" text-anchor="start">提案</text>
+<text x="2079" y="1049" fill="#485A62" font-size="12" font-weight="400" text-anchor="start" class="mono">#C6B5E8</text>
+<text x="48" y="1093" fill="#485A62" font-size="13" font-weight="400" text-anchor="start">示意数据  ·  当前段、红线和待重看的状态在两种配色中一一对应。</text>
+</svg>

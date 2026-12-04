@@ -110,14 +110,14 @@ export function BlockRow(props: BlockRowProps) {
     const summary = (text || block.en).slice(0, 120);
     return (
       <div
-        className="flex cursor-pointer items-center gap-2 border-b border-[#e4dac6] bg-[#f8f5ea] px-4 py-1.5 text-[12px] text-[#6b5a3c]"
+        className="flex cursor-pointer items-center gap-2 border-b border-[var(--line)] bg-[var(--surface-muted)] px-4 py-1.5 text-[12px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"
         onClick={onActivate}
         data-confirmed="true"
       >
-        <span className="text-[var(--green)]">✓</span>
-        <span className="shrink-0 font-medium">{block.id}</span>
+        <span className="text-[var(--success-text)]">✓</span>
+        <span className="shrink-0 font-medium text-[var(--text)]">{block.id}</span>
         <span className="truncate">{summary}</span>
-        <span className="ml-auto shrink-0 text-[10px]">{t("workspace.checked")}</span>
+        <span className="ml-auto shrink-0 text-[10px]"><Badge tone="green">{t("workspace.checked")}</Badge></span>
       </div>
     );
   }
@@ -211,19 +211,19 @@ export function BlockRow(props: BlockRowProps) {
           {block.has_draft ? <Badge tone="purple">{t("workspace.draft")}</Badge> : null}
           <span className="ml-auto flex items-center gap-2">
             {block.opinions.length ? (
-              <button className="inline-flex items-center gap-1 text-[10px] text-[#8a7b62]"
+              <button className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)] hover:text-[var(--text)]"
                 onClick={(event) => { event.stopPropagation(); onActivate(); onOpenOpinions(); }}>
                 <MessageSquare size={11} /> {block.opinions.length}
               </button>
             ) : null}
             {guards.length ? (
-              <button className="inline-flex items-center gap-1 text-[10px] text-[var(--purple)]"
+              <button className="inline-flex items-center gap-1 text-[10px] text-[var(--ai-text)]"
                 onClick={(event) => { event.stopPropagation(); onActivate(); onOpenGuard(); }}>
                 <ShieldAlert size={11} /> {t("workspace.guard")}
               </button>
             ) : null}
             {active ? (
-              <button className="text-[10px] text-[#8a7b62]" onClick={(event) => {
+              <button className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text)]" onClick={(event) => {
                 event.stopPropagation(); onToggleSentence();
               }}>S</button>
             ) : null}
@@ -253,7 +253,7 @@ export function BlockRow(props: BlockRowProps) {
               const key = finding.code + ":" + (finding.span?.join("-") ?? "");
               const decision = qcDecisions[key];
               return (
-                <span key={index} className="inline-flex items-center gap-1 text-[#6b5a3c]"
+                <span key={index} className="inline-flex items-center gap-1 text-[var(--text-secondary)]"
                   title={finding.suggestion}>
                   <span>{finding.code} {finding.message}</span>
                   {decision ? (
@@ -281,13 +281,13 @@ export function BlockRow(props: BlockRowProps) {
         ) : null}
 
         {block.stale_reasons.length ? (
-          <div className="mt-1.5 text-[10px] text-[#8a7b62]">
+          <div className="mt-1.5 text-[10px] text-[var(--text-muted)]">
             {block.stale_reasons.join("；")}
           </div>
         ) : null}
 
         {active && (block.confirmed || block.has_draft) ? (
-          <div className="mt-1.5 flex items-center gap-2 text-[10px] text-[#8a7b62]">
+          <div className="mt-1.5 flex items-center gap-2 text-[10px] text-[var(--text-muted)]">
             <span>{saveState === "saving" ? t("workspace.saving") : saveState === "saved" ? t("workspace.saved") : null}</span>
             {block.confirmed && !block.has_draft ? (
               <button className="inline-flex items-center gap-0.5" onClick={(event) => {

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="#17252B" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">清衡 UI · 01 我的审校计划</title>
+  <desc id="desc">冷雾灰与深墨青配色的翻译审校首页，包含继续上次位置、今日目标、批次进度、问题摘要和只读状态。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .h1{font-size:30px;font-weight:700;letter-spacing:-.5px}.h2{font-size:20px;font-weight:650}.h3{font-size:16px;font-weight:650}
+      .body{font-size:14px}.small{font-size:12px}.tiny{font-size:11px}.muted{fill:#61727B}.faint{fill:#8A99A1}.white{fill:#FFF}.indigo{fill:#4F46E5}.green{fill:#18794E}.amber{fill:#965A00}.red{fill:#C23B4A}.mono{font-family:"SFMono-Regular",Consolas,monospace}.serif{font-family:Georgia,"Songti SC",serif}
+      .card{fill:#FFF;stroke:#DCE4EA;stroke-width:1}.soft{fill:#F8FAFC}.line{stroke:#DCE4EA;stroke-width:1}.icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#17363B" flood-opacity=".07"/></filter>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173E43"/><stop offset="1" stop-color="#245C60"/></linearGradient>
+    <linearGradient id="progress" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7770F2"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#F3F6FA"/>
+  <rect width="72" height="1000" fill="#102E33"/>
+  <rect x="16" y="16" width="40" height="40" rx="12" fill="#D9F3EC"/>
+  <path d="M26 28c5-3 9-3 10-2v18c-3-2-7-2-10 0zm20 0c-5-3-9-3-10-2v18c3-2 7-2 10 0z" fill="none" stroke="#17474A" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="10" y="92" width="52" height="52" rx="14" fill="#245159"/>
+  <rect x="10" y="92" width="3" height="52" rx="1.5" fill="#84E0CD"/>
+  <g color="#D9F3EC"><path class="icon" d="M25 107h22v22H25zM31 107v-5h10v5M31 118h10"/></g>
+  <g color="#83A5A9"><path class="icon" d="M25 171h8v18h-8zm14-7h8v25h-8zM25 201h22M25 250l8-8 6 6 10-12M25 262h24M25 318h24M29 310h16M33 302h8"/></g>
+  <circle cx="49" cy="230" r="4" fill="#F4B860"/>
+  <g color="#83A5A9"><path class="icon" d="M25 382h24v18H25zM29 378v6M45 378v6M29 390h16"/></g>
+  <circle cx="36" cy="944" r="19" fill="#285158"/><text x="36" y="950" text-anchor="middle" class="body white" font-weight="650">林</text>
+  <rect x="72" width="1528" height="64" fill="#FFF"/>
+  <line x1="72" y1="64" x2="1600" y2="64" class="line"/>
+  <text x="104" y="39" class="h3">清衡 <tspan class="muted" font-weight="400">/ 翻译审校工作台</tspan></text>
+  <rect x="1070" y="18" width="150" height="30" rx="15" fill="#EDF4FF"/><circle cx="1087" cy="33" r="4" fill="#2563EB"/><text x="1099" y="38" class="small" fill="#2C56A5">正式批次 · 受控写</text>
+  <rect x="1234" y="18" width="160" height="30" rx="15" fill="#EAF7F0"/><circle cx="1251" cy="33" r="4" fill="#23A36D"/><text x="1263" y="38" class="small green">引擎就绪 · V0.3.2</text>
+  <rect x="1410" y="16" width="54" height="32" rx="9" fill="#F8FAFC" stroke="#DCE4EA"/><text x="1437" y="37" text-anchor="middle" class="small">中 / EN</text>
+  <circle cx="1510" cy="32" r="17" fill="#EEF0FF"/><path d="M1503 34h14M1510 27v14" stroke="#4F46E5" stroke-width="1.6"/>
+
+  <text x="104" y="120" class="h1">我的审校计划</text>
+  <text x="104" y="149" class="body muted">从上次停下的地方继续，先处理真正阻断交付的问题。</text>
+  <rect x="1352" y="102" width="184" height="40" rx="10" fill="#4F46E5"/><text x="1444" y="127" text-anchor="middle" class="body white" font-weight="600">＋ 登记翻译批次</text>
+
+  <g filter="url(#shadow)"><rect x="104" y="184" width="956" height="238" rx="18" fill="url(#hero)"/></g>
+  <rect x="132" y="210" width="106" height="26" rx="13" fill="#326268"/><circle cx="149" cy="223" r="4" fill="#84E0CD"/><text x="160" y="228" class="small" fill="#D9F3EC">继续上次位置</text>
+  <text x="132" y="276" class="h1 white">快乐之源</text>
+  <text x="132" y="303" class="body" fill="#BFD8D8">20261119-快乐之源 · 卷一 · 人生苦旅</text>
+  <rect x="132" y="324" width="248" height="70" rx="12" fill="#F7FCFB" fill-opacity=".1" stroke="#6E9395" stroke-opacity=".45"/>
+  <text x="150" y="350" class="small" fill="#BFD8D8">上次读到</text><text x="150" y="377" class="body white" font-weight="600">第 3 段 · U03-P0003 <tspan fill="#84E0CD">· 草稿已保存</tspan></text>
+  <rect x="404" y="324" width="176" height="70" rx="12" fill="#F7FCFB" fill-opacity=".08"/>
+  <text x="422" y="350" class="small" fill="#BFD8D8">本章核定</text><text x="422" y="378" class="h2 white">12 <tspan class="body" fill="#BFD8D8">/ 17 段</tspan></text>
+  <rect x="700" y="329" width="320" height="48" rx="12" fill="#E5A94F"/>
+  <text x="860" y="359" text-anchor="middle" class="body" fill="#17363B" font-weight="700">继续审校 <tspan>→</tspan></text>
+  <text x="860" y="398" text-anchor="middle" class="tiny" fill="#BFD8D8">恢复章节、段落、筛选与滚动位置</text>
+
+  <rect x="1084" y="184" width="452" height="238" rx="18" class="card"/>
+  <text x="1112" y="218" class="h3">今日节奏</text><text x="1508" y="218" text-anchor="end" class="small muted">目标 12 段 / 天</text>
+  <circle cx="1180" cy="309" r="58" fill="none" stroke="#EDF0F5" stroke-width="12"/>
+  <circle cx="1180" cy="309" r="58" fill="none" stroke="url(#progress)" stroke-width="12" stroke-linecap="round" stroke-dasharray="243 365" transform="rotate(-90 1180 309)"/>
+  <text x="1180" y="307" text-anchor="middle" class="h1">8</text><text x="1180" y="330" text-anchor="middle" class="small muted">/ 12 段</text>
+  <text x="1270" y="278" class="small muted">已专注</text><text x="1270" y="303" class="h2">46 分钟</text>
+  <text x="1270" y="337" class="small muted">待处理结果</text><text x="1270" y="362" class="h2">2 <tspan class="small indigo">条 AI 提案 →</tspan></text>
+  <line x1="1112" y1="390" x2="1508" y2="390" class="line"/><text x="1112" y="409" class="tiny muted">完成目标后仍保留当前上下文，不自动跳章</text>
+
+  <rect x="104" y="446" width="346" height="112" rx="14" class="card"/><text x="128" y="476" class="small muted">本周已核定</text><text x="128" y="520" class="h1">86 <tspan class="body muted" font-weight="400">段</tspan></text><rect x="338" y="474" width="86" height="26" rx="13" fill="#EAF7F0"/><text x="381" y="492" text-anchor="middle" class="small green">↑ 18%</text>
+  <rect x="466" y="446" width="346" height="112" rx="14" class="card"/><text x="490" y="476" class="small muted">待我处理</text><text x="490" y="520" class="h1">7 <tspan class="body muted" font-weight="400">项</tspan></text><circle cx="748" cy="489" r="20" fill="#FFF0F1"/><text x="748" y="495" text-anchor="middle" class="h3 red">2</text><text x="718" y="527" class="tiny red">阻断</text>
+  <rect x="828" y="446" width="346" height="112" rx="14" class="card"/><text x="852" y="476" class="small muted">未落稿草稿</text><text x="852" y="520" class="h1">3 <tspan class="body muted" font-weight="400">段</tspan></text><text x="1084" y="513" class="small indigo">查看变更 →</text>
+  <rect x="1190" y="446" width="346" height="112" rx="14" class="card"/><text x="1214" y="476" class="small muted">审计与证据</text><text x="1214" y="520" class="h2 green">链完整</text><circle cx="1485" cy="499" r="20" fill="#EAF7F0"/><path d="M1476 499l6 6 12-13" fill="none" stroke="#18794E" stroke-width="2.4"/>
+
+  <text x="104" y="610" class="h2">翻译批次</text>
+  <rect x="288" y="585" width="64" height="30" rx="15" fill="#E8E7FF"/><text x="320" y="605" text-anchor="middle" class="small indigo">全部 5</text>
+  <rect x="360" y="585" width="64" height="30" rx="15" fill="#FFF"/><text x="392" y="605" text-anchor="middle" class="small muted">正式 4</text>
+  <rect x="432" y="585" width="64" height="30" rx="15" fill="#FFF"/><text x="464" y="605" text-anchor="middle" class="small muted">测试 1</text>
+  <rect x="504" y="585" width="116" height="30" rx="15" fill="#FFF"/><text x="562" y="605" text-anchor="middle" class="small muted">含阻断 2</text>
+  <rect x="1194" y="582" width="342" height="36" rx="10" fill="#FFF" stroke="#DCE4EA"/><circle cx="1215" cy="600" r="6" fill="none" stroke="#7B8B93" stroke-width="1.6"/><path d="M1219 604l5 5" stroke="#7B8B93"/><text x="1238" y="605" class="small faint">搜索书目、批次或路径</text><text x="1516" y="605" text-anchor="end" class="tiny faint">⌘ K</text>
+
+  <rect x="104" y="642" width="1432" height="128" rx="14" class="card"/>
+  <rect x="104" y="642" width="5" height="128" rx="2.5" fill="#4F46E5"/>
+  <text x="132" y="677" class="h3">快乐之源</text><text x="132" y="700" class="small muted mono">kuaile · 20261119-快乐之源</text>
+  <rect x="132" y="716" width="52" height="22" rx="6" fill="#EDF4FF"/><text x="158" y="731" text-anchor="middle" class="tiny" fill="#2C56A5">正式</text><rect x="190" y="716" width="64" height="22" rx="6" fill="#EAF7F0"/><text x="222" y="731" text-anchor="middle" class="tiny green">可编辑</text><rect x="260" y="716" width="70" height="22" rx="6" fill="#F1F4F7"/><text x="295" y="731" text-anchor="middle" class="tiny muted">台账轨</text>
+  <text x="486" y="676" class="small muted">核定覆盖率</text><text x="486" y="705" class="h2">71%</text><rect x="570" y="686" width="290" height="8" rx="4" fill="#E9EDF2"/><rect x="570" y="686" width="206" height="8" rx="4" fill="url(#progress)"/><text x="570" y="721" class="small muted">12 / 17 段 · 5 段待确认</text>
+  <text x="922" y="676" class="small muted">问题分诊</text><rect x="922" y="692" width="84" height="26" rx="8" fill="#FFF0F1"/><text x="964" y="710" text-anchor="middle" class="small red">阻断 2</text><rect x="1014" y="692" width="84" height="26" rx="8" fill="#FFF6DF"/><text x="1056" y="710" text-anchor="middle" class="small amber">提醒 5</text><text x="922" y="742" class="tiny indigo">批次体检 →</text>
+  <text x="1170" y="678" class="small muted">当前稿本</text><text x="1170" y="707" class="body">候选 A · Step4</text><text x="1170" y="733" class="tiny muted">结构 r2 · 3 段未落稿</text>
+  <rect x="1392" y="684" width="116" height="40" rx="10" fill="#4F46E5"/><text x="1450" y="709" text-anchor="middle" class="body white">打开 →</text>
+
+  <rect x="104" y="786" width="1432" height="128" rx="14" class="card"/>
+  <text x="132" y="821" class="h3">佛法生活</text><text x="132" y="844" class="small muted mono">fofa · 20261113-佛法生活-正式</text>
+  <rect x="132" y="860" width="52" height="22" rx="6" fill="#EDF4FF"/><text x="158" y="875" text-anchor="middle" class="tiny" fill="#2C56A5">正式</text><rect x="190" y="860" width="64" height="22" rx="6" fill="#FFF6DF"/><text x="222" y="875" text-anchor="middle" class="tiny amber">只读</text><rect x="260" y="860" width="70" height="22" rx="6" fill="#F1F4F7"/><text x="295" y="875" text-anchor="middle" class="tiny muted">旧轨</text>
+  <text x="486" y="820" class="small muted">核定覆盖率</text><text x="486" y="849" class="h2">100%</text><rect x="570" y="830" width="290" height="8" rx="4" fill="#E9EDF2"/><rect x="570" y="830" width="290" height="8" rx="4" fill="#23A36D"/><text x="570" y="865" class="small green">17 / 17 单元 · 可进入发布门禁</text>
+  <text x="922" y="820" class="small muted">问题分诊</text><rect x="922" y="836" width="84" height="26" rx="8" fill="#EAF7F0"/><text x="964" y="854" text-anchor="middle" class="small green">阻断 0</text><rect x="1014" y="836" width="84" height="26" rx="8" fill="#FFF6DF"/><text x="1056" y="854" text-anchor="middle" class="small amber">提醒 3</text><text x="922" y="886" class="tiny indigo">发布门禁 →</text>
+  <text x="1170" y="822" class="small muted">归档保护</text><text x="1170" y="851" class="body">SHA256SUMS 已启用</text><text x="1170" y="877" class="tiny amber">可审阅与导出，不可写回</text>
+  <rect x="1392" y="828" width="116" height="40" rx="10" fill="#FFF" stroke="#B9C6CE"/><text x="1450" y="853" text-anchor="middle" class="body">只读打开</text>
+  <text x="104" y="956" class="small muted">所有进度均来自当前生效稿与人工确认；数字旁可点击查看统计口径。</text><text x="1536" y="956" text-anchor="end" class="small faint">清衡 UI · 桌面端 1600 × 1000</text>
+</svg>

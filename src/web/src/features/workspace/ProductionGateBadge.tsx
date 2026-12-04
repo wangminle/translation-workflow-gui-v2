@@ -123,10 +123,10 @@ export function ProductionGateBadge({
             </Button>
           </>
         }>
-        <div className="mb-2 text-[11px] text-[#a15c07]">{t("production.lockedHint")}</div>
+        <div className="mb-2 text-[11px] text-[var(--warning-text)]">{t("production.lockedHint")}</div>
         <label className="mt-2 block text-[11px] font-semibold">
           {t("production.phrase")}
-          <span className="ml-2 text-[10px] font-normal text-[#8a7b62]">
+          <span className="ml-2 text-[10px] font-normal text-[var(--text-muted)]">
             {t("production.phraseHint", { phrase: status?.confirm_phrase ?? "" })}
           </span>
         </label>

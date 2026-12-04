@@ -97,33 +97,33 @@ function OpinionCard({
           {t("severity." + op.severity)}
         </Badge>
         <span className="text-[11px] font-semibold">{op.code || "—"}</span>
-        <span className="text-[11px] text-[#5b5142]">{op.reason}</span>
+        <span className="text-[11px] text-[var(--text-secondary)]">{op.reason}</span>
         <span className="ml-auto">{applyResultBadge(t, op)}</span>
         {decided ? <Badge tone="green">{t("inspector.decided")}: {decided}</Badge> : null}
       </div>
-      <div className="text-[12px] leading-relaxed text-[#3c352a]">{op.note}</div>
+      <div className="text-[12px] leading-relaxed text-[var(--text)]">{op.note}</div>
       {op.problem_span ? (
-        <div className="mt-1 text-[11px] text-[#8a7b62]">
-          {t("inspector.span")}: <span className="rounded bg-[#fdf0ee] px-1 text-[#b42318]">{op.problem_span}</span>
+        <div className="mt-1 text-[11px] text-[var(--text-muted)]">
+          {t("inspector.span")}: <span className="rounded bg-[var(--danger-bg)] px-1 text-[var(--danger-text)]">{op.problem_span}</span>
         </div>
       ) : null}
-      <details className="mt-1 text-[11px] text-[#5b5142]">
+      <details className="mt-1 text-[11px] text-[var(--text-secondary)]">
         <summary className="cursor-pointer select-none">{t("inspector.before")} / {t("inspector.after")}</summary>
         <div className="mt-1 grid gap-1">
-          <div><span className="text-[#8a7b62]">{t("inspector.before")}:</span> {op.before}</div>
-          <div><span className="text-[#8a7b62]">{t("inspector.after")}:</span> {op.after}</div>
+          <div><span className="text-[var(--text-muted)]">{t("inspector.before")}:</span> {op.before}</div>
+          <div><span className="text-[var(--text-muted)]">{t("inspector.after")}:</span> {op.after}</div>
         </div>
       </details>
 
       {op.apply_result === "guard_rejected" ? (
-        <div className="mt-2 rounded-md border border-[#d3c4f3] bg-[#f8f4ff] p-2">
-          <div className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-[var(--purple)]">
+        <div className="mt-2 rounded-md border border-[var(--ai-border)] bg-[var(--ai-bg)] p-2">
+          <div className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-[var(--ai-text)]">
             <ShieldAlert size={12} /> {t("inspector.guardRejected")}
           </div>
           <div className="grid grid-cols-3 gap-1 text-[10px]">
-            <div><div className="text-[#8a7b62]">Step3</div>{op.before}</div>
-            <div><div className="text-[#8a7b62]">Patch</div>{op.after}</div>
-            <div><div className="text-[#8a7b62]">Current</div>{block.en}</div>
+            <div><div className="text-[var(--text-muted)]">Step3</div>{op.before}</div>
+            <div><div className="text-[var(--text-muted)]">Patch</div>{op.after}</div>
+            <div><div className="text-[var(--text-muted)]">Current</div>{block.en}</div>
           </div>
           {guardMode ? (
             <div className="mt-1.5">
@@ -210,7 +210,7 @@ function CommentsTab({
           <div className="flex items-center gap-1.5">
             <Badge tone={comment.status === "resolved" ? "green" : "plain"}>{comment.kind}</Badge>
             {comment.status === "needs_reattach" ? <Badge tone="amber">需重新挂靠</Badge> : null}
-            <span className="text-[10px] text-[#8a7b62]">{comment.actor}</span>
+            <span className="text-[10px] text-[var(--text-muted)]">{comment.actor}</span>
             {comment.status !== "resolved" ? (
               <Button size="sm" variant="ghost" className="ml-auto" onClick={async () => {
                 await api.patchComment(wid, unitId, comment.id, { status: "resolved" });
@@ -251,7 +251,7 @@ function GlossaryTab({ block, glossary }: { block: Block; glossary: GlossaryHit[
         <div key={hit.term} className="card p-2.5">
           <div className="flex items-center gap-2">
             <span className="text-[12px] font-semibold">{hit.term}</span>
-            <span className="text-[#8a7b62]">→</span>
+            <span className="text-[var(--text-muted)]">→</span>
             <span className="text-[12px]">{hit.expected}</span>
             <span className="ml-auto">
               <Badge tone={hit.applied ? "green" : "red"}>
@@ -260,7 +260,7 @@ function GlossaryTab({ block, glossary }: { block: Block; glossary: GlossaryHit[
             </span>
           </div>
           {hit.suspect_spelling ? (
-            <div className="mt-1 text-[10px] text-[#a15c07]">{t("inspector.suspectSpelling")}</div>
+            <div className="mt-1 text-[10px] text-[var(--warning-text)]">{t("inspector.suspectSpelling")}</div>
           ) : null}
         </div>
       ))}
@@ -288,7 +288,7 @@ function VersionTab({ block, showStep3, setShowStep3 }: {
       <div className="card p-3 text-[12px] leading-relaxed">
         {tokens.map((token, index) => (
           <span key={index}
-            className={token.type === "del" ? "bg-[#fdecea] text-[#b42318] line-through" : token.type === "ins" ? "bg-[#eff8f2] text-[#2f6f4e]" : ""}>
+            className={token.type === "del" ? "bg-[var(--danger-bg)] text-[var(--danger-text)] line-through" : token.type === "ins" ? "bg-[var(--success-bg)] text-[var(--success-text)]" : ""}>
             {token.text}
           </span>
         ))}
@@ -377,11 +377,11 @@ export function BorrowModal({
             ))}
           </select>
         </label>
-        <div className="text-[10px] text-[#8a7b62]">
+        <div className="text-[10px] text-[var(--text-muted)]">
           整段替换已有草稿会覆盖其它未保存内容；句级借句只替换目标句，其余草稿保持不变。
         </div>
         {overwrite ? (
-          <label className="flex items-center gap-1 text-[#b42318]">
+          <label className="flex items-center gap-1 text-[var(--danger-text)]">
             <input type="checkbox" checked={overwrite} readOnly />
             已确认覆盖现有草稿（rev {block.draft_rev}）
           </label>
@@ -410,7 +410,7 @@ function CandidatesTab({ wid, unitId, block, onChanged }: {
   const row = report.blocks.find((item) => item.block_id === block.id);
   return (
     <div>
-      <div className="mb-2 text-[10px] text-[#a15c07]">{report.warning}</div>
+      <div className="mb-2 text-[10px] text-[var(--warning-text)]">{report.warning}</div>
       <div className="grid gap-1.5">
         {report.cards.map((card) => (
           <div key={card.candidate} className="card flex items-center gap-2 p-2">
@@ -418,7 +418,7 @@ function CandidatesTab({ wid, unitId, block, onChanged }: {
               {card.label}
             </Badge>
             <span className="text-[11px]">{t("inspector.score")} {card.score}</span>
-            <span className="text-[10px] text-[#8a7b62]">
+            <span className="text-[10px] text-[var(--text-muted)]">
               {t("inspector.redlines")} {card.redline_hits}
             </span>
             <span className="ml-auto flex gap-1">
@@ -447,7 +447,7 @@ function CandidatesTab({ wid, unitId, block, onChanged }: {
         <div className="mt-3 grid gap-2">
           {report.cards.map((card) => (
             <div key={card.candidate} className="card p-2">
-              <div className="mb-1 text-[10px] text-[#8a7b62]">{card.label}</div>
+              <div className="mb-1 text-[10px] text-[var(--text-muted)]">{card.label}</div>
               <div className="serif text-[12px]">{row.texts[card.candidate] || "—"}</div>
             </div>
           ))}
@@ -490,10 +490,10 @@ export function Inspector({
   return (
     <Tabs.Root value={tab} onValueChange={(value) => setInspectorTab(value as typeof tab)}
       className="flex h-full min-h-0 flex-col">
-      <Tabs.List className="flex flex-wrap gap-1 border-b border-[#d9cdb6] px-2 py-1.5">
+      <Tabs.List className="flex flex-wrap gap-1 border-b border-[var(--line)] px-2 py-1.5">
         {tabs.map(([value, label]) => (
           <Tabs.Trigger key={value} value={value}
-            className="rounded px-2 py-1 text-[11px] text-[#6b5a3c] data-[state=active]:bg-[#efe2c2] data-[state=active]:text-[#3c352a]">
+            className="rounded px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)] data-[state=active]:bg-[var(--active-bg)] data-[state=active]:font-medium data-[state=active]:text-[var(--active-text)]">
             {label}
           </Tabs.Trigger>
         ))}
@@ -502,7 +502,7 @@ export function Inspector({
         <Tabs.Content value="opinions">
           <div className="mb-2 flex items-center gap-2">
             <Badge tone="plain">{block.id}</Badge>
-            <span className="text-[10px] text-[#8a7b62]">{block.opinions.length}</span>
+            <span className="text-[10px] text-[var(--text-muted)]">{block.opinions.length}</span>
           </div>
           {block.opinions.length ? block.opinions.map((op) => (
             <OpinionCard key={op.id} op={op} block={block} wid={wid} unitId={unitId}
@@ -532,9 +532,9 @@ export function Inspector({
           <CandidatesTab wid={wid} unitId={unitId} block={block} onChanged={onChanged} />
         </Tabs.Content>
         <Tabs.Content value="pdf">
-          <div className="mb-2 text-[10px] text-[#8a7b62]">{t("inspector.pdfHint")}</div>
+          <div className="mb-2 text-[10px] text-[var(--text-muted)]">{t("inspector.pdfHint")}</div>
           <iframe title="原书 PDF" src={api.originPdfUrl(wid) + "#page=" + (block.origin_page || 1)}
-            className="h-[460px] w-full rounded border border-[#d9cdb6]" />
+            className="h-[460px] w-full rounded border border-[var(--line)]" />
         </Tabs.Content>
       </div>
     </Tabs.Root>

@@ -39,7 +39,7 @@ export function ConflictModal({
           </Button>
         </>
       }>
-      <div className="mb-2 text-[11px] text-[#a15c07]">{t("conflict.hint")}</div>
+      <div className="mb-2 text-[11px] text-[var(--warning-text)]">{t("conflict.hint")}</div>
       <div className="grid grid-cols-3 gap-2">
         <div>
           <div className="mb-1 text-[11px] font-semibold">{t("conflict.base")}</div>
@@ -53,7 +53,7 @@ export function ConflictModal({
         </div>
         <div>
           <div className="mb-1 text-[11px] font-semibold">{t("conflict.draft")}</div>
-          <textarea className="textarea h-64 font-mono text-[11]" value={merged}
+          <textarea className="textarea h-64 font-mono text-[11px]" value={merged}
             onChange={(event) => setMerged(event.target.value)} />
         </div>
       </div>

@@ -30,9 +30,10 @@ function EntryLine({ row, t, highlight, onClick }: {
     ? unitPath("w", row.workspace_id, row.unit_id, row.block_id || undefined) : null;
   return (
     <div onClick={onClick}
-      className={"flex items-start gap-2 border-b border-[#eee4cf] px-2 py-1.5 text-[11px] " +
-        (onClick ? "cursor-pointer hover:bg-[#f7f0df] " : "") + (highlight ? "bg-[#efe2c2]" : "")}>
-      <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[#8a7b62]">
+      className={"flex items-start gap-2 border-b border-[var(--line-subtle)] px-2 py-1.5 text-[11px] " +
+        (onClick ? "cursor-pointer " : "") +
+        (highlight ? "bg-[var(--active-bg)]" : onClick ? "hover:bg-[var(--surface-hover)]" : "")}>
+      <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[var(--text-muted)]">
         #{row.id} {row.ts.replace("T", " ").slice(0, 19)}
       </span>
       <span className="shrink-0">{row.actor || "—"}</span>
@@ -40,7 +41,7 @@ function EntryLine({ row, t, highlight, onClick }: {
         <Badge tone={RESULT_TONE[row.result] ?? "plain"}>{categoryLabel(t, row.category, row.category_label || row.category)}</Badge>
       ) : null}
       <span className="shrink-0 font-mono text-[10px]">{row.action}</span>
-      <span className="min-w-0 flex-1 break-words text-[#3c352a]">{row.summary || JSON.stringify(row.detail)}</span>
+      <span className="min-w-0 flex-1 break-words text-[var(--text)]">{row.summary || JSON.stringify(row.detail)}</span>
       {link ? (
         <Link className="btn btn-ghost btn-sm shrink-0" to={link} onClick={(event) => event.stopPropagation()}>
           {row.block_id || row.unit_id}
@@ -111,15 +112,15 @@ export function AuditPage() {
       <div className="card mt-3 p-3">
         <div className="flex flex-wrap items-center gap-1">
           <Chip active={category === ""} onClick={() => setCategory("")}>
-            {t("audit.allCategories")} <span className="text-[9px] opacity-70">
+            {t("audit.allCategories")} <span className="text-[9px]">
               {(categories.data ?? []).reduce((sum, c) => sum + c.count, 0)}
             </span>
           </Chip>
           {(categories.data ?? []).map((item) => (
             <Chip key={item.key} active={category === item.key} onClick={() => setCategory(item.key)}
               title={item.high_sensitivity ? t("audit.highSensitivity") : item.label}>
-              {categoryLabel(t, item.key, item.label)} <span className="text-[9px] opacity-70">{item.count}</span>
-              {item.high_sensitivity ? <span className="ml-1 text-[9px] text-[#a15c07]">★</span> : null}
+              {categoryLabel(t, item.key, item.label)} <span className="text-[9px]">{item.count}</span>
+              {item.high_sensitivity ? <span className="ml-1 text-[9px] text-[var(--warning-text)]">★</span> : null}
             </Chip>
           ))}
         </div>
@@ -135,11 +136,11 @@ export function AuditPage() {
           <input className="input w-[130px]" placeholder={t("audit.unit")} value={unit} onChange={(e) => setUnit(e.target.value)} />
           <input className="input w-[120px]" placeholder={t("audit.block")} value={block} onChange={(e) => setBlock(e.target.value)} />
           <input className="input w-[130px]" placeholder={t("audit.job")} value={job} onChange={(e) => setJob(e.target.value)} />
-          <label className="flex items-center gap-1 text-[10px] text-[#8a7b62]">
+          <label className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
             {t("audit.since")}
             <input className="input" type="datetime-local" value={since} onChange={(e) => setSince(e.target.value)} />
           </label>
-          <label className="flex items-center gap-1 text-[10px] text-[#8a7b62]">
+          <label className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
             {t("audit.until")}
             <input className="input" type="datetime-local" value={until} onChange={(e) => setUntil(e.target.value)} />
           </label>
@@ -149,13 +150,13 @@ export function AuditPage() {
 
       {query.isLoading ? <div className="mt-3"><Spinner label={t("common.loading")} /></div> : null}
       {query.isError ? (
-        <div className="card mt-3 text-[12px] text-[#b42318]">{(query.error as Error).message}</div>
+        <div className="card mt-3 text-[12px] text-[var(--danger-text)]">{(query.error as Error).message}</div>
       ) : null}
 
       <div className={"card mt-3 overflow-hidden " + (selected !== null ? "mr-[340px]" : "")}>
         {query.data?.length ? (
           <div>
-            <div className="flex items-center gap-2 border-b border-[#d9cdb6] bg-[#f4ebd8] px-2 py-1 text-[10px] font-semibold text-[#6b5a3c]">
+            <div className="flex items-center gap-2 border-b border-[var(--line)] bg-[var(--surface-muted)] px-2 py-1 text-[10px] font-semibold text-[var(--text-secondary)]">
               <span className="w-[128px]">{t("audit.time")}</span>
               <span className="w-[64px]">{t("audit.actor")}</span>
               <span className="w-[76px]">{t("audit.action")}</span>
@@ -175,12 +176,12 @@ export function AuditPage() {
         <>
           <div className="drawer-overlay" onClick={() => setSelected(null)} />
           <div className="drawer-panel" role="dialog" aria-label={t("audit.context")} data-tab="audit-context">
-            <div className="flex items-center justify-between border-b border-[#d9cdb6] px-4 py-2.5">
+            <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5">
               <div className="text-[12px] font-semibold">{t("audit.context")}</div>
               <Button size="sm" variant="ghost" onClick={() => setSelected(null)}>✕</Button>
             </div>
             <div className="min-h-0 flex-1 overflow-auto p-2 scroll-thin">
-              <div className="px-2 pb-2 text-[10px] text-[#8a7b62]">
+              <div className="px-2 pb-2 text-[10px] text-[var(--text-muted)]">
                 {t("audit.contextHint").replace("{id}", String(selected))}
               </div>
               {context.isLoading ? <Spinner label={t("common.loading")} /> : null}
@@ -188,9 +189,9 @@ export function AuditPage() {
                 <Fragment key={row.id}>
                   <EntryLine row={row} t={t} highlight={row.id === selected} onClick={() => setSelected(row.id)} />
                   {row.id === selected ? (
-                    <details open className="border-b border-[#eee4cf] bg-[#fbf7ec] px-4 py-2">
-                      <summary className="cursor-pointer text-[10px] font-semibold text-[#6b5a3c]">{t("audit.detail")}</summary>
-                      <pre className="mt-1 max-h-72 overflow-auto rounded bg-[#f1e8d3] p-2 text-[10px] scroll-thin">
+                    <details open className="border-b border-[var(--line-subtle)] bg-[var(--surface-muted)] px-4 py-2">
+                      <summary className="cursor-pointer text-[10px] font-semibold text-[var(--text-secondary)]">{t("audit.detail")}</summary>
+                      <pre className="mt-1 max-h-72 overflow-auto rounded bg-[var(--canvas)] p-2 text-[10px] text-[var(--text)] scroll-thin">
                         {JSON.stringify(row.detail, null, 2)}
                       </pre>
                     </details>

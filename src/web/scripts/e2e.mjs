@@ -403,6 +403,120 @@ async function main() {
       await shot('audit.png');
       assert(pageErrors.length === 0, '页面脚本报错：' + pageErrors[0]);
     });
+
+    await step('双皮肤与语言切换：编辑保焦、零额外保存请求、IME 离页恢复与持久化', async () => {
+      await openUnit(E.WB_Z);
+      // 上一步（人工标记）打开的抽屉会持久化在 workbench-ui，先按常规流程关闭遮罩再从顶栏换肤。
+      if (await page.$('.drawer-panel')) {
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !document.querySelector('.drawer-panel'), { timeout: 5000 });
+      }
+      const initTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+      assert(initTheme === 'light', `默认应为 light，实为 ${initTheme}`);
+
+      // 编辑中指针点击换肤/语言：保焦、实例不重建、零额外保存写请求。
+      // GET 轮询与顶栏开关无关，只观察草稿和阅读位置的 PUT/POST。
+      await page.click('.cm-content');
+      await page.keyboard.type('·已选语言保焦');
+      const extraReqs = [];
+      const onReq = (req) => {
+        const path = new URL(req.url()).pathname;
+        const isSave = ['PUT', 'POST'].includes(req.method())
+          && path.includes('/api/v1/') && /\/(drafts|positions?)(\/|$)/.test(path);
+        if (isSave) extraReqs.push(req.method() + ' ' + req.url());
+      };
+      await page.evaluate(() => { window.__e2eCm = document.querySelector('.cm-editor'); });
+
+      // BUG-148 的精确复现：已有未落盘文本时点击当前已选语言，也不得 blur 或立即 PUT。
+      page.on('request', onReq);
+      try {
+        await page.click('[data-testid="lang-zh"]');
+        const afterSelected = await page.evaluate(() => ({
+          selected: document.querySelector('[data-testid="lang-zh"]')?.getAttribute('aria-pressed'),
+          sameCm: document.querySelector('.cm-editor') === window.__e2eCm,
+          focused: Boolean(document.activeElement?.closest('.cm-editor')),
+        }));
+        assert(afterSelected.selected === 'true' && afterSelected.sameCm && afterSelected.focused,
+          '点击已选语言导致编辑器失焦或重建');
+        assert(extraReqs.length === 0, '点击已选语言触发了失焦保存：' + extraReqs.join(', '));
+      } finally {
+        page.off('request', onReq);
+      }
+      await savedDraft();
+
+      page.on('request', onReq);
+      try {
+        await page.click('[data-testid="theme-toggle"]');
+        await sleep(150);
+        const afterToggle = await page.evaluate(() => ({
+          theme: document.documentElement.getAttribute('data-theme'),
+          stored: localStorage.getItem('workbench-theme'),
+          sameCm: document.querySelector('.cm-editor') === window.__e2eCm,
+          focused: Boolean(document.activeElement?.closest('.cm-editor')),
+        }));
+        assert(afterToggle.theme === 'night' && afterToggle.stored === 'night', '未切换并持久化夜读');
+        assert(afterToggle.sameCm && afterToggle.focused, '编辑中换肤丢失焦点或重建编辑器');
+
+        // 明确制造与控件无关的 Word/审核表 GET，验证它们不会进入保存请求断言。
+        await Promise.all([
+          api(unitApi + '/exchange/word/imports'),
+          api(unitApi + '/exchange/sheet/imports'),
+        ]);
+        await page.click('[data-testid="lang-en"]');
+        await sleep(100);
+        const afterLanguage = await page.evaluate(() => ({
+          selected: document.querySelector('[data-testid="lang-en"]')?.getAttribute('aria-pressed'),
+          rootLang: document.documentElement.lang,
+          sameCm: document.querySelector('.cm-editor') === window.__e2eCm,
+          focused: Boolean(document.activeElement?.closest('.cm-editor')),
+        }));
+        assert(afterLanguage.selected === 'true' && afterLanguage.rootLang === 'en', '未切换到 English 或未同步 html lang');
+        assert(afterLanguage.sameCm && afterLanguage.focused, '编辑中切换语言丢失焦点或重建编辑器');
+        await page.click('[data-testid="lang-zh"]');
+        assert((await page.evaluate(() => document.documentElement.lang)) === 'zh-CN', '恢复中文后 html lang 未同步');
+        assert(extraReqs.length === 0, '换肤或语言切换触发了额外保存请求：' + extraReqs.join(', '));
+
+        await page.setViewport({ width: 640, height: 900 });
+        const narrow = await page.evaluate(() => ({
+          compactVisible: getComputedStyle(document.querySelector('.engine-status-compact')).display !== 'none',
+          statusText: document.querySelector('.engine-status-compact')?.textContent || '',
+          themeInside: document.querySelector('[data-testid="theme-toggle"]').getBoundingClientRect().right <= innerWidth,
+        }));
+        await page.setViewport({ width: 1440, height: 900 });
+        assert(narrow.compactVisible && narrow.statusText.length > 0, '640px 下引擎状态不可见');
+        assert(narrow.themeInside, '640px 下换肤入口被挤出视口');
+      } finally {
+        page.off('request', onReq);
+      }
+
+      // 刷新后首屏保持夜读
+      await page.reload({ waitUntil: 'networkidle2', timeout: 60000 });
+      await page.waitForSelector('.cm-editor', { timeout: 30000 });
+      assert((await page.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'night',
+        '刷新后未保持夜读');
+
+      // BUG-139：先经 SPA 导航建立前进历史（工作区 → 审计 → 后退回工作区），再以 CDP 启动真实组字并前进离开工作区
+      await page.click('header nav a[href="/audit"]');
+      await page.waitForFunction(() => location.pathname === '/audit', { timeout: 15000 });
+      await page.goBack();
+      await page.waitForSelector('.cm-editor', { timeout: 30000 });
+      await page.click('.cm-content');
+      const cdp = await page.createCDPSession();
+      try {
+        await cdp.send('Input.imeSetComposition', { text: 'nihao', selectionStart: 5, selectionEnd: 5 });
+        await sleep(80);
+        await page.goForward();
+        await page.waitForFunction(() => location.pathname === '/audit', { timeout: 15000 });
+        await page.click('[data-testid="theme-toggle"]');
+        await sleep(100);
+        const recovered = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+        assert(recovered === 'light', `组字中 SPA 前进离页后换肤失效，当前=${recovered}`);
+      } finally {
+        await cdp.detach().catch(() => undefined);
+      }
+      assert(pageErrors.length === 0, '页面脚本报错：' + pageErrors[0]);
+      return 'light→night→English保焦→中文→reload→CDP组字前进离页恢复→light';
+    });
   } finally {
     fs.writeFileSync(E.WB_RESULT, JSON.stringify({ steps, pageErrors }, null, 2));
     await browser.close();

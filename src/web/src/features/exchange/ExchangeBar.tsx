@@ -55,7 +55,7 @@ function ReportLine({ report }: { report: WordImportReport | SheetImportReport |
   if (!report) return null;
   const isWord = "matched" in report;
   return (
-    <div className="text-[11px] text-[#6b5a3c]" data-testid="exchange-report">
+    <div className="text-[11px] text-[var(--text-secondary)]" data-testid="exchange-report">
       <div className="font-mono">{report.filename}</div>
       <div>
         {isWord
@@ -69,20 +69,20 @@ function ReportLine({ report }: { report: WordImportReport | SheetImportReport |
           })}
       </div>
       {report.warnings.length ? (
-        <ul className="mt-1 list-disc pl-4 text-[#a15c07]">
+        <ul className="mt-1 list-disc pl-4 text-[var(--warning-text)]">
           {report.warnings.slice(0, 8).map((warning, index) => <li key={index}>{warning}</li>)}
           {report.warnings.length > 8 ? <li>…</li> : null}
         </ul>
       ) : null}
       {!("matched" in report) && (report as SheetImportReport).rejected.length ? (
-        <ul className="mt-1 list-disc pl-4 text-[#b42318]">
+        <ul className="mt-1 list-disc pl-4 text-[var(--danger-text)]">
           {(report as SheetImportReport).rejected.slice(0, 8).map((row, index) => (
             <li key={index}>{t4("exchange.rejectedRows")}：{row.loc_key ?? ""} {row.reason ?? ""}</li>
           ))}
         </ul>
       ) : null}
       {!("matched" in report) && (report as SheetImportReport).rejected_all ? (
-        <div className="mt-1 text-[#b42318]">{t4("exchange.sheetRejected")}</div>
+        <div className="mt-1 text-[var(--danger-text)]">{t4("exchange.sheetRejected")}</div>
       ) : null}
     </div>
   );
@@ -174,9 +174,9 @@ export function ExchangeBar({ wid, unitId, readonly, onJump, onChanged }: {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#d9cdb6] bg-[#f6f1e6] px-3 py-1.5 text-[11px]"
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line)] bg-[var(--canvas)] px-3 py-1.5 text-[11px]"
         data-testid="exchange-bar">
-        <span className="font-semibold text-[#6b5a3c]">{t4("exchange.title")}</span>
+        <span className="font-semibold text-[var(--text)]">{t4("exchange.title")}</span>
         <Button size="sm" variant="ghost" disabled={busy} onClick={() => exportWord.mutate()}
           title={t4("exchange.wordExportHint")} data-testid="exchange-export-word">
           <FileUp size={12} /> {t4("exchange.wordExport")}
@@ -208,7 +208,7 @@ export function ExchangeBar({ wid, unitId, readonly, onJump, onChanged }: {
         ) : null}
         {files.length ? (
           <span className="flex flex-wrap items-center gap-1">
-            <span className="text-[#8a7b62]">{t4("exchange.files")}：</span>
+            <span className="text-[var(--text-muted)]">{t4("exchange.files")}：</span>
             {files.map((file) => (
               <a key={file.path} className="btn btn-sm" href={api.exportDownloadUrl(file.path)} data-testid="exchange-file">
                 {file.name}
@@ -218,7 +218,7 @@ export function ExchangeBar({ wid, unitId, readonly, onJump, onChanged }: {
         ) : null}
       </div>
       {lastReport ? (
-        <div className="border-b border-[#eee4cf] bg-[#fbf8f1] px-3 py-1.5">
+        <div className="border-b border-[var(--line-subtle)] bg-[var(--surface-muted)] px-3 py-1.5">
           <ReportLine report={lastReport} />
         </div>
       ) : null}
@@ -233,7 +233,7 @@ export function ExchangeBar({ wid, unitId, readonly, onJump, onChanged }: {
             ))}
           </div>
         ) : (
-          <div className="text-[12px] text-[#8a7b62]">{t4("exchange.noProposals")}</div>
+          <div className="text-[12px] text-[var(--text-muted)]">{t4("exchange.noProposals")}</div>
         )}
       </Modal>
     </>
@@ -270,40 +270,40 @@ function ProposalCard({ item, wid, unitId, onJump, onDone }: {
   };
 
   return (
-    <div className="rounded border border-[#d9cdb6] bg-white px-3 py-2 text-[11px]" data-testid="exchange-proposal">
+    <div className="rounded border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[11px]" data-testid="exchange-proposal">
       <div className="flex flex-wrap items-center gap-1.5">
         <Badge tone={item.source === "word" ? "blue" : "purple"}>
           {item.source === "word" ? t4("exchange.fromWord") : t4("exchange.fromSheet")}
         </Badge>
         <Badge tone="plain">{t4("exchange.kind." + item.kind)}</Badge>
-        <button className="font-mono text-[#2f6f4e] underline-offset-2 hover:underline"
+        <button className="font-mono text-[var(--success-text)] underline-offset-2 hover:underline"
           onClick={() => item.blockId && onJump(item.blockId)} data-testid="exchange-proposal-block">
           {item.blockId || "—"}
         </button>
-        {item.locKey ? <span className="font-mono text-[#8a7b62]">{item.locKey}</span> : null}
+        {item.locKey ? <span className="font-mono text-[var(--text-muted)]">{item.locKey}</span> : null}
         {item.conflict ? <Badge tone="red" title={t4("exchange.conflictHint")}>{t4("exchange.conflict")}</Badge> : null}
-        {item.parts > 1 ? <span className="text-[#8a7b62]">{t4("exchange.parts", { n: item.parts })}</span> : null}
-        <span className="ml-auto text-[#8a7b62]">{item.summary}</span>
+        {item.parts > 1 ? <span className="text-[var(--text-muted)]">{t4("exchange.parts", { n: item.parts })}</span> : null}
+        <span className="ml-auto text-[var(--text-muted)]">{item.summary}</span>
       </div>
       {!isComment ? (
         <div className="mt-1.5 grid grid-cols-2 gap-2">
           <div>
-            <div className="mb-0.5 font-semibold text-[#b42318]">{t4("exchange.base")}</div>
-            <div className="whitespace-pre-wrap rounded bg-[#fdecea] px-2 py-1 font-mono text-[11px] text-[#5b1d14]">
+            <div className="mb-0.5 font-semibold text-[var(--danger-text)]">{t4("exchange.base")}</div>
+            <div className="whitespace-pre-wrap rounded bg-[var(--danger-bg)] px-2 py-1 font-mono text-[11px] text-[var(--danger-text)]">
               {item.baseText}
             </div>
           </div>
           <div>
-            <div className="mb-0.5 font-semibold text-[#2f6f4e]">{t4("exchange.new")}</div>
-            <div className="whitespace-pre-wrap rounded bg-[#eff8f2] px-2 py-1 font-mono text-[11px] text-[#174d34]">
+            <div className="mb-0.5 font-semibold text-[var(--success-text)]">{t4("exchange.new")}</div>
+            <div className="whitespace-pre-wrap rounded bg-[var(--success-bg)] px-2 py-1 font-mono text-[11px] text-[var(--success-text)]">
               {item.newText}
             </div>
           </div>
         </div>
       ) : (
-        <div className="mt-1.5 whitespace-pre-wrap rounded bg-[#fbf3e4] px-2 py-1 text-[#6b5a3c]">{item.commentText}</div>
+        <div className="mt-1.5 whitespace-pre-wrap rounded bg-[var(--surface-muted)] px-2 py-1 text-[var(--text-secondary)]">{item.commentText}</div>
       )}
-      {item.conflict ? <div className="mt-1 text-[#b42318]">{t4("exchange.conflictHint")}</div> : null}
+      {item.conflict ? <div className="mt-1 text-[var(--danger-text)]">{t4("exchange.conflictHint")}</div> : null}
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         <Button size="sm" variant="primary" disabled={busy || item.conflict}
           title={item.conflict ? t4("exchange.acceptBlocked") : undefined}
@@ -319,7 +319,7 @@ function ProposalCard({ item, wid, unitId, onJump, onDone }: {
         </Button>
         {editing ? (
           <span className="flex w-full flex-col gap-1">
-            <textarea className="w-full rounded border border-[#d9cdb6] px-2 py-1 font-mono text-[11px]" rows={4}
+            <textarea className="textarea w-full font-mono text-[11px]" rows={4}
               placeholder={isComment ? t4("exchange.commentText") : undefined} value={text}
               onChange={(event) => setText(event.target.value)} data-testid="exchange-edit-text" />
             <span className="flex gap-1.5">

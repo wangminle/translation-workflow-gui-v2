@@ -20,10 +20,10 @@ const STEPS = [
 ];
 
 function stepIcon(status: string) {
-  if (status === "ok") return <CheckCircle2 size={13} className="text-[var(--green)]" />;
-  if (status === "running") return <Loader2 size={13} className="animate-spin text-[var(--amber)]" />;
-  if (status === "failed") return <XCircle size={13} className="text-[var(--red)]" />;
-  return <Circle size={13} className="text-[#b8ad99]" />;
+  if (status === "ok") return <CheckCircle2 size={13} className="text-[var(--success-text)]" />;
+  if (status === "running") return <Loader2 size={13} className="animate-spin text-[var(--warning-text)]" />;
+  if (status === "failed") return <XCircle size={13} className="text-[var(--danger-text)]" />;
+  return <Circle size={13} className="text-[var(--control-border)]" />;
 }
 
 export function CommitWizard() {
@@ -193,7 +193,7 @@ export function CommitWizard() {
           <Link className="btn btn-ghost btn-sm" to={unitPath("w", wid, unitId)}><ArrowLeft size={13} /></Link>
           <span className="serif text-[15px] font-semibold">{t("wizard.title")}</span>
         </div>
-        <div className="text-[10px] text-[#8a7b62]">{unit?.label ?? unitId}</div>
+        <div className="text-[10px] text-[var(--text-muted)]">{unit?.label ?? unitId}</div>
         <ol className="mt-3 space-y-1">
           {STEPS.map(([key, label], index) => {
             const number = index + 1;
@@ -203,10 +203,16 @@ export function CommitWizard() {
               <li key={key}>
                 <button
                   className={"flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[11px] " +
-                    (active ? "bg-[#efe2c2]" : "hover:bg-[#f4ebd8]")}
+                    (active
+                      ? "bg-[var(--active-bg)] font-medium text-[var(--active-text)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]")}
                   onClick={() => { if (done || number === 1) setStep(number); }}>
                   <span className={"flex h-5 w-5 items-center justify-center rounded-full border text-[10px] " +
-                    (done ? "border-[#2f6f4e] bg-[#eff8f2] text-[#2f6f4e]" : active ? "border-[#8a6a35] bg-[#8a6a35] text-white" : "border-[#c9bda6] text-[#8a7b62]")}>
+                    (done
+                      ? "border-[var(--success-border)] bg-[var(--success-bg)] text-[var(--success-text)]"
+                      : active
+                        ? "border-[var(--primary-bg)] bg-[var(--primary-bg)] text-[var(--primary-text)]"
+                        : "border-[var(--control-border)] text-[var(--text-muted)]")}>
                     {done ? "✓" : number}
                   </span>
                   <span>{t(key)}</span>
@@ -219,7 +225,7 @@ export function CommitWizard() {
 
       <section className="min-w-0 flex-1">
         {error ? (
-          <div className="mb-3 rounded border border-[#e5b9b2] bg-[#fdf1ef] p-2 text-[12px] text-[#b42318]">
+          <div className="mb-3 rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-2 text-[12px] text-[var(--danger-text)]">
             {error}
           </div>
         ) : null}
@@ -237,14 +243,14 @@ export function CommitWizard() {
                     {preflight.gaps.length} {t("wizard.gaps")}
                   </Badge>
                 </div>
-                <div className="mt-2 text-[10px] text-[#8a7b62]">{t("wizard.gapsHint")}</div>
+                <div className="mt-2 text-[10px] text-[var(--text-muted)]">{t("wizard.gapsHint")}</div>
                 {preflight.gaps.length ? (
-                  <div className="mt-2 max-h-56 overflow-auto rounded border border-[#e4dac6] scroll-thin">
+                  <div className="mt-2 max-h-56 overflow-auto rounded border border-[var(--line)] scroll-thin">
                     {preflight.gaps.map((blockId) => (
-                      <button key={blockId} className="flex w-full items-center gap-2 border-b border-[#eee4cf] px-2 py-1 text-left text-[11px] last:border-b-0 hover:bg-[#f7f0df]"
+                      <button key={blockId} className="flex w-full items-center gap-2 border-b border-[var(--line-subtle)] px-2 py-1 text-left text-[11px] last:border-b-0 hover:bg-[var(--surface-hover)]"
                         onClick={() => navigate(unitPath("w", wid, unitId, blockId))}>
                         <Badge tone="red">{blockId}</Badge>
-                        <span className="text-[#8a7b62]">{
+                        <span className="text-[var(--text-muted)]">{
                           Array.isArray(pendingAlignment) && pendingAlignment.includes(blockId)
                             ? t("workspace.alignPending") : t("wizard.gaps")
                         }</span>
@@ -264,7 +270,7 @@ export function CommitWizard() {
         {step === 2 ? (
           <div className="card p-4">
             <h2 className="serif text-[16px] font-semibold">{t("wizard.gate")}</h2>
-            <div className="mt-3 divide-y divide-[#eee4cf]">
+            <div className="mt-3 divide-y divide-[var(--line-subtle)]">
               {(preflight?.checks ?? []).map((check) => (
                 <div key={check.key} className="flex items-start gap-2 py-2">
                   {check.ok ? stepIcon("ok") : stepIcon("failed")}
@@ -273,14 +279,14 @@ export function CommitWizard() {
                       {check.label}
                       <Badge tone={check.ok ? "green" : "red"}>{check.ok ? "PASS" : "FAIL"}</Badge>
                     </div>
-                    <div className="text-[10px] text-[#8a7b62]">{check.message}</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">{check.message}</div>
                   </div>
                 </div>
               ))}
             </div>
             {preflight?.warnings.length ? (
-              <div className="mt-3 rounded border border-[#e8cfa4] bg-[#fdf6e7] p-2">
-                <div className="mb-1 text-[11px] font-semibold text-[#a15c07]">
+              <div className="mt-3 rounded border border-[var(--warning-border)] bg-[var(--warning-bg)] p-2">
+                <div className="mb-1 text-[11px] font-semibold text-[var(--warning-text)]">
                   {preflight.warnings.length} 条警告须逐条知悉
                 </div>
                 <div className="grid max-h-40 gap-1 overflow-auto scroll-thin">
@@ -301,7 +307,7 @@ export function CommitWizard() {
               </div>
             ) : null}
             {!gateOk ? (
-              <div className="mt-3 flex items-center gap-1 text-[11px] text-[#b42318]">
+              <div className="mt-3 flex items-center gap-1 text-[11px] text-[var(--danger-text)]">
                 <AlertTriangle size={12} /> {t("wizard.preflightBlocked")}
               </div>
             ) : null}
@@ -316,19 +322,19 @@ export function CommitWizard() {
           <div className="card p-4">
             <h2 className="serif text-[16px] font-semibold">{t("wizard.changed")}</h2>
             {changed.length ? (
-              <div className="mt-2 max-h-64 overflow-auto rounded border border-[#e4dac6] scroll-thin">
+              <div className="mt-2 max-h-64 overflow-auto rounded border border-[var(--line)] scroll-thin">
                 {changed.map(({ block, text }) => (
-                  <div key={block.id} className="border-b border-[#eee4cf] px-2 py-1.5 last:border-b-0">
+                  <div key={block.id} className="border-b border-[var(--line-subtle)] px-2 py-1.5 last:border-b-0">
                     <div className="flex items-center gap-1.5">
                       <Badge tone="plain">{block.id}</Badge>
-                      <span className="text-[10px] text-[#8a7b62]">{block.cn.slice(0, 40)}</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">{block.cn.slice(0, 40)}</span>
                     </div>
-                    <div className="serif mt-0.5 text-[11px] text-[#2f6f4e]">{text.slice(0, 160)}</div>
+                    <div className="serif mt-0.5 text-[11px] text-[var(--success-text)]">{text.slice(0, 160)}</div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="mt-2 text-[11px] text-[#8a7b62]">{t("wizard.noChange")}</div>
+              <div className="mt-2 text-[11px] text-[var(--text-muted)]">{t("wizard.noChange")}</div>
             )}
             <div className="mt-3">
               <div className="mb-1 text-[11px] font-semibold">核定人（写入 manual_revision 清单）</div>
@@ -354,7 +360,7 @@ export function CommitWizard() {
               <Badge tone={job.status === "failed" ? "red" : job.status === "succeeded" ? "green" : "amber"}>
                 {t("job." + job.status)}
               </Badge>
-              <span className="font-mono text-[10px] text-[#8a7b62]">{job.id}</span>
+              <span className="font-mono text-[10px] text-[var(--text-muted)]">{job.id}</span>
               {!terminal(job.status) ? (
                 <Button size="sm" className="ml-auto" onClick={() => void refreshJob(job.id)}>
                   刷新作业状态
@@ -368,11 +374,11 @@ export function CommitWizard() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span>{jobStep.label}</span>
-                      <span className="text-[9px] text-[#8a7b62]">{jobStep.status}</span>
+                      <span className="text-[9px] text-[var(--text-muted)]">{jobStep.status}</span>
                     </div>
-                    {jobStep.detail ? <div className="text-[10px] text-[#6b5a3c]">{jobStep.detail}</div> : null}
+                    {jobStep.detail ? <div className="text-[10px] text-[var(--text-secondary)]">{jobStep.detail}</div> : null}
                     {jobStep.log_tail ? (
-                      <pre className="mt-0.5 max-h-20 overflow-auto rounded bg-[#f7f3e8] p-1 text-[9px] scroll-thin">
+                      <pre className="mt-0.5 max-h-20 overflow-auto rounded bg-[var(--surface-muted)] p-1 text-[9px] text-[var(--text)] scroll-thin">
                         {jobStep.log_tail}
                       </pre>
                     ) : null}
@@ -382,7 +388,7 @@ export function CommitWizard() {
             </div>
             {job.status === "failed" || job.status === "interrupted" ? (
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] text-[#b42318]">{job.error}</span>
+                <span className="text-[11px] text-[var(--danger-text)]">{job.error}</span>
                 {job.result?.needs_refresh ? (
                 <Button size="sm" className="ml-auto" onClick={async () => {
                   try {
@@ -413,11 +419,11 @@ export function CommitWizard() {
         {step === 5 && job ? (
           <div className="card p-4">
             <h2 className="serif flex items-center gap-2 text-[16px] font-semibold">
-              {job.status === "succeeded" ? <CheckCircle2 size={18} className="text-[var(--green)]" /> : <XCircle size={18} className="text-[var(--red)]" />}
+              {job.status === "succeeded" ? <CheckCircle2 size={18} className="text-[var(--success-text)]" /> : <XCircle size={18} className="text-[var(--danger-text)]" />}
               {job.status === "succeeded" ? t("wizard.done") : t("wizard.failed")}
             </h2>
-            {job.error ? <div className="mt-1 text-[11px] text-[#b42318]">{job.error}</div> : null}
-            <div className="mt-2 text-[11px] text-[#5b5142]">
+            {job.error ? <div className="mt-1 text-[11px] text-[var(--danger-text)]">{job.error}</div> : null}
+            <div className="mt-2 text-[11px] text-[var(--text-secondary)]">
               {job.result?.changed_blocks ? (
                 <div>{t("wizard.changed")}: {(job.result.changed_blocks as string[]).join(", ")}</div>
               ) : null}
@@ -463,7 +469,7 @@ export function CommitWizard() {
           </>
         }>
         <div className="text-[12px] leading-relaxed">{t("wizard.confirmTitle")}</div>
-        <div className="mt-2 text-[11px] text-[#8a7b62]">
+        <div className="mt-2 text-[11px] text-[var(--text-muted)]">
           {changed.length} {t("wizard.changed")} · {t("wizard.unchanged")} {Math.max(0, (unit?.blocks.length ?? 0) - changed.length)}
         </div>
       </Modal>

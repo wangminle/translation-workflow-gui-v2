@@ -564,7 +564,7 @@ export function WorkspacePage() {
 
   if (!wid) return <EmptyState text={t("workspace.noUnit")} />;
   if (detailQ.isLoading) return <div className="p-8"><Spinner label={t("common.loading")} /></div>;
-  if (detailQ.error) return <div className="p-8 text-[12px] text-[#b42318]">{(detailQ.error as Error).message}</div>;
+  if (detailQ.error) return <div className="p-8 text-[12px] text-[var(--danger-text)]">{(detailQ.error as Error).message}</div>;
   if (!unitId) return <EmptyState text={t("workspace.noUnit")} />;
 
   const grouped = new Map<string, typeof units>();
@@ -580,9 +580,9 @@ export function WorkspacePage() {
   return (
     <div className="workspace-shell" data-focus={focus ? "true" : "false"}>
       <aside className="sidebar scroll-thin">
-        <div className="border-b border-[#d9cdb6] p-2.5">
+        <div className="border-b border-[var(--line)] p-2.5">
           <div className="serif truncate text-[13px] font-semibold">{detailQ.data?.info.book_name}</div>
-          <div className="truncate text-[10px] text-[#8a7b62]" title={detailQ.data?.info.path}>
+          <div className="truncate text-[10px] text-[var(--text-muted)]" title={detailQ.data?.info.path}>
             {(detailQ.data?.info.path ?? "").split("/").slice(-1)[0]}
           </div>
           <div className="mt-1.5 flex flex-wrap gap-1">
@@ -612,7 +612,7 @@ export function WorkspacePage() {
         <div className="p-1.5">
           {[...grouped.entries()].map(([volume, items]) => (
             <div key={volume} className="mb-2">
-              <div className="px-1.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#8a7b62]">
+              <div className="px-1.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                 {volume}
               </div>
               {items.map((item) => {
@@ -621,13 +621,16 @@ export function WorkspacePage() {
                 return (
                   <button key={item.unit_id} onClick={() => void replaceUnit(item.unit_id)}
                     className={"mb-0.5 w-full rounded px-1.5 py-1 text-left text-[11px] " +
-                      (active ? "bg-[#efe2c2]" : "hover:bg-[#f1e8d3]")}>
+                      (active
+                        ? "bg-[var(--active-bg)] font-medium text-[var(--active-text)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]")}>
                     <div className="flex items-center gap-1">
                       <span className="truncate">{item.name}</span>
-                      {item.opinions ? <span className="ml-auto text-[9px] text-[#8a7b62]">{item.opinions}</span> : null}
+                      {item.opinions ? <span className="ml-auto text-[9px] text-[var(--text-muted)]">{item.opinions}</span> : null}
                     </div>
-                    <div className="mt-0.5 h-[3px] w-full overflow-hidden rounded bg-[#e6dbc4]">
-                      <div className="h-full bg-[#8a6a35]" style={{ width: Math.round(pct * 100) + "%" }} />
+                    <div className={"mt-0.5 h-[3px] w-full overflow-hidden rounded " +
+                      (active ? "bg-[var(--progress-track-active)]" : "bg-[var(--progress-track)]")}>
+                      <div className="h-full bg-[var(--primary-bg)]" style={{ width: Math.round(pct * 100) + "%" }} />
                     </div>
                   </button>
                 );
@@ -638,23 +641,29 @@ export function WorkspacePage() {
       </aside>
 
       <section className="workspace-main">
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-[#d9cdb6] bg-[#fbf7ec] px-3 py-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--line)] bg-[var(--surface-muted)] px-3 py-1.5">
           <div className="mr-1 min-w-0">
             <div className="serif truncate text-[13px] font-semibold">
               {unit ? unit.label : unitId}
-              {unit?.candidate ? <span className="ml-1 text-[10px] text-[#8a7b62]">候选 {unit.candidate}</span> : null}
+              {unit?.candidate ? <span className="ml-1 text-[10px] text-[var(--text-muted)]">候选 {unit.candidate}</span> : null}
             </div>
-            <div className="text-[10px] text-[#8a7b62]">
+            <div className="text-[10px] text-[var(--text-muted)]">
               {unit ? unit.track + " · " + unit.blocks.length + " 块 · " + Math.round(coverage * 100) + "%" : ""}
             </div>
           </div>
 
-          <div className="flex gap-0.5 rounded-md border border-[#d9cdb6] bg-[#fffdf7] p-0.5">
-            <button className="rounded px-2 py-0.5 text-[11px]" data-active={mode === "compare"}
-              style={{ background: mode === "compare" ? "#efe2c2" : "transparent" }}
+          <div className="flex gap-0.5 rounded-md border border-[var(--control-border)] bg-[var(--surface)] p-0.5">
+            <button
+              type="button"
+              className={"rounded px-2 py-0.5 text-[11px] " +
+                (mode === "compare" ? "bg-[var(--active-bg)] font-medium text-[var(--active-text)]" : "text-[var(--text-secondary)] hover:text-[var(--text)]")}
+              data-active={mode === "compare"}
               onClick={() => trackLayoutShift("mode.compare", () => setMode("compare"))}>{t("workspace.compare")}</button>
-            <button className="rounded px-2 py-0.5 text-[11px]" data-active={mode === "reading"}
-              style={{ background: mode === "reading" ? "#efe2c2" : "transparent" }}
+            <button
+              type="button"
+              className={"rounded px-2 py-0.5 text-[11px] " +
+                (mode === "reading" ? "bg-[var(--active-bg)] font-medium text-[var(--active-text)]" : "text-[var(--text-secondary)] hover:text-[var(--text)]")}
+              data-active={mode === "reading"}
               onClick={() => trackLayoutShift("mode.reading", () => setMode("reading"))}>{t("workspace.reading")}</button>
           </div>
 
@@ -669,7 +678,7 @@ export function WorkspacePage() {
             ] as const).map(([key, count]) => (
               <Chip key={key} active={filter === key}
                 onClick={() => trackLayoutShift("filter." + key, () => setFilter(key))}>
-                {t("filters." + key)} <span className="text-[9px] opacity-70">{count}</span>
+                {t("filters." + key)} <span className="text-[9px]">{count}</span>
               </Chip>
             ))}
           </div>
@@ -677,7 +686,7 @@ export function WorkspacePage() {
           <div className="ml-auto flex items-center gap-1">
             <Tip label={t("workspace.search")}>
               <div className="relative">
-                <Search size={12} className="pointer-events-none absolute left-2 top-2 text-[#8a7b62]" />
+                <Search size={12} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input className="input w-[190px] pl-6" value={searchText}
                   placeholder={t("workspace.search")}
                   onChange={(event) => setSearchText(event.target.value)} />
@@ -713,7 +722,7 @@ export function WorkspacePage() {
               {activeBlock?.parked ? t("workspace.unpark") : t("workspace.park")}
             </Button>
             <span className="inline-flex items-center gap-0.5" data-testid="mark-entry">
-              <span className="text-[10px] text-[#8a7b62]">{t4("ai.mark")}</span>
+              <span className="text-[10px] text-[var(--text-muted)]">{t4("ai.mark")}</span>
               {([["missing", "ai.markMissing"], ["mistranslation", "ai.markMistranslation"],
                   ["term", "ai.markTerm"]] as const).map(([value, label]) => (
                 <Button key={value} size="sm" variant="ghost" disabled={!activeBlock || readonly}
@@ -748,12 +757,12 @@ export function WorkspacePage() {
         </div>
 
         {searchText.trim().length >= 2 && searchQ.data ? (
-          <div className="max-h-64 overflow-auto border-b border-[#d9cdb6] bg-[#fffdf7] px-3 py-2 scroll-thin">
-            <div className="mb-1 text-[10px] text-[#8a7b62]">
+          <div className="max-h-64 overflow-auto border-b border-[var(--line)] bg-[var(--surface)] px-3 py-2 scroll-thin">
+            <div className="mb-1 text-[10px] text-[var(--text-muted)]">
               {searchQ.data.total} hits {searchQ.data.truncated ? "（已截断）" : ""}
             </div>
             {searchQ.data.hits.slice(0, 30).map((hit, index) => (
-              <button key={index} className="block w-full border-b border-[#eee4cf] py-1 text-left text-[11px] hover:bg-[#f7f0df]"
+              <button key={index} className="block w-full border-b border-[var(--line-subtle)] py-1 text-left text-[11px] hover:bg-[var(--surface-hover)]"
                 onClick={async () => {
                   if (hit.unit_id !== unitId) {
                     // 跨单元跳转也会卸载编辑器：先落盘当前草稿，失败则停在原处。
@@ -765,7 +774,7 @@ export function WorkspacePage() {
                   }
                   setSearchText("");
                 }}>
-                <span className="mr-1 font-mono text-[9px] text-[#8a7b62]">{hit.unit_name} · {hit.block_id}</span>
+                <span className="mr-1 font-mono text-[9px] text-[var(--text-muted)]">{hit.unit_name} · {hit.block_id}</span>
                 {hit.snippet}
               </button>
             ))}
@@ -788,13 +797,13 @@ export function WorkspacePage() {
         ) : null}
 
         {readonly ? (
-          <div className="border-b border-[#e8cfa4] bg-[#fdf6e7] px-3 py-1 text-[11px] text-[#a15c07]">
+          <div className="border-b border-[var(--warning-border)] bg-[var(--warning-bg)] px-3 py-1 text-[11px] text-[var(--warning-text)]">
             {t("workspace.readonlyNotice")}
           </div>
         ) : null}
 
         {bufferBanner ? (
-          <div className="flex items-center gap-2 border-b border-[#d3c4f3] bg-[#f6f2ff] px-3 py-1 text-[11px]">
+          <div className="flex items-center gap-2 border-b border-[var(--ai-border)] bg-[var(--ai-bg)] px-3 py-1 text-[11px] text-[var(--ai-text)]">
             <span>{t("workspace.draftBanner")}</span>
             <Button size="sm" onClick={() => {
               setDraftText(bufferBanner);
@@ -811,7 +820,7 @@ export function WorkspacePage() {
         <div className="scroll-area scroll-thin" ref={scrollRef}>
           {unitQ.isLoading ? <div className="p-8"><Spinner label={t("common.loading")} /></div> : null}
           {unitQ.error ? (
-            <div className="p-6 text-[12px] text-[#b42318]">{(unitQ.error as Error).message}</div>
+            <div className="p-6 text-[12px] text-[var(--danger-text)]">{(unitQ.error as Error).message}</div>
           ) : null}
           {!visibleBlocks.length && unit ? <EmptyState text={t("workspace.emptyFilter")} /> : null}
           <div style={{ height: virtualizer.getTotalSize(), position: "relative", width: "100%" }}>
@@ -938,7 +947,7 @@ function DrawerLike({
     <>
       <div className="drawer-overlay" onClick={onClose} />
       <div className="drawer-panel" role="dialog" aria-label={title} data-tab={tab}>
-        <div className="flex items-center justify-between border-b border-[#d9cdb6] px-4 py-2.5">
+        <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5">
           <div className="text-[12px] font-semibold">{title}</div>
           <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="关闭"><X size={14} /></button>
         </div>

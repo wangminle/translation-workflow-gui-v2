@@ -34,7 +34,7 @@ export function Button({
   );
 }
 
-type Tone = "plain" | "red" | "amber" | "green" | "purple" | "blue";
+type Tone = "plain" | "red" | "amber" | "green" | "purple" | "blue" | "teal";
 export function Badge({
   tone = "plain",
   children,
@@ -77,10 +77,10 @@ export function Tip({ label, children }: { label: string; children: React.ReactN
       <Tooltip.Portal>
         <Tooltip.Content
           sideOffset={6}
-          className="z-50 max-w-xs rounded-md bg-[#2c261e] px-2.5 py-1.5 text-[11px] text-[#fdf8ec] shadow-lg"
+          className="tooltip-content z-50 max-w-xs rounded-md px-2.5 py-1.5 text-[11px] shadow-lg"
         >
           {label}
-          <Tooltip.Arrow className="fill-[#2c261e]" />
+          <Tooltip.Arrow className="tooltip-arrow" />
         </Tooltip.Content>
       </Tooltip.Portal>
     </Tooltip.Root>
@@ -89,8 +89,8 @@ export function Tip({ label, children }: { label: string; children: React.ReactN
 
 export function Spinner({ label }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[12px] text-[#6b5a3c]">
-      <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-[#c9b487] border-t-transparent" />
+    <span className="inline-flex items-center gap-2 text-[12px] text-[var(--text-secondary)]">
+      <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-[var(--control-border)] border-t-transparent" />
       {label}
     </span>
   );
@@ -107,7 +107,7 @@ export function ProgressBar({ value }: { value: number }) {
 }
 
 export function EmptyState({ text }: { text: string }) {
-  return <div className="p-6 text-center text-[12px] text-[#8a7b62]">{text}</div>;
+  return <div className="p-6 text-center text-[12px] text-[var(--text-muted)]">{text}</div>;
 }
 
 export function Modal({
@@ -172,14 +172,14 @@ export function Drawer({
       <Dialog.Portal>
         <Dialog.Overlay className="drawer-overlay" />
         <Dialog.Content className="drawer-panel" aria-describedby={undefined}>
-          <div className="flex items-center justify-between border-b border-[#d9cdb6] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3">
             <Dialog.Title className="text-[13px] font-semibold">{title}</Dialog.Title>
             <Dialog.Close asChild>
               <button className="btn btn-ghost btn-sm" aria-label="关闭"><X size={14} /></button>
             </Dialog.Close>
           </div>
           <div className="min-h-0 flex-1 overflow-auto scroll-thin">{children}</div>
-          {footer ? <div className="border-t border-[#d9cdb6] p-3">{footer}</div> : null}
+          {footer ? <div className="border-t border-[var(--line)] p-3">{footer}</div> : null}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -236,7 +236,7 @@ export function TooltipProvider({ children }: { children: React.ReactNode }) {
 export function SectionTitle({ children, extra }: { children: React.ReactNode; extra?: React.ReactNode }) {
   return (
     <div className="mb-2 flex items-center justify-between gap-2">
-      <div className="text-[11px] font-semibold uppercase tracking-wide text-[#8a7b62]">{children}</div>
+      <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">{children}</div>
       {extra}
     </div>
   );

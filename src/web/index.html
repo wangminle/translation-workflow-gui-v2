@@ -1,9 +1,26 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var stored = window.localStorage.getItem("workbench-theme");
+          if (stored === "light" || stored === "night") theme = stored;
+        } catch (_err) {
+          theme = "light";
+        }
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        var scheme = theme === "night" ? "dark" : "light";
+        root.style.colorScheme = scheme;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute("content", scheme);
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <title>中英对照翻译编辑工作台</title>
   </head>

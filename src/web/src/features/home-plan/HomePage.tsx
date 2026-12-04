@@ -58,11 +58,11 @@ function ContinueCard({ infos }: { infos: WorkspaceInfo[] }) {
   return (
     <div className="card flex flex-col gap-4 p-5 md:flex-row md:items-center">
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] uppercase tracking-wide text-[#8a7b62]">{t("home.title")}</div>
+        <div className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">{t("home.title")}</div>
         <div className="serif mt-1 text-[22px] font-semibold">
           {candidate ? candidate.book_name : t("home.empty")}
         </div>
-        <div className="mt-1 truncate text-[12px] text-[#6b5a3c]">
+        <div className="mt-1 truncate text-[12px] text-[var(--text-secondary)]">
           {candidate ? candidate.path.split("/").slice(-2).join(" / ") : ""}
         </div>
         {candidate ? (
@@ -74,7 +74,7 @@ function ContinueCard({ infos }: { infos: WorkspaceInfo[] }) {
         ) : null}
       </div>
       <div className="w-full md:w-[300px]">
-        <div className="mb-1 flex items-center justify-between text-[11px] text-[#6b5a3c]">
+        <div className="mb-1 flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
           <span className="inline-flex items-center gap-1"><Target size={12} /> {t("home.today")}</span>
           <span>{today} / {target}</span>
         </div>
@@ -83,7 +83,7 @@ function ContinueCard({ infos }: { infos: WorkspaceInfo[] }) {
           disabled={!candidate}>
           {t("home.continue")} <ArrowRight size={14} />
         </Button>
-        <div className="mt-1 text-center text-[10px] text-[#8a7b62]">{t("home.continueHint")}</div>
+        <div className="mt-1 text-center text-[10px] text-[var(--text-muted)]">{t("home.continueHint")}</div>
       </div>
     </div>
   );
@@ -129,7 +129,7 @@ export function HomePage() {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="serif text-[16px] font-semibold">{info.book_name || "未识别书目"}</div>
-              <div className="truncate text-[11px] text-[#8a7b62]" title={info.path}>
+              <div className="truncate text-[11px] text-[var(--text-muted)]" title={info.path}>
                 {info.path.split("/").slice(-2).join(" / ")}
               </div>
             </div>
@@ -139,17 +139,17 @@ export function HomePage() {
           </div>
           <BatchBadge info={info} />
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-md bg-[#f7f0df] py-1.5">
+            <div className="rounded-md bg-[var(--surface-muted)] py-1.5">
               <div className="text-[15px] font-semibold">{info.unit_count}</div>
-              <div className="text-[10px] text-[#8a7b62]">{t("home.units")}</div>
+              <div className="text-[10px] text-[var(--text-muted)]">{t("home.units")}</div>
             </div>
-            <div className="rounded-md bg-[#f7f0df] py-1.5">
+            <div className="rounded-md bg-[var(--surface-muted)] py-1.5">
               <div className="text-[15px] font-semibold">{info.stats.opinions}</div>
-              <div className="text-[10px] text-[#8a7b62]">{t("home.opinions")}</div>
+              <div className="text-[10px] text-[var(--text-muted)]">{t("home.opinions")}</div>
             </div>
-            <div className="rounded-md bg-[#f7f0df] py-1.5">
+            <div className="rounded-md bg-[var(--surface-muted)] py-1.5">
               <div className="text-[15px] font-semibold">{info.stats.confirmed}</div>
-              <div className="text-[10px] text-[#8a7b62]">{t("home.confirmed")}</div>
+              <div className="text-[10px] text-[var(--text-muted)]">{t("home.confirmed")}</div>
             </div>
           </div>
         </div>
@@ -163,13 +163,13 @@ export function HomePage() {
         <div className="p-8"><Spinner label={t("common.loading")} /></div>
       ) : null}
       {workspaces.error ? (
-        <div className="card p-4 text-[12px] text-[#b42318]">{(workspaces.error as Error).message}</div>
+        <div className="card p-4 text-[12px] text-[var(--danger-text)]">{(workspaces.error as Error).message}</div>
       ) : null}
       {infos.length ? <ContinueCard infos={infos} /> : null}
 
       <div className="card mt-3 flex flex-wrap items-center gap-3 px-4 py-2.5" data-testid="home-production-gate">
         <ProductionGateBadge wid="" global inline />
-        <span className="text-[10px] text-[#8a7b62]">正式批次（7-成果输出/）</span>
+        <span className="text-[10px] text-[var(--text-muted)]">正式批次（7-成果输出/）</span>
       </div>
 
       <div className="mt-5 flex items-center justify-between">
@@ -187,7 +187,7 @@ export function HomePage() {
             onClick={() => register.mutate(path.trim())}>
             {register.isPending ? <Spinner /> : t("home.register")}
           </Button>
-          <div className="text-[10px] text-[#8a7b62] sm:max-w-[240px]">{t("home.registerHint")}</div>
+          <div className="text-[10px] text-[var(--text-muted)] sm:max-w-[240px]">{t("home.registerHint")}</div>
         </div>
       ) : null}
 
@@ -197,7 +197,7 @@ export function HomePage() {
 
       {production.length ? (
         <section className="mt-4">
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[#8a7b62]">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
             {t("batch.production")}
           </div>
           {renderList(production)}
@@ -205,7 +205,7 @@ export function HomePage() {
       ) : null}
       {test.length ? (
         <section className="mt-5">
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[#8a7b62]">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
             {t("batch.test")}
           </div>
           {renderList(test)}
