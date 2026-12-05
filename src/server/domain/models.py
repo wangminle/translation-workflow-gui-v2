@@ -63,6 +63,34 @@ class Opinion(Model):
     decision: "Decision | None" = None
 
 
+StepKey = Literal["step1", "step2", "step3", "step4"]
+StepSource = Literal["jsonl", "step_json", "markdown", "none"]
+
+
+class StepIssue(Model):
+    id: str = ""
+    level: str = "warn"       # ok | warn | fail
+    detail: str = ""
+
+
+class BlockStepSnapshot(Model):
+    """某一块在 Step 1～4 的只读历史快照：由后端只读装配，前端只展示、不可写。"""
+
+    step: StepKey
+    en: str = ""
+    available: bool = False
+    source: StepSource = "none"
+    output_version: str = ""
+    model: str = ""
+    ts: str = ""
+    # 章节说明里点名了本块的条目（块 ID / 正文段序）。
+    notes: list[str] = Field(default_factory=list)
+    # 该步自动质检的告警（*.md.step.json 的 blocks[].check.issues）。
+    issues: list[StepIssue] = Field(default_factory=list)
+    # 章节说明没有点名、但引用的词句出现在本步或上一步文本里的条目。
+    related: list[str] = Field(default_factory=list)
+
+
 REDLINE_CODES = {"1.1.1", "1.1.3"}
 
 
@@ -100,6 +128,8 @@ class Block(Model):
     fingerprint: str = ""
     output_version: str = ""
     opinions: list[Opinion] = Field(default_factory=list)
+    # Step 1～4 的只读历史快照；缺步的旧批次不出现对应键。
+    steps: dict[StepKey, BlockStepSnapshot] = Field(default_factory=dict)
     # 以下字段由服务端按数据库投影填充
     confirmed: bool = False
     parked: bool = False
@@ -183,6 +213,12 @@ class UnitWorkspace(Model):
     contract: list[ContractCheck] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     generated_at: str = ""
+    # 本单元至少有一块可用的历史步骤；前端据此把缺步的标签置灰。
+    available_steps: list[StepKey] = Field(default_factory=list)
+    # 章节级的复核 / 易读性说明原文，供弹层按需展开。
+    step_notes: dict[str, str] = Field(default_factory=dict)
+    # 每个步骤的主要文本来源，便于排查「为什么这一步是置灰的」。
+    step_sources: dict[str, str] = Field(default_factory=dict)
 
     def block(self, block_id: str) -> Block | None:
         return next((b for b in self.blocks if b.id == block_id), None)

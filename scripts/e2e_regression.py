@@ -69,7 +69,7 @@ def _wait_health(client: Client, proc: subprocess.Popen, timeout: float = 60.0) 
 
 
 def _pick_unit(client: Client, wid: str) -> tuple[str, str, dict]:
-    """选一个体量适中的章：正文块足够多、英文够长，方便做改稿与往返。"""
+    """选一个体量适中的章：正文块足够多、英文够长，方便做改稿、往返与步骤切换。"""
     detail = client.call("GET", f"/workspaces/{wid}")
     units = sorted(detail["units"], key=lambda u: u["unit_id"])
     units = [u for u in units if u["volume"] and 6 <= u["blocks"] <= 60]
@@ -81,10 +81,11 @@ def _pick_unit(client: Client, wid: str) -> tuple[str, str, dict]:
         bodies = [b for b in workspace["blocks"]
                   if b["kind"] == "body" and not b["confirmed"] and not b["has_draft"]
                   and len(b["en"]) >= 40 and not b["parked"]]
-        if len(bodies) >= 6:
+        # 6 块给既有的往返 / 冲突场景，第 7 块留给右侧英文栏的步骤切换场景。
+        if len(bodies) >= 7:
             other = next(u for u in units if u["unit_id"] != unit["unit_id"])
             return unit["unit_id"], other["name"], workspace
-    raise AssertionError("没有一章含 6 个以上未确认、无草稿、英文≥40 字符的正文块")
+    raise AssertionError("没有一章含 7 个以上未确认、无草稿、英文≥40 字符的正文块")
 
 
 def _build_external_docx(workspace: dict, picks: dict[str, str], path: Path) -> None:
@@ -101,7 +102,7 @@ def _build_external_docx(workspace: dict, picks: dict[str, str], path: Path) -> 
 def run(args: argparse.Namespace) -> int:
     sys.stdout.reconfigure(line_buffering=True)
     from tests.real._support import (  # noqa: F401  (复用只读复制与指纹工具)
-        DEFAULT_PIPELINE_ROOT, KUAILE_EQ_BATCH, KUAILE_LEDGER, TEST_CONTAINER,
+        DEFAULT_PIPELINE_ROOT, KUAILE_EQ_BATCH, KUAILE_LEDGER, PIPELINE_VERSION, TEST_CONTAINER,
         copy_ledger, copy_real_batch, manifest_diff, sha256_manifest,
     )
 
@@ -127,7 +128,8 @@ def run(args: argparse.Namespace) -> int:
     config.write_text(
         f'pipeline_root = "{pipeline}"\n'
         f'output_roots = ["{container}"]\n'
-        'pipeline_version = "V0.3.2"\n'
+        # 绑定版本跟着测试支持模块走：写死旧版本会让一次性实例一启动就降级只读。
+        f'pipeline_version = "{PIPELINE_VERSION}"\n'
         "allow_write = true\n"
         f'runtime_dir = "{runtime}"\n', encoding="utf-8")
 
@@ -155,7 +157,7 @@ def run(args: argparse.Namespace) -> int:
         bodies = [b["id"] for b in workspace["blocks"] if b["kind"] == "body" and not b["confirmed"]
                   and not b["has_draft"] and len(b["en"]) >= 40 and not b["parked"]]
         picks = {"X": bodies[0], "Y": bodies[1], "W": bodies[2], "Z": bodies[3],
-                 "C": bodies[4], "O": bodies[5]}
+                 "C": bodies[4], "O": bodies[5], "S": bodies[6]}
         external = artifacts / "external.docx"
         _build_external_docx(workspace, {k: v for k, v in picks.items() if k in {"X", "Y", "W"}}, external)
         en_of = {b["id"]: b["en"] for b in workspace["blocks"]}
@@ -204,6 +206,11 @@ def run(args: argparse.Namespace) -> int:
             if not drafts.get(picks[key], {}).get("text", "").startswith(
                     next(b["en"] for b in workspace["blocks"] if b["id"] == picks[key])):
                 failures.append(f"{key} 采纳后的草稿应以原文开头")
+        # 步骤切换场景：成功落盘后切走、409 时停在编辑态再处置，最后一段草稿必须带着这三笔改动。
+        step_text = drafts.get(picks["S"], {}).get("text", "")
+        for tail in (" E2E shortcut.", " E2E step-switch.", " E2E keep-me."):
+            if tail not in step_text:
+                failures.append(f"步骤切换场景的草稿缺少 {tail!r}")
         if drafts.get(picks["Z"], {}).get("text", "").endswith(" E2E unit-switch.") is not True:
             failures.append("切章前未保存草稿")
         pending = client.call("GET", unit_path + "/exchange/word/imports")

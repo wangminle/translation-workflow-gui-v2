@@ -1,7 +1,7 @@
 # LWA 部署与演示
 
 - 日期：2026-12-01
-- 应用版本：`0.2.1`（2026-12-03 重新部署双皮肤 UI、语言/主题开关与页面版本号；历史实例记录见第 6 节，以 `/api/v1/health` 返回为准）
+- 应用版本：`0.2.2`（2026-12-05 重新部署顶栏版本铭牌与全局状态栏，流水线绑定同步升至 `V0.3.3`；同日 12:46 整体复部署，上线右侧英文栏 Step 1～4 可视化与评审修复，版本号未变，见 6.11；历史实例记录见第 6 节，以 `/api/v1/health` 返回为准）
 - 当前部署：**仅保留可写演示实例 `m5`**（生产只读实例 `lwa-source` 已按指示移除）
   - 实例：`m5`（LWA 显示名“翻译工作台（M5 可写演示）”）
   - 别名 / 地址：`https://<LAN-IP>:8443/translation-workbench-demo/`
@@ -218,3 +218,64 @@ lwa access review m5
   太阳/月亮主题图标在两套皮肤下均正常；560px 窄屏顶栏不横向溢出。
 - 部署的 `App.tsx`、`i18n.ts`、`theme.css`、`package.json` 与工作区 SHA-256
   逐文件一致；容器日志无 traceback。
+
+### 6.10 0.2.2 版本铭牌与全局状态栏部署（2026-12-05 01:19，实例 `m5`）
+
+- 应用版本 `0.2.2`：顶栏版本信息重构为「版本」铭牌（引擎与 GUI 两个独立子栏），
+  工作区底部真相条迁入全站底部状态栏插槽；按第 2 节命令部署。
+- 首次部署时发现上游流水线已升至 `V0.3.3`（流水线仓 2026-12-04 提交
+  `822084d`），而工作台绑定仍为 `V0.3.2`，引擎按设计降级只读
+  （`write_allowed=false`，原因「流水线版本 V0.3.3 与绑定版本 V0.3.2 不一致」）。
+  经用户确认，将绑定统一升至 `V0.3.3`：`config/workbench.lwa.demo.toml`、
+  `config/workbench.lwa.toml`、`config/workbench.example.toml`、
+  `src/server/config.py` 的 `DEFAULT_PIPELINE_VERSION` 与 `tests/real/_support.py`；
+  `tests/contract/test_review_fixes.py` 的假引擎版本改为取自
+  `settings.pipeline_version`。重新部署后恢复可写。
+- 验收：`/api/v1/health` 返回 `status=ok`、`version=0.2.2`、`write_allowed=true`、
+  `db.ok=true`，引擎 `V0.3.3`（`expected` 相同、`readonly=false`）；根 `/health`
+  与别名 `/translation-workbench-demo/health` 均 200 JSON；别名首页 200，
+  `assets/index-BFAaYxBA.js` 200（1,163,917 B）；工作区列表 4 个测试批次，
+  演示批次可写、其余归档只读；无头 Chrome 版本铭牌
+  `aria-label="版本（引擎：0.3.3；GUI：0.2.2）"`；容器日志无 traceback，
+  实例 `RUNNING`。
+- 部署文件与工作区 SHA-256 逐文件一致：`pyproject.toml`、
+  `src/server/__init__.py`、`src/server/config.py`、
+  `config/workbench.lwa.demo.toml`、`src/web/package.json`、`App.tsx`、
+  `StatusBar.tsx`、`VersionPlate.tsx`、`theme.css`、`i18n.ts`。
+- 回归：离线 `pytest 285`、`vitest 69`、`tsc` 全部通过；`check.sh --real`
+  真实流水线用例 13 项通过（58.11s，临时副本），确认 V0.3.3 绑定兼容。
+
+### 6.11 整体复部署：右侧英文栏 Step 1～4 可视化与评审修复（2026-12-05 12:46，实例 `m5`）
+
+- 范围：工作区全部未提交改动一次上线——右侧英文栏 Step 1～4 与审阅成品可视化
+  （吸顶控制条、差异浮层、无审阅 / 审阅修订双模式预览、切换前落盘与定位、抽屉
+  版本演进、Alt+1～5 / Alt+V 快捷键）、评审反馈修复 BUG-156～165、英文工具栏
+  窄屏溢出修复 BUG-166。应用版本仍为 `0.2.2`（本次未改版本号），流水线绑定 `V0.3.3`。
+- 部署前：工作区在 12:37 被另一会话修改（BUG-166），等源码稳定后重跑
+  `./scripts/check.sh --real --e2e --openapi --ledger`，退出码 0（pytest 312、
+  vitest 25 文件 171 项、`tsc`、真实流水线 17 项、浏览器 24 场景、OpenAPI 零漂移、
+  台账检查）；对将要部署的 142 个文件先记 SHA-256 清单，闸门前后一致。
+- 命令：`python3 scripts/deploy_lwa.py --mode test-write --instance m5 --alias
+  translation-workbench-demo --name "翻译工作台（M5 可写演示）" --workspace <runtime>
+  --no-restart`，再 `lwa --workspace <runtime> rebuild m5`。源码指纹
+  `f54a9c6b3706 → 7d89cf5a5703`，构建 #303 / #304（上一版 #302 保留，
+  `lwa rollback m5 --to 302` 可回滚）；全流程约 25 秒，其中宿主预构建 12.66 秒
+  （`npm ci` 303 个包，vite 1781 个模块）。
+- 产物：`assets/index-DU2Trr0V.js`（1,205,319 B）、`assets/index-C-C3kqIo.css`
+  （87,686 B），别名下均 200；别名首页 200；根 `/health` 与别名
+  `/translation-workbench-demo/health` 均 200 JSON。
+- `/api/v1/health`：`status=ok`、`version=0.2.2`、`write_allowed=true`、`db.ok=true`，
+  引擎 `V0.3.3`（`expected` 相同、`readonly=false`，8 个模块全 `ok`）；LWA 验证
+  `overallStatus=passed`、`observedCapabilities=["api","ui"]`，实例 `RUNNING`。
+- 后端新字段已生效：演示章节 `卷二/生命无常` 的 `workspace` 响应带
+  `available_steps=["step1","step2","step3","step4"]`、`step_notes`、`step_sources`。
+- 部署一致性：暂存目录、`apps/m5/current/` 与工作区的 142 个源码文件 SHA-256
+  逐文件一致（`current/` 只多出宿主构建的 `src/web/dist`）；容器日志启动正常、
+  无 traceback。
+- 无头 Chrome 经别名实测（只读操作）：版本铭牌「版本（引擎：0.3.3；GUI：0.2.2）」；
+  控制条默认停在「审阅成品」，五档标签 Step 1～4 / 审阅成品；Step 4 无审阅预览
+  27 处下划线、1 个删除锚点，浮层标题「Step 3 → Step 4 差异与修改意见」；审阅修订
+  删除块 21 / 新增块 24、摘要卡 9 张；英文界面标签 Step 1～4 / Final、浮层标题
+  「Step 3 → Step 4: changes and opinions」；1000px 中英文横向溢出均为 0px
+  （英文工具栏操作组右缘 988px），980px 单列主区 980px / 控制条 980px、溢出 0px；
+  console error 0、page error 0、≥400 响应 0。

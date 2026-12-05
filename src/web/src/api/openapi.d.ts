@@ -1774,6 +1774,10 @@ export interface components {
             output_version: string;
             /** Opinions */
             opinions?: components["schemas"]["Opinion"][];
+            /** Steps */
+            steps?: {
+                [key: string]: components["schemas"]["BlockStepSnapshot"];
+            };
             /**
              * Confirmed
              * @default false
@@ -1850,6 +1854,54 @@ export interface components {
              * @default
              */
             note: string;
+        };
+        /**
+         * BlockStepSnapshot
+         * @description 某一块在 Step 1～4 的只读历史快照：由后端只读装配，前端只展示、不可写。
+         */
+        BlockStepSnapshot: {
+            /**
+             * Step
+             * @enum {string}
+             */
+            step: "step1" | "step2" | "step3" | "step4";
+            /**
+             * En
+             * @default
+             */
+            en: string;
+            /**
+             * Available
+             * @default false
+             */
+            available: boolean;
+            /**
+             * Source
+             * @default none
+             * @enum {string}
+             */
+            source: "jsonl" | "step_json" | "markdown" | "none";
+            /**
+             * Output Version
+             * @default
+             */
+            output_version: string;
+            /**
+             * Model
+             * @default
+             */
+            model: string;
+            /**
+             * Ts
+             * @default
+             */
+            ts: string;
+            /** Notes */
+            notes?: string[];
+            /** Issues */
+            issues?: components["schemas"]["StepIssue"][];
+            /** Related */
+            related?: string[];
         };
         /** Body_import_sheet_api_v1_workspaces__wid__units__unit_id__exchange_sheet_import_post */
         Body_import_sheet_api_v1_workspaces__wid__units__unit_id__exchange_sheet_import_post: {
@@ -3371,6 +3423,24 @@ export interface components {
              */
             decided_at: string;
         };
+        /** StepIssue */
+        StepIssue: {
+            /**
+             * Id
+             * @default
+             */
+            id: string;
+            /**
+             * Level
+             * @default warn
+             */
+            level: string;
+            /**
+             * Detail
+             * @default
+             */
+            detail: string;
+        };
         /** UnitStats */
         UnitStats: {
             /**
@@ -3612,6 +3682,16 @@ export interface components {
              * @default
              */
             generated_at: string;
+            /** Available Steps */
+            available_steps?: ("step1" | "step2" | "step3" | "step4")[];
+            /** Step Notes */
+            step_notes?: {
+                [key: string]: string;
+            };
+            /** Step Sources */
+            step_sources?: {
+                [key: string]: string;
+            };
         };
         /** ValidationError */
         ValidationError: {

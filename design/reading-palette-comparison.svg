@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+  <title id="title">翻译审校工作台长时间阅读配色对比</title>
+  <desc id="desc">左侧展示当前暖黄纸张与蓝紫强调色，右侧展示建议的暖灰纸张与灰绿强调色。两侧使用相同的中英双栏审校界面，并附核心色板。</desc>
+  <defs>
+    <filter id="panelShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#24332e" flood-opacity="0.10"/>
+    </filter>
+    <filter id="windowShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#24332e" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1080" fill="#f1f3f0"/>
+  <g font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Arial, sans-serif">
+    <text x="60" y="58" font-size="31" font-weight="650" fill="#293832">长时间阅读配色：当前主题 vs 灰绿纸张</text>
+    <text x="60" y="91" font-size="16" fill="#64706a">同一界面、同一内容，只调整颜色。重点看纸面黄度、正文墨色、强调色和状态标签的安静程度。</text>
+    <g transform="translate(1380 42)">
+      <rect width="160" height="38" rx="19" fill="#e2e9e2"/>
+      <circle cx="22" cy="19" r="6" fill="#4d675f"/>
+      <text x="38" y="25" font-size="14" font-weight="600" fill="#3f5d53">配色视觉示例</text>
+    </g>
+
+    <!-- 当前主题 -->
+    <g>
+      <rect x="56" y="132" width="728" height="788" rx="22" fill="#fbfaf6" filter="url(#panelShadow)"/>
+      <rect x="56" y="132" width="728" height="74" rx="22" fill="#edebe3"/>
+      <rect x="56" y="184" width="728" height="22" fill="#edebe3"/>
+      <circle cx="88" cy="169" r="9" fill="#3647a6"/>
+      <text x="110" y="176" font-size="23" font-weight="650" fill="#22323a">当前：暖黄纸张＋蓝紫强调</text>
+      <text x="749" y="174" text-anchor="end" font-size="13" fill="#5a5f5c">正文对比度 12.26:1</text>
+
+      <!-- 应用窗口 -->
+      <g filter="url(#windowShadow)">
+        <rect x="80" y="226" width="680" height="548" rx="12" fill="#edebe3" stroke="#ded8c9"/>
+        <path d="M80 238 Q80 226 92 226 H748 Q760 226 760 238 V274 H80 Z" fill="#f3efe4"/>
+        <text x="98" y="255" font-size="14" font-weight="650" fill="#22323a">译衡工作台</text>
+        <rect x="201" y="238" width="54" height="25" rx="6" fill="#e6e7ef"/>
+        <text x="228" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#3647a6">工作区</text>
+        <text x="275" y="255" font-size="11" fill="#4e5560">批次体检</text>
+        <text x="337" y="255" font-size="11" fill="#4e5560">候选对比</text>
+        <rect x="646" y="237" width="96" height="27" rx="6" fill="#3647a6"/>
+        <text x="694" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">确认本段</text>
+
+        <rect x="80" y="274" width="680" height="48" fill="#edebe3"/>
+        <line x1="80" y1="322" x2="760" y2="322" stroke="#ded8c9"/>
+        <rect x="96" y="286" width="64" height="25" rx="12.5" fill="#e6e7ef" stroke="#3647a6"/>
+        <text x="128" y="303" text-anchor="middle" font-size="11" font-weight="600" fill="#3647a6">全部 24</text>
+        <rect x="168" y="286" width="58" height="25" rx="12.5" fill="#faf6ea" stroke="#7c7a6e"/>
+        <text x="197" y="303" text-anchor="middle" font-size="11" fill="#4e5560">未确认</text>
+        <rect x="234" y="286" width="58" height="25" rx="12.5" fill="#faf6ea" stroke="#7c7a6e"/>
+        <text x="263" y="303" text-anchor="middle" font-size="11" fill="#4e5560">红线 2</text>
+        <text x="736" y="303" text-anchor="end" font-size="11" fill="#5a5f5c">通读模式 · 15 px</text>
+
+        <rect x="80" y="322" width="340" height="34" fill="#f3efe4"/>
+        <rect x="420" y="322" width="340" height="34" fill="#f3efe4"/>
+        <text x="98" y="344" font-size="11" font-weight="600" fill="#4e5560">中文原文</text>
+        <text x="438" y="344" font-size="11" font-weight="600" fill="#4e5560">英文译文 / 编辑区</text>
+        <line x1="420" y1="322" x2="420" y2="742" stroke="#ded8c9"/>
+
+        <!-- 第一段 -->
+        <rect x="80" y="356" width="340" height="154" fill="#f4efe1"/>
+        <rect x="420" y="356" width="340" height="154" fill="#faf6ea"/>
+        <rect x="80" y="356" width="4" height="154" fill="#4f46e5"/>
+        <text x="98" y="379" font-size="10" fill="#5a5f5c">P0007 · 当前段</text>
+        <rect x="594" y="364" width="65" height="20" rx="10" fill="#efeaf6" stroke="#d2c6ea"/>
+        <text x="626.5" y="378" text-anchor="middle" font-size="10" fill="#6b42c9">AI 建议</text>
+        <rect x="666" y="364" width="72" height="20" rx="10" fill="#e2efed" stroke="#add7d3"/>
+        <text x="702" y="378" text-anchor="middle" font-size="10" fill="#0a7074">术语命中</text>
+        <text x="98" y="410" font-size="15" fill="#22323a">真正的安静，并不是身边没有声音，</text>
+        <text x="98" y="439" font-size="15" fill="#22323a">而是内心不再被声音牵引。</text>
+        <text x="438" y="410" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#22323a">True stillness is not the absence of sound,</text>
+        <text x="438" y="439" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#22323a">but a mind no longer carried away by it.</text>
+        <rect x="438" y="458" width="285" height="30" rx="5" fill="#e6e7ef" stroke="#b9bed6"/>
+        <text x="450" y="478" font-size="11" fill="#3647a6">句组 ② · 已对齐 · 可确认</text>
+
+        <!-- 第二段 -->
+        <rect x="80" y="510" width="340" height="116" fill="#f3efe4"/>
+        <rect x="420" y="510" width="340" height="116" fill="#f3efe4"/>
+        <line x1="80" y1="510" x2="760" y2="510" stroke="#ded8c9"/>
+        <text x="98" y="533" font-size="10" fill="#5a5f5c">P0008</text>
+        <rect x="672" y="518" width="66" height="20" rx="10" fill="#e7f1e8" stroke="#bad8c3"/>
+        <text x="705" y="532" text-anchor="middle" font-size="10" fill="#23704f">✓ 已确认</text>
+        <text x="98" y="566" font-size="15" fill="#22323a">我们读书，也是在学习如何回到自己。</text>
+        <text x="438" y="566" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#22323a">We read, too, to learn how to return</text>
+        <text x="438" y="594" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#22323a">to ourselves.</text>
+
+        <!-- 第三段 -->
+        <rect x="80" y="626" width="340" height="116" fill="#f4efe1"/>
+        <rect x="420" y="626" width="340" height="116" fill="#faf6ea"/>
+        <line x1="80" y1="626" x2="760" y2="626" stroke="#ded8c9"/>
+        <text x="98" y="649" font-size="10" fill="#5a5f5c">P0009</text>
+        <rect x="670" y="634" width="68" height="20" rx="10" fill="#fbf1d9" stroke="#e4cfa2"/>
+        <text x="704" y="648" text-anchor="middle" font-size="10" fill="#8d5409">人工修改</text>
+        <text x="98" y="682" font-size="15" fill="#22323a">当注意力安定下来，文字便有了空间。</text>
+        <text x="438" y="682" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#22323a">When attention settles, the words have</text>
+        <text x="438" y="710" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#22323a">room to breathe.</text>
+
+        <rect x="80" y="742" width="680" height="32" fill="#102e33"/>
+        <circle cx="99" cy="758" r="4" fill="#4ade80"/>
+        <text x="111" y="762" font-size="10" fill="#d9e8ea">引擎已激活</text>
+        <text x="198" y="762" font-size="10" fill="#d9e8ea" opacity="0.78">V0.3.2</text>
+        <text x="742" y="762" text-anchor="end" font-size="10" fill="#d9e8ea">草稿已保存 · 7 / 24 已确认</text>
+      </g>
+
+      <!-- 当前色板 -->
+      <text x="84" y="808" font-size="12" font-weight="650" fill="#4e5560">核心色板</text>
+      <g font-size="11" fill="#4e5560">
+        <rect x="84" y="824" width="42" height="30" rx="6" fill="#faf6ea" stroke="#ded8c9"/>
+        <text x="84" y="875">编辑纸面</text><text x="84" y="892" fill="#5a5f5c">#FAF6EA</text>
+        <rect x="214" y="824" width="42" height="30" rx="6" fill="#22323a"/>
+        <text x="214" y="875">正文墨色</text><text x="214" y="892" fill="#5a5f5c">#22323A</text>
+        <rect x="344" y="824" width="42" height="30" rx="6" fill="#3647a6"/>
+        <text x="344" y="875">主强调色</text><text x="344" y="892" fill="#5a5f5c">#3647A6</text>
+        <rect x="474" y="824" width="42" height="30" rx="6" fill="#e6e7ef" stroke="#b9bed6"/>
+        <text x="474" y="875">当前项</text><text x="474" y="892" fill="#5a5f5c">#E6E7EF</text>
+        <rect x="604" y="824" width="42" height="30" rx="6" fill="#e2efed" stroke="#add7d3"/>
+        <text x="604" y="875">术语底色</text><text x="604" y="892" fill="#5a5f5c">#E2EFED</text>
+      </g>
+    </g>
+
+    <!-- 建议主题 -->
+    <g>
+      <rect x="816" y="132" width="728" height="788" rx="22" fill="#f8f8f4" filter="url(#panelShadow)"/>
+      <rect x="816" y="132" width="728" height="74" rx="22" fill="#e9e7e0"/>
+      <rect x="816" y="184" width="728" height="22" fill="#e9e7e0"/>
+      <circle cx="848" cy="169" r="9" fill="#4d675f"/>
+      <text x="870" y="176" font-size="23" font-weight="650" fill="#34413f">建议：暖灰纸张＋灰绿强调</text>
+      <text x="1509" y="174" text-anchor="end" font-size="13" fill="#626a65">正文对比度 9.59:1</text>
+
+      <!-- 应用窗口 -->
+      <g filter="url(#windowShadow)">
+        <rect x="840" y="226" width="680" height="548" rx="12" fill="#e9e7e0" stroke="#d9d8cf"/>
+        <path d="M840 238 Q840 226 852 226 H1508 Q1520 226 1520 238 V274 H840 Z" fill="#efede5"/>
+        <text x="858" y="255" font-size="14" font-weight="650" fill="#34413f">译衡工作台</text>
+        <rect x="961" y="238" width="54" height="25" rx="6" fill="#e2e9e2"/>
+        <text x="988" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#3f5d53">工作区</text>
+        <text x="1035" y="255" font-size="11" fill="#535d59">批次体检</text>
+        <text x="1097" y="255" font-size="11" fill="#535d59">候选对比</text>
+        <rect x="1406" y="237" width="96" height="27" rx="6" fill="#4d675f"/>
+        <text x="1454" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">确认本段</text>
+
+        <rect x="840" y="274" width="680" height="48" fill="#e9e7e0"/>
+        <line x1="840" y1="322" x2="1520" y2="322" stroke="#d9d8cf"/>
+        <rect x="856" y="286" width="64" height="25" rx="12.5" fill="#e2e9e2" stroke="#4d675f"/>
+        <text x="888" y="303" text-anchor="middle" font-size="11" font-weight="600" fill="#3f5d53">全部 24</text>
+        <rect x="928" y="286" width="58" height="25" rx="12.5" fill="#f6f3eb" stroke="#7b817a"/>
+        <text x="957" y="303" text-anchor="middle" font-size="11" fill="#535d59">未确认</text>
+        <rect x="994" y="286" width="58" height="25" rx="12.5" fill="#f6f3eb" stroke="#7b817a"/>
+        <text x="1023" y="303" text-anchor="middle" font-size="11" fill="#535d59">红线 2</text>
+        <text x="1496" y="303" text-anchor="end" font-size="11" fill="#626a65">通读模式 · 15 px</text>
+
+        <rect x="840" y="322" width="340" height="34" fill="#efede5"/>
+        <rect x="1180" y="322" width="340" height="34" fill="#efede5"/>
+        <text x="858" y="344" font-size="11" font-weight="600" fill="#535d59">中文原文</text>
+        <text x="1198" y="344" font-size="11" font-weight="600" fill="#535d59">英文译文 / 编辑区</text>
+        <line x1="1180" y1="322" x2="1180" y2="742" stroke="#d9d8cf"/>
+
+        <!-- 第一段 -->
+        <rect x="840" y="356" width="340" height="154" fill="#f1eee5"/>
+        <rect x="1180" y="356" width="340" height="154" fill="#f6f3eb"/>
+        <rect x="840" y="356" width="4" height="154" fill="#657c71"/>
+        <text x="858" y="379" font-size="10" fill="#626a65">P0007 · 当前段</text>
+        <rect x="1354" y="364" width="65" height="20" rx="10" fill="#ece8f0" stroke="#ccc3d5"/>
+        <text x="1386.5" y="378" text-anchor="middle" font-size="10" fill="#685b7d">AI 建议</text>
+        <rect x="1426" y="364" width="72" height="20" rx="10" fill="#e1ece8" stroke="#b4cec7"/>
+        <text x="1462" y="378" text-anchor="middle" font-size="10" fill="#356b68">术语命中</text>
+        <text x="858" y="410" font-size="15" fill="#34413f">真正的安静，并不是身边没有声音，</text>
+        <text x="858" y="439" font-size="15" fill="#34413f">而是内心不再被声音牵引。</text>
+        <text x="1198" y="410" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#34413f">True stillness is not the absence of sound,</text>
+        <text x="1198" y="439" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#34413f">but a mind no longer carried away by it.</text>
+        <rect x="1198" y="458" width="285" height="30" rx="5" fill="#e2e9e2" stroke="#b8c7bb"/>
+        <text x="1210" y="478" font-size="11" fill="#3f5d53">句组 ② · 已对齐 · 可确认</text>
+
+        <!-- 第二段 -->
+        <rect x="840" y="510" width="340" height="116" fill="#efede5"/>
+        <rect x="1180" y="510" width="340" height="116" fill="#efede5"/>
+        <line x1="840" y1="510" x2="1520" y2="510" stroke="#d9d8cf"/>
+        <text x="858" y="533" font-size="10" fill="#626a65">P0008</text>
+        <rect x="1432" y="518" width="66" height="20" rx="10" fill="#e5ede5" stroke="#bfd0bf"/>
+        <text x="1465" y="532" text-anchor="middle" font-size="10" fill="#3f6b54">✓ 已确认</text>
+        <text x="858" y="566" font-size="15" fill="#34413f">我们读书，也是在学习如何回到自己。</text>
+        <text x="1198" y="566" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#34413f">We read, too, to learn how to return</text>
+        <text x="1198" y="594" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#34413f">to ourselves.</text>
+
+        <!-- 第三段 -->
+        <rect x="840" y="626" width="340" height="116" fill="#f1eee5"/>
+        <rect x="1180" y="626" width="340" height="116" fill="#f6f3eb"/>
+        <line x1="840" y1="626" x2="1520" y2="626" stroke="#d9d8cf"/>
+        <text x="858" y="649" font-size="10" fill="#626a65">P0009</text>
+        <rect x="1430" y="634" width="68" height="20" rx="10" fill="#f3ecdd" stroke="#d9c9aa"/>
+        <text x="1464" y="648" text-anchor="middle" font-size="10" fill="#80602e">人工修改</text>
+        <text x="858" y="682" font-size="15" fill="#34413f">当注意力安定下来，文字便有了空间。</text>
+        <text x="1198" y="682" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#34413f">When attention settles, the words have</text>
+        <text x="1198" y="710" font-family="Georgia, Times New Roman, serif" font-size="15" fill="#34413f">room to breathe.</text>
+
+        <rect x="840" y="742" width="680" height="32" fill="#102e33"/>
+        <circle cx="859" cy="758" r="4" fill="#4ade80"/>
+        <text x="871" y="762" font-size="10" fill="#d9e8ea">引擎已激活</text>
+        <text x="958" y="762" font-size="10" fill="#d9e8ea" opacity="0.78">V0.3.2</text>
+        <text x="1502" y="762" text-anchor="end" font-size="10" fill="#d9e8ea">草稿已保存 · 7 / 24 已确认</text>
+      </g>
+
+      <!-- 建议色板 -->
+      <text x="844" y="808" font-size="12" font-weight="650" fill="#535d59">核心色板</text>
+      <g font-size="11" fill="#535d59">
+        <rect x="844" y="824" width="42" height="30" rx="6" fill="#f6f3eb" stroke="#d9d8cf"/>
+        <text x="844" y="875">编辑纸面</text><text x="844" y="892" fill="#626a65">#F6F3EB</text>
+        <rect x="974" y="824" width="42" height="30" rx="6" fill="#34413f"/>
+        <text x="974" y="875">正文墨色</text><text x="974" y="892" fill="#626a65">#34413F</text>
+        <rect x="1104" y="824" width="42" height="30" rx="6" fill="#4d675f"/>
+        <text x="1104" y="875">主强调色</text><text x="1104" y="892" fill="#626a65">#4D675F</text>
+        <rect x="1234" y="824" width="42" height="30" rx="6" fill="#e2e9e2" stroke="#b8c7bb"/>
+        <text x="1234" y="875">当前项</text><text x="1234" y="892" fill="#626a65">#E2E9E2</text>
+        <rect x="1364" y="824" width="42" height="30" rx="6" fill="#e1ece8" stroke="#b4cec7"/>
+        <text x="1364" y="875">术语底色</text><text x="1364" y="892" fill="#626a65">#E1ECE8</text>
+      </g>
+    </g>
+
+    <!-- 底部结论 -->
+    <g>
+      <rect x="56" y="950" width="1488" height="88" rx="18" fill="#ffffff" opacity="0.74"/>
+      <circle cx="91" cy="985" r="13" fill="#e9e7e0" stroke="#c8c8bf"/>
+      <text x="116" y="981" font-size="14" font-weight="650" fill="#34413f">纸面降黄</text>
+      <text x="116" y="1005" font-size="12" fill="#626a65">暖黄 → 中性暖灰，减少大面积色偏</text>
+      <line x1="547" y1="970" x2="547" y2="1018" stroke="#d9ddd7"/>
+      <circle cx="582" cy="985" r="13" fill="#4d675f"/>
+      <text x="607" y="981" font-size="14" font-weight="650" fill="#34413f">强调降饱和</text>
+      <text x="607" y="1005" font-size="12" fill="#626a65">蓝紫 → 灰绿，让控件退到正文之后</text>
+      <line x1="1038" y1="970" x2="1038" y2="1018" stroke="#d9ddd7"/>
+      <circle cx="1073" cy="985" r="13" fill="#34413f"/>
+      <text x="1098" y="981" font-size="14" font-weight="650" fill="#34413f">正文稍柔化</text>
+      <text x="1098" y="1005" font-size="12" fill="#626a65">深灰蓝 → 墨绿灰，仍保留 9.59:1 对比度</text>
+    </g>
+    <text x="1540" y="1064" text-anchor="end" font-size="11" fill="#7a847e">仅调整配色 · 字号、行高、布局与状态含义保持不变</text>
+  </g>
+</svg>

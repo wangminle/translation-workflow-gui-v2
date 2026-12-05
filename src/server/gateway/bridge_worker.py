@@ -1134,6 +1134,528 @@ def _load_review(review_path: Path | None) -> dict | None:
         return None
 
 
+# ---------------- 单元步骤快照（Step 1～4 只读装配） ----------------
+
+STEP_KEYS = ("step1", "step2", "step3", "step4")
+# 章节说明在 *.md.step.json 的 notes 里的键名。
+STEP_NOTE_KEYS = {"step2": "step2_review", "step3": "step3_comments"}
+# 章节说明是自由 Markdown：限制单块挂载的条目数与单条长度，避免响应体被长说明撑大。
+STEP_NOTE_LIMIT = 8
+STEP_RELATED_LIMIT = 4
+STEP_NOTE_CHARS = 600
+_STEP_JSON_SUFFIX = ".md.step.json"
+_STEP_JSON_TAIL = re.compile(r"-(?:([A-Z])-)?(\d{8})\.md\.step\.json$")
+_BLOCK_NUMBER = re.compile(r"(?:^|-)P(\d{4})(?:\.\d+)?$")
+_UNIT_OF_BLOCK = re.compile(r"^(U\d+)-(P\d{4})")
+
+
+def _unit_anchor(blocks: list[dict]) -> tuple[str, str]:
+    """块 ID 的单元号与 ID 前缀（U15、U15-）；旧批次轨的 P#### 块没有单元号。"""
+    for block in blocks:
+        match = _UNIT_OF_BLOCK.match(str(block.get("id") or ""))
+        if match:
+            return match.group(1), match.group(1) + "-"
+    return "", ""
+
+
+def _unit_of_block(target: str) -> str:
+    """与 ledger_events.target_unit 同口径：去掉句号后缀与块编号，只剩单元号。"""
+    value = re.sub(r"-S\d+$", "", str(target or ""))
+    return re.sub(r"-P\d+(?:\.\d+)*$", "", value)
+
+
+def _event_concerns_unit(event: dict, target_prefix: str, unit_id: str) -> bool:
+    """这条事件是否与当前单元的候选归属或阶段文本有关。"""
+    action = str(event.get("action") or "")
+    target = str(event.get("target") or "")
+    if action in ("stage", "rebind"):
+        return target.startswith(target_prefix)
+    if action == "select_candidate":
+        return str(event.get("unit") or "") == unit_id
+    # 折叠前要靠全部 activation_* 与带 plan 的事件判断哪些事件属于已中止的激活计划。
+    return action.startswith("activation_") or bool(event.get("plan"))
+
+
+def _read_unit_events(path: Path, unit_id: str) -> list[dict]:
+    """按单元前缀流式筛出相关事件，不把整本账解析进内存。
+
+    预筛只看原始行里的字面子串（纯提速）；真正的取舍在解析后按字段判定，
+    所以预筛多放进来的行不会影响结果。
+    """
+    if not path or not unit_id:
+        return []
+    target_prefix = unit_id + "-P"
+    unit_field = re.compile(r'"unit"\s*:\s*"' + re.escape(unit_id) + '"')
+    raw_tokens = (target_prefix, '"activation_', '"plan"')
+    rows: list[dict] = []
+    try:
+        # 与 ledger_events.iter_jsonl_lines 同口径：只按换行符断行。
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                if not any(token in line for token in raw_tokens) and not unit_field.search(line):
+                    continue
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(event, dict) and _event_concerns_unit(event, target_prefix, unit_id):
+                    rows.append(event)
+    except OSError:
+        return []
+    return rows
+
+
+def _fold_unit_stages(rows: list[dict]) -> dict[str, dict[str, dict[str, dict]]]:
+    """按 ledger_status.fold_event_rows 的口径折叠阶段事件。
+
+    返回 {块 ID: {候选键: {阶段: 最新事件}}}，同一键下后写覆盖先写。候选键沿用
+    _stage_candidate 的口径（BUG-349）：事件自带 candidate 时以它为准（空串是真实键，
+    不能按 falsy 并入别的候选）；否则并入该单元已选候选，再否则并入块上唯一的真实
+    候选，最后落空串。人工核定事件不带 candidate，同样并入当前选中的候选。
+    """
+    try:
+        import ledger_status as status
+    except Exception:  # noqa: BLE001
+        visible = rows
+    else:
+        hide = getattr(status, "_visible_events", None)
+        visible = hide(rows) if callable(hide) else rows
+    selected: dict[str, str | None] = {}
+    blocks: dict[str, dict[str, dict[str, dict]]] = {}
+    for event in visible:
+        action = event.get("action")
+        if action == "select_candidate":
+            selected[str(event.get("unit") or "")] = event.get("candidate")
+            continue
+        if action != "stage":
+            continue
+        target = str(event.get("target") or "")
+        pools = blocks.setdefault(target, {})
+        if "candidate" in event and event.get("candidate") is not None:
+            key = event["candidate"]
+        else:
+            key = selected.get(_unit_of_block(target))
+            if key is None:
+                real = [name for name in pools if name]
+                key = real[0] if len(real) == 1 else ""
+        pools.setdefault(key, {})[str(event.get("stage") or "")] = event
+    return blocks
+
+
+def _ledger_event_paths(book, output_root: Path, ledger_on: bool, slug: str) -> list[Path]:
+    """步骤快照要读的事件流，严格批次隔离。
+
+    批次根自带 .ledger（测试/隔离批次）时只读批次内台账，不回读书目共用账；
+    否则仅在台账启用时读书目事件流。
+    """
+    batch_ledger = output_root / ".ledger"
+    if batch_ledger.exists():
+        preferred = batch_ledger / f"{slug}.events.jsonl"
+        if preferred.is_file():
+            return [preferred]
+        return sorted(path for path in batch_ledger.glob("*.events.jsonl") if path.is_file())
+    if not ledger_on:
+        return []
+    try:
+        path = book.events_path()
+    except Exception:  # noqa: BLE001
+        return []
+    return [path] if path.exists() else []
+
+
+def _load_step_json(path: Path | None) -> dict | None:
+    """读取一份 step-output/1；损坏或形状不对时当作不存在。"""
+    if not path:
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("blocks"), list):
+        return None
+    return data
+
+
+def _step_json_candidates(chap_dir: Path, unit_name: str, step: int) -> list[dict]:
+    """章节目录下某一步的全部 *.md.step.json，按日期、修改时间升序。"""
+    if not chap_dir.exists():
+        return []
+    head = f"{unit_name}-第{step}步-"
+    # 章节名里可能带 [ ] * ? 之类的字符：逐个比对文件名的前缀与后缀，不走 glob。
+    try:
+        names = sorted(entry.name for entry in chap_dir.iterdir())
+    except OSError:
+        return []
+    out = []
+    for name in names:
+        if not name.startswith(head) or not name.endswith(_STEP_JSON_SUFFIX):
+            continue
+        path = chap_dir / name
+        match = _STEP_JSON_TAIL.search(path.name)
+        if not match or not path.is_file():
+            continue
+        try:
+            mtime = path.stat().st_mtime
+        except OSError:
+            continue
+        out.append({"path": path, "candidate": match.group(1) or "",
+                    "date": match.group(2), "mtime": mtime})
+    out.sort(key=lambda item: (item["date"], item["mtime"]))
+    return out
+
+
+def _adopted_step3_json(step3_path: Path | None, unit_name: str, cand_label: str) -> Path | None:
+    """Step 4 证书采纳的那份 Step 3 所对应的 step.json。
+
+    名字对不上本单元 / 候选标签，或文件不存在时返回 None，由调用方退回「日期最新」的口径。
+    """
+    if not step3_path or not step3_path.name:
+        return None
+    # step.json 是 Step 3 markdown 旁边的同名附属文件：<名字>.md → <名字>.md.step.json。
+    path = Path(str(step3_path) + ".step.json")
+    match = _STEP_JSON_TAIL.search(path.name)
+    if (not match or not path.name.startswith(f"{unit_name}-第3步-")
+            or (match.group(1) or "") != cand_label or not path.is_file()):
+        return None
+    return path
+
+
+def _pick_step_json_files(chap_dir: Path, unit_name: str, cand_label: str,
+                          file_digest, step3_path: Path | None = None) -> dict[int, Path]:
+    """选定 Step 1～3 的 step.json：候选标签一致、日期最新的那份。
+
+    第 3 步先认 Step 4 证书采纳的那份 Step 3（同名 .md.step.json）：章节目录里可能有日期更新、
+    却没有被当前 Step 4 采纳的试跑稿，只按日期挑会和 Step 4 错配。多日期并存时，从最靠近 Step 4
+    的第 3 步起沿 upstream 链路回溯上一步（只认同目录内同名且 SHA-256 一致的文件），回溯不到再
+    退回该步日期最新的一份，避免新旧两轮产物串用。
+    """
+    chosen: dict[int, Path] = {}
+    adopted = _adopted_step3_json(step3_path, unit_name, cand_label)
+    if adopted:
+        chosen[3] = adopted
+    for step in (3, 2, 1):
+        if step not in chosen:
+            hits = [item for item in _step_json_candidates(chap_dir, unit_name, step)
+                    if item["candidate"] == cand_label]
+            if hits:
+                chosen[step] = hits[-1]["path"]
+        if step == 1 or step not in chosen:
+            continue
+        upstream = (_load_step_json(chosen[step]) or {}).get("upstream") or {}
+        name = Path(str(upstream.get("path") or "")).name
+        expected = str(upstream.get("sha256") or "")
+        if not name or not expected:
+            continue
+        previous = chap_dir / name
+        matched = next((item for item in _step_json_candidates(chap_dir, unit_name, step - 1)
+                        if item["path"] == previous and item["candidate"] == cand_label), None)
+        if matched:
+            try:
+                if file_digest(previous) == expected:
+                    chosen[step - 1] = previous
+            except OSError:
+                continue
+    return chosen
+
+
+_NOTE_FULL_ID = re.compile(r"(?<![A-Za-z0-9])(U\d{1,4}-P\d{4}(?:\.\d+)?)")
+_NOTE_BARE_ID = re.compile(r"(?<![A-Za-z0-9\-.])(P\d{4})(?!\d)")
+_NOTE_SEGMENT = re.compile(r"第\s*(\d{1,4})\s*段")
+_NOTE_QUOTED = re.compile(
+    r"“([^“”\n]{2,200})”|「([^「」\n]{2,200})」|‘([^‘’\n]{2,200})’|`([^`\n]{2,200})`")
+# 列表符后必须留空白，否则会把 Markdown 粗体的首个 * 当成项目符号。
+_NOTE_ITEM = re.compile(r"^\s*(?:[-*+•]\s+|\d{1,2}[.、)）](?!\d)\s*|（\d{1,2}）\s*|\(\d{1,2}\)\s*)")
+_NOTE_HEADING = re.compile(r"^\s{0,3}#{1,6}\s*")
+
+
+def _split_note_entries(text: str) -> list[str]:
+    """把章节说明（自由 Markdown）切成条目，保持原文顺序。
+
+    列表项 / 编号项 / 标题连同其续行各成一条；普通段落按句号再切，这样段落里
+    点了名的句子能单独挂到对应的块，而不是整段铺开。
+    """
+    entries: list[str] = []
+    item: list[str] = []
+    para: list[str] = []
+
+    def flush_item() -> None:
+        nonlocal item
+        out = ""
+        for index, line in enumerate(item):
+            piece = line.strip()
+            if index == 0:
+                piece = _NOTE_ITEM.sub("", _NOTE_HEADING.sub("", piece), count=1).strip()
+            if not piece:
+                continue
+            # 英文单词被换行截断时补一个空格，中文行尾直接相接。
+            if out and re.search(r"[0-9A-Za-z,;:]$", out) and re.match(r"[0-9A-Za-z]", piece):
+                out += " "
+            out += piece
+        item = []
+        if out:
+            entries.append(out)
+
+    def flush_para() -> None:
+        nonlocal para
+        if para:
+            joined = "".join(piece.strip() for piece in para)
+            for sentence in re.split(r"(?<=[。！？])", joined):
+                sentence = _NOTE_HEADING.sub("", sentence.strip(), count=1).strip()
+                if sentence:
+                    entries.append(sentence)
+        para = []
+
+    for line in (text or "").splitlines():
+        if not line.strip():
+            flush_item()
+            flush_para()
+        elif _NOTE_ITEM.match(line) or _NOTE_HEADING.match(line):
+            flush_item()
+            flush_para()
+            item = [line]
+        elif item:
+            item.append(line)
+        else:
+            para.append(line)
+    flush_item()
+    flush_para()
+    return entries
+
+
+def _note_entry_ids(entry: str, id_prefix: str) -> tuple[list[str], list[int]]:
+    """条目里点名的块 ID（统一成带单元前缀的完整 ID）与正文段序号。
+
+    说明里有三种点名写法：完整块 ID（U15-P0002）、只写块编号（P0003）、写正文段序
+    （第2段，标题算第 1 段）。别的单元的块 ID 不认。
+    """
+    ids: list[str] = []
+    for match in _NOTE_FULL_ID.finditer(entry):
+        if id_prefix:
+            if match.group(1).startswith(id_prefix):
+                ids.append(match.group(1))
+        else:
+            # 旧批次轨没有单元前缀：只取块编号。
+            ids.append(match.group(1).split("-", 1)[1])
+    rest = _NOTE_FULL_ID.sub(" ", entry)
+    for match in _NOTE_BARE_ID.finditer(rest):
+        ids.append(id_prefix + match.group(1) if id_prefix else match.group(1))
+    segments = [int(value) for value in _NOTE_SEGMENT.findall(entry)]
+    return list(dict.fromkeys(ids)), segments
+
+
+def _note_entry_phrases(entry: str) -> list[str]:
+    """条目里被引号 / 反引号包住的词句；太短的碎片不拿来反查。"""
+    out: list[str] = []
+    for match in _NOTE_QUOTED.finditer(entry):
+        phrase = next((piece.strip() for piece in match.groups() if piece and piece.strip()), "")
+        if len(phrase) >= 4:
+            out.append(phrase)
+    return list(dict.fromkeys(out))
+
+
+def _step_text(raw: str, rp) -> tuple[str, list[list[int]]]:
+    """去掉 <u> 标记 → (纯文本, 变动区间)；台账事件与 step.json 的英文都带标记。"""
+    try:
+        plain, spans = rp.strip_u_tags(raw or "")
+    except Exception:  # noqa: BLE001
+        return re.sub(r"</?u>", "", raw or ""), []
+    return str(plain), [[int(a), int(b)] for a, b in spans]
+
+
+def _in_spans(text: str, spans: list[list[int]], needle: str) -> bool:
+    """词句是否落在变动区间内（大小写不敏感）。"""
+    want = needle.lower()
+    if not want:
+        return False
+    return any(want in text[start:end].lower() for start, end in spans)
+
+
+def _index_step_json(blocks: list[dict], step_json: dict) -> tuple[dict, dict, dict]:
+    """把各步 step.json 的块对到装配块上。
+
+    优先按块 ID 对应；整份都对不上且块数相同时才按序配对。同时取出各步的模型名与
+    章节说明原文（step2_review / step3_comments）。
+    """
+    step_blocks: dict[str, dict[str, dict]] = {}
+    step_models: dict[str, str] = {}
+    notes_raw: dict[str, str] = {}
+    for step in ("step1", "step2", "step3"):
+        data = step_json.get(step) or {}
+        raw_blocks = [item for item in data.get("blocks") or [] if isinstance(item, dict)]
+        rows = {str(item.get("id") or ""): item for item in raw_blocks}
+        positional = (bool(blocks) and len(raw_blocks) == len(blocks)
+                      and not any(str(block["id"]) in rows for block in blocks))
+        mapped: dict[str, dict] = {}
+        for position, block in enumerate(blocks):
+            item = rows.get(str(block["id"]))
+            if item is None and positional:
+                item = raw_blocks[position]
+            if item is not None:
+                mapped[str(block["id"])] = item
+        step_blocks[step] = mapped
+        model = data.get("model")
+        step_models[step] = str(model.get("name") or "") if isinstance(model, dict) else ""
+        notes = data.get("notes")
+        note_key = STEP_NOTE_KEYS.get(step)
+        note = str(notes.get(note_key) or "").strip() if note_key and isinstance(notes, dict) else ""
+        if note:
+            notes_raw[step] = note
+    return step_blocks, step_models, notes_raw
+
+
+def _resolve_step_texts(blocks: list[dict], *, rp, folded: dict, step_blocks: dict,
+                        cand_label: str) -> tuple[dict, dict]:
+    """定下每块每步的文本与来源。
+
+    台账事件流（jsonl）优先，其次同目录 *.md.step.json（step_json），最后才是证书上游
+    的 Step 3 正文（markdown）。候选池只认当前候选键：别的候选的历史文本绝不串进来。
+    Step 4 始终取当前磁盘清洗文本 block.en——它是草稿乐观锁的基线，不能让台账里的
+    历史版本顶替磁盘真源。返回 ((块 ID, 步骤) → (文本, 来源, 变动区间), 元信息)。
+    """
+    text_of: dict[tuple[str, str], tuple[str, str, list[list[int]]]] = {}
+    info_of: dict[tuple[str, str], dict] = {}
+    for block in blocks:
+        block_id = str(block["id"])
+        pool = folded.get(block_id, {}).get(cand_label) or {}
+        for step in STEP_KEYS:
+            event = pool.get(step) or {}
+            item = step_blocks.get(step, {}).get(block_id)
+            text, spans, source = "", [], "none"
+            if step == "step4":
+                text, source = str(block.get("en") or ""), "markdown"
+            elif event.get("to") != "rejected" and str(event.get("en") or "").strip():
+                text, spans = _step_text(str(event["en"]), rp)
+                source = "jsonl"
+            elif item is not None and str(item.get("en") or "").strip():
+                text, spans = _step_text(str(item["en"]), rp)
+                source = "step_json"
+            elif step == "step3" and str(block.get("en_step3") or "").strip():
+                text, source = str(block["en_step3"]), "markdown"
+            if not text.strip():
+                continue
+            issues = []
+            check = (item or {}).get("check")
+            for issue in (check.get("issues") or []) if isinstance(check, dict) else []:
+                if not isinstance(issue, dict) or str(issue.get("target") or block_id) != block_id:
+                    continue
+                issues.append({"id": str(issue.get("id") or ""),
+                               "level": str(issue.get("level") or "warn"),
+                               "detail": str(issue.get("detail") or "")})
+            text_of[(block_id, step)] = (text, source, spans)
+            info_of[(block_id, step)] = {
+                "output_version": str(event.get("output_version")
+                                      or (item or {}).get("output_version") or ""),
+                "model": str((item or {}).get("model_name") or ""),
+                "ts": str(event.get("ts") or ""),
+                "issues": issues,
+            }
+    return text_of, info_of
+
+
+def _assign_step_notes(blocks: list[dict], *, id_prefix: str, notes_raw: dict,
+                       text_of: dict) -> tuple[dict, dict]:
+    """把章节说明挂到块上：点名（块 ID / 段序）的进 notes，词句命中的进 related。
+
+    返回 ((块 ID, 步骤) → 条目列表, 同形的相关条目列表)，条目保持说明原文的先后顺序。
+    """
+    by_number: dict[int, list[str]] = {}
+    sub_of: dict[str, list[str]] = {}
+    known = {str(block["id"]) for block in blocks}
+    for block in blocks:
+        block_id = str(block["id"])
+        found = _BLOCK_NUMBER.search(block_id)
+        if found:
+            by_number.setdefault(int(found.group(1)), []).append(block_id)
+        base = block_id.split(".", 1)[0]
+        if base != block_id:
+            sub_of.setdefault(base, []).append(block_id)
+
+    def resolve(raw_id: str) -> list[str]:
+        if raw_id in known:
+            return [raw_id]
+        # r2 之后的拆段块带点号后缀：说明点名母块时挂到它的全部子块。
+        return sorted(sub_of.get(raw_id, []))
+
+    notes_of: dict[tuple[str, str], list[str]] = {}
+    related_of: dict[tuple[str, str], list[str]] = {}
+
+    def add(store: dict, block_id: str, step: str, entry: str) -> None:
+        bucket = store.setdefault((block_id, step), [])
+        if entry not in bucket:
+            bucket.append(entry)
+
+    for step in ("step2", "step3"):
+        previous_step = "step" + str(int(step[-1]) - 1)
+        for entry in _split_note_entries(notes_raw.get(step, "")):
+            if len(entry) > STEP_NOTE_CHARS:
+                entry = entry[:STEP_NOTE_CHARS - 1] + "…"
+            raw_ids, segments = _note_entry_ids(entry, id_prefix)
+            targets: list[str] = []
+            for raw_id in raw_ids:
+                targets.extend(resolve(raw_id))
+            for number in segments:
+                targets.extend(by_number.get(number, []))
+            if targets:
+                for block_id in dict.fromkeys(targets):
+                    add(notes_of, block_id, step, entry)
+                continue
+            # 词句反查：条目没点名，但引用的词句正是本步的改动处，或上一步被换掉的说法。
+            phrases = [phrase.lower() for phrase in _note_entry_phrases(entry)]
+            if not phrases:
+                continue
+            for block in blocks:
+                current = text_of.get((str(block["id"]), step))
+                previous = text_of.get((str(block["id"]), previous_step))
+                if not current or not previous:
+                    continue
+                lowered = current[0].lower()
+                hit = any(
+                    _in_spans(current[0], current[2], phrase)
+                    or (phrase in previous[0].lower() and phrase not in lowered)
+                    for phrase in phrases)
+                if hit:
+                    add(related_of, str(block["id"]), step, entry)
+    return notes_of, related_of
+
+
+def _collect_step_snapshots(blocks: list[dict], *, rp, event_rows: list[dict], step_json: dict,
+                            cand_label: str, id_prefix: str) -> tuple[dict, dict, dict]:
+    """装配 Step 1～4 快照。
+
+    返回 (块 ID → 步骤快照, 章节说明原文, 各步骤主要来源)。缺步的块不出现对应键，
+    响应体里只带前端展示要用的精简字段，不带上游庞大的 groups / e_spans。
+    """
+    folded = _fold_unit_stages(event_rows) if event_rows else {}
+    step_blocks, step_models, notes_raw = _index_step_json(blocks, step_json)
+    text_of, info_of = _resolve_step_texts(
+        blocks, rp=rp, folded=folded, step_blocks=step_blocks, cand_label=cand_label)
+    notes_of, related_of = _assign_step_notes(
+        blocks, id_prefix=id_prefix, notes_raw=notes_raw, text_of=text_of)
+    out: dict[str, dict[str, dict]] = {}
+    counts: dict[str, dict[str, int]] = {}
+    for (block_id, step), (text, source, _spans) in text_of.items():
+        info = info_of[(block_id, step)]
+        out.setdefault(block_id, {})[step] = {
+            "step": step, "en": text, "available": True, "source": source,
+            "output_version": info["output_version"],
+            "model": info["model"] or step_models.get(step, ""),
+            "ts": info["ts"],
+            "notes": notes_of.get((block_id, step), [])[:STEP_NOTE_LIMIT],
+            "issues": info["issues"],
+            "related": related_of.get((block_id, step), [])[:STEP_RELATED_LIMIT],
+        }
+        counter = counts.setdefault(step, {})
+        counter[source] = counter.get(source, 0) + 1
+    # 并列时取优先级更高的来源（台账 > step.json > 正文），与单块的取值顺序一致。
+    rank = {"jsonl": 0, "step_json": 1, "markdown": 2}
+    step_sources = {step: max(counter.items(),
+                              key=lambda pair: (pair[1], -rank.get(pair[0], 9)))[0]
+                    for step, counter in counts.items() if counter}
+    return out, notes_raw, step_sources
+
+
 def op_assemble(req: dict) -> dict:
     pipeline_root = Path(req["pipeline_root"])
     output_root = Path(req["output_root"])
@@ -1409,6 +1931,31 @@ def op_assemble(req: dict) -> dict:
     if md_opinions:
         all_opinions.extend(_mount_md_opinions(blocks, md_opinions))
 
+    # Step 1～4 只读快照：任何一步失败都只降级为「缺步」，不影响正文装配。
+    step_notes: dict[str, str] = {}
+    step_sources: dict[str, str] = {}
+    available_steps: list[str] = []
+    try:
+        unit_id, id_prefix = _unit_anchor(blocks)
+        event_rows: list[dict] = []
+        for events_path in _ledger_event_paths(book, output_root, ledger_on, book.slug):
+            event_rows.extend(_read_unit_events(events_path, unit_id))
+        step_json_files = _pick_step_json_files(Path(chap_dir), unit, cand_label, pa.file_digest,
+                                                step3_path if step3_value else None)
+        step_json = {f"step{n}": data for n in (1, 2, 3)
+                     if (data := _load_step_json(step_json_files.get(n)))}
+        step_pack, step_notes, step_sources = _collect_step_snapshots(
+            blocks, rp=rp, event_rows=event_rows, step_json=step_json,
+            cand_label=cand_label, id_prefix=id_prefix)
+        available_steps = [step for step in STEP_KEYS
+                           if any(step in pack for pack in step_pack.values())]
+        for block in blocks:
+            block["steps"] = step_pack.get(block["id"], {})
+    except Exception as exc:  # noqa: BLE001
+        warnings.append(f"步骤快照装配失败：{exc}")
+        for block in blocks:
+            block["steps"] = {}
+
     contract = []
     batch_source_sha = pa.digest(body_cns) if body_cns else ""
     if cert:
@@ -1485,6 +2032,9 @@ def op_assemble(req: dict) -> dict:
             "human_review": bool(cert.get("human_review")) if cert else False,
             "output_version": blocks[0]["output_version"] if blocks else "",
             "title": en_title,
+            "available_steps": available_steps,
+            "step_notes": step_notes,
+            "step_sources": step_sources,
         },
         "source": {"sha256": batch_source_sha, "paragraphs": len(body_cns),
                    "current_sha256": pa.digest(cn_paras) if cn_paras else ""},

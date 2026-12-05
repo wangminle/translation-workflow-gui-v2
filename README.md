@@ -8,7 +8,7 @@
 ## 已实现能力
 
 - **M0 底座**：FastAPI + SQLite WAL + Pydantic 领域模型；双轨（台账 / 旧批次）只读适配；
-  Engine Gateway 白名单子进程、环境变量净化、版本强绑定 V0.3.2、路径/容器/归档守卫、
+  Engine Gateway 白名单子进程、环境变量净化、版本强绑定 V0.3.3、路径/容器/归档守卫、
   全输入 SHA-256 缓存；脱敏双轨夹具与离线测试流水线；CodeMirror 6 探针与评测记录。
 - **M1 只读对照台**：批次自动扫描与登记、首页「我的审校计划」、续接上次位置、今日目标；
   五维批次体检与问题直跳；三栏工作区、虚拟滚动、单一滚动条、暖白护眼主题、中英双语界面；
@@ -31,6 +31,11 @@
   外部 Word 导入（中文指纹对行、拆段合并、跨段结构调整申请、逐条接受/改后接受/驳回）；
   审核表 20 列导出与台账 readback / 旧轨 A–J 回读；14 条不变量与验收矩阵；
   1,000 块长章压测、中文名 ZIP UTF-8；本机注意力 8 项埋点与试点体检卡、备份恢复演练。
+- **右侧英文栏 Step 1～4 可视化**（[设计方案与 WBS](design/plans/2026-12-05-右侧英文栏Step1-4可视化设计方案与WBS.md)）：
+  后端只读装配每一步的历史快照（批次台账 `events.jsonl` 优先、`*.md.step.json` 回退，按块 ID 与候选隔离，
+  缺步的旧批次照常工作）；前端五档步骤标签 + 无审阅 / 审阅修订双模式，词级 Diff 归并、四类下划线与纯删除锚点、
+  双击差异浮层（可一键切到审阅修订并定位该段）、行内红删绿增与段落调整说明摘要卡；切步骤 / 模式前自动落盘（失败即停、不丢字）；
+  `Alt+1～5` / `Alt+V` 快捷键（组字期间不触发）；抽屉「版本演进」升级为全步骤演进链。
 
 ## 快速开始
 
@@ -57,7 +62,8 @@ src/server/   FastAPI、领域模型、SQLite 仓储、Engine Gateway（唯一�
   gateway/    bridge_worker.py（流水线 venv 内的只读桥）、runner.py、adapters.py、cache.py
   services/   工作区装配、体检、编辑裁决、质检、预检、Step4 写入、作业链、导出
   routers/    /api/v1/* 与 SSE
-src/web/      React 19 + TypeScript + Vite 6 + Tailwind v4 + CodeMirror 6
+src/web/      React 19 + TypeScript + Vite 6 + Tailwind v4 + CodeMirror 6 + Radix Popover
+              lib/stepDiff.ts：词级 Diff、长段句对齐加速、下划线分类与意见挂载（纯函数）
 tests/        fixtures（合成脱敏双轨）、unit、contract、real（真实流水线，默认 skip）、验收矩阵
 docs/         M0 探针与适配记录、M3 等价验证、M4/M5 验收记录、用户手册
 scripts/      dev.sh、start_local.py、check.sh、e2e_regression.py、stress_long_chapter.py、
@@ -69,15 +75,17 @@ runtime/      数据库、备份、导出、缓存、日志（不随仓库版本
 
 ~~~bash
 python3 -m pytest                      # 离线套件（真实流水线默认跳过）
-cd src/web && npm test                 # 前端 Vitest（44 项）
+cd src/web && npm test                 # 前端 Vitest（171 项：含步骤 Diff、配色对比度、页面级落盘保护与定位）
 WORKBENCH_REAL_PIPELINE=1 python3 -m pytest tests/real -q -m real_pipeline
                                        # 真实流水线：金样本、双轨同构、逐字节等价、门禁
 ./scripts/check.sh                     # 本地 CI 等价物：pytest + Vitest + tsc
-./scripts/check.sh --e2e               # 追加浏览器端到端（一次性实例，需本机 Chrome）
+./scripts/check.sh --e2e               # 追加浏览器端到端（一次性实例，需本机 Chrome；含五档切换、
+                                       #   差异浮层与定位、切换前落盘 / 409 阻断、快捷键、1000 块长章切换、
+                                       #   双皮肤 × 双语 × 窄屏截图）
 python3 scripts/stress_long_chapter.py # 1,000 块长章首屏/滚动/内存压测
 ~~~
 
-真实测试需要本机存在 translation-workflow-20260623（V0.3.2）及对应批次；测试只在临时副本
+真实测试需要本机存在 translation-workflow-20260623（V0.3.3）及对应批次；测试只在临时副本
 与临时输出容器内执行，生产批次与生产台账前后 SHA-256 零变化。测试入口与统计见
 [docs/M0-引擎适配勘察记录.md](docs/M0-引擎适配勘察记录.md)、
 [docs/M3-落稿等价验证.md](docs/M3-落稿等价验证.md)。
@@ -96,11 +104,13 @@ python3 scripts/stress_long_chapter.py # 1,000 块长章首屏/滚动/内存压�
 
 ## 已知范围
 
-- `0.2.1` 是当前应用版本（在 `0.2.0` 的后端修复之上加入清衡/靛墨双皮肤、顶栏语言双段开关、太阳/月亮主题图标与页面版本号显示）；M4/M5 代码已落地，但正式版仍待真实批次批准闭环、跨浏览器与真人试用签收。见 [M4/M5 验收记录](docs/M4-M5-验收记录.md)。M6 局域网多人协作不属于本版。
+- `0.2.2` 是当前应用版本（在 `0.2.1` 的双皮肤、语言/主题开关之上，把顶栏版本信息重构为「版本铭牌」：GUI 版本与引擎版本并列展示并区分引擎激活/只读状态；工作区底部真相条改为全局状态栏插槽，跨页保持一致）；M4/M5 代码已落地，但正式版仍待真实批次批准闭环、跨浏览器与真人试用签收。见 [M4/M5 验收记录](docs/M4-M5-验收记录.md)。M6 局域网多人协作不属于本版。
 - M3.5 补强批 `3.8`–`3.13` 已完成：生产写入闸门、延迟基线、待核验对齐预检、度量埋点、
   check/不变量收敛、审计只追加与镜像。延迟实测见
   [docs/延迟基线记录.md](docs/延迟基线记录.md)（6 项全部在预算内，暂不引入常驻 worker）。
 - 浏览器 E2E 目前跑本机 Chrome；Edge / Safari 的桌面核心路径仍按人工验收（见
   [tests/acceptance-matrix.md](tests/acceptance-matrix.md) 第四节）。
 - PDF 查看使用浏览器原生 Range 渲染，未引入 PDF.js 依赖；功能等价于按页取流。
-- 前端主包约 1.06MB（gzip 351KB），后续可按路由拆包。
+- 前端主包约 1.20MB（gzip 391KB，含步骤可视化的词级 Diff 与差异浮层），后续可按路由拆包。
+- 右侧英文栏能看到的步骤取决于批次：带台账的批次有 Step 1～4，只有 Step 3 / 4 的旧批次会把 Step 1 / 2 标签置灰，
+  Step 4 永远等于磁盘上的当前稿。步骤可视化新增了前端依赖 `@radix-ui/react-popover`，已部署的实例需要重新构建才会生效。

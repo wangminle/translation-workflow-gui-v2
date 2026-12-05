@@ -11,7 +11,8 @@ from .. import __version__
 from ..util import atomic_write_text
 
 # 缓存载荷结构一旦变化就要递增：旧版本写出的 JSON 不会以新结构被重新解读。
-CACHE_FORMAT = 1
+# 2：块内新增 steps（Step 1～4 快照）与单元级 available_steps / step_notes / step_sources。
+CACHE_FORMAT = 2
 # 进程运行期间顺带清理过期文件的节流间隔（秒）。
 PURGE_INTERVAL = 3600.0
 

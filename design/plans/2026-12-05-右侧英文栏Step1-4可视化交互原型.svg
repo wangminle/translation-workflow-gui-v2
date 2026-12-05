@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120">
+  <defs>
+    <style>
+      .sans { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
+      .serif { font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", Georgia, serif; }
+      .mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+
+    <!-- 背景轻阴影 -->
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#17252b" flood-opacity="0.07"/>
+    </filter>
+    <filter id="popoverShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#17252b" flood-opacity="0.18"/>
+    </filter>
+
+    <!-- 顶部徽标 45 度细斜织纹 -->
+    <pattern id="diagHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#3647a6" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+
+    <!-- 箭头 -->
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#3647a6"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7c7a6e"/>
+    </marker>
+
+    <!-- 标题条渐变 -->
+    <linearGradient id="headerBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f6f2e6"/>
+      <stop offset="55%" stop-color="#f1ede1"/>
+      <stop offset="100%" stop-color="#eaedf5"/>
+    </linearGradient>
+
+    <!-- 波浪红线 pattern -->
+    <pattern id="wavyRed" width="8" height="4" patternUnits="userSpaceOnUse">
+      <path d="M 0 3 Q 2 0.5 4 3 T 8 3" fill="none" stroke="#b42318" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+
+  <!-- 整页清衡画布背景 -->
+  <rect width="1600" height="1120" fill="#edebe3"/>
+
+  <!-- ==================== 顶部总览标题区 ==================== -->
+  <rect x="0" y="0" width="1600" height="76" fill="url(#headerBg)"/>
+  <rect x="0" y="0" width="1600" height="76" fill="url(#diagHatch)"/>
+  <line x1="0" y1="76" x2="1600" y2="76" stroke="#ded8c9" stroke-width="1"/>
+
+  <!-- 标题左侧靛蓝书签竖条 -->
+  <rect x="32" y="18" width="5" height="40" rx="2.5" fill="#3647a6"/>
+  <text x="48" y="38" class="sans" font-size="19" font-weight="700" fill="#22323a">右侧英文预览栏 · Step 1～4 与审阅成品可视化交互原型</text>
+  <text x="48" y="59" class="sans" font-size="12" fill="#4e5560">点击步骤标签联动刷新下方译文 · 双模式切换（无审阅多色下划线双击弹窗 / 审阅删除线并排 Diff）· 数据直连 JSONL 标准化台账</text>
+
+  <!-- 右上角说明铭牌 -->
+  <g transform="translate(1284, 21)">
+    <rect x="0" y="0" width="284" height="34" rx="8" fill="#faf6ea" stroke="#b8bfd2" stroke-width="1"/>
+    <rect x="0" y="0" width="284" height="34" rx="8" fill="url(#diagHatch)"/>
+    <polygon points="16,17 20,13 24,17 20,21" fill="#3647a6"/>
+    <text x="32" y="21" class="sans" font-size="11.5" font-weight="600" fill="#3a4668">需求理解示意</text>
+    <line x1="112" y1="8" x2="112" y2="26" stroke="#b8bfd2" stroke-width="1"/>
+    <rect x="122" y="6" width="74" height="22" rx="5" fill="#fcf9f1" stroke="#0a7074" stroke-opacity="0.35"/>
+    <text x="159" y="21" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#0a6367">清衡浅色</text>
+    <rect x="202" y="6" width="74" height="22" rx="5" fill="#fcf9f1" stroke="#3647a6" stroke-opacity="0.35"/>
+    <text x="239" y="21" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#3647a6">JSONL 驱动</text>
+  </g>
+
+  <!-- ==================== 左半屏：模式 A 无审阅呈现 ==================== -->
+  <g transform="translate(32, 94)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="754" height="726" rx="12" fill="#faf6ea" stroke="#d5cfc0" stroke-width="1.2"/>
+
+    <!-- 场景标识条 -->
+    <path d="M 0 12 Q 0 0 12 0 L 742 0 Q 754 0 754 12 L 754 44 L 0 44 Z" fill="#f3efe4"/>
+    <line x1="0" y1="44" x2="754" y2="44" stroke="#ded8c9" stroke-width="1"/>
+    <rect x="14" y="11" width="60" height="22" rx="11" fill="#3647a6"/>
+    <text x="44" y="26" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#ffffff">模式 A</text>
+    <text x="84" y="27" class="sans" font-size="14" font-weight="700" fill="#22323a">无审阅呈现（干净终稿 + 隐性多色下划线）</text>
+    <text x="738" y="26" text-anchor="end" class="sans" font-size="11" fill="#5a5f5c">无删除线 · 双击下划线才弹出差异与意见</text>
+
+    <!-- 工作区列头：左中文源文 / 右英文步骤切换条 -->
+    <rect x="0" y="44" width="236" height="44" fill="#f4efe1"/>
+    <rect x="236" y="44" width="518" height="44" fill="#f7f3e7"/>
+    <line x1="236" y1="44" x2="236" y2="726" stroke="#ded8c9" stroke-width="1"/>
+    <line x1="0" y1="88" x2="754" y2="88" stroke="#ded8c9" stroke-width="1"/>
+
+    <text x="16" y="70" class="sans" font-size="12" font-weight="600" fill="#4e5560">中文源文（固定对照）</text>
+
+    <!-- 5 档步骤切换标签（右侧英文预览栏顶部） -->
+    <g transform="translate(248, 52)">
+      <rect x="0" y="0" width="352" height="28" rx="7" fill="#edebe3" stroke="#cfc8b8" stroke-width="1"/>
+      <!-- Step 1 -->
+      <text x="33" y="18" text-anchor="middle" class="sans" font-size="11" fill="#5a5f5c">Step 1</text>
+      <!-- Step 2 -->
+      <text x="95" y="18" text-anchor="middle" class="sans" font-size="11" fill="#5a5f5c">Step 2</text>
+      <!-- Step 3（当前激活） -->
+      <rect x="128" y="3" width="66" height="22" rx="5" fill="#3647a6"/>
+      <text x="161" y="18" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#ffffff">Step 3</text>
+      <!-- Step 4 -->
+      <text x="228" y="18" text-anchor="middle" class="sans" font-size="11" fill="#5a5f5c">Step 4</text>
+      <!-- 分隔线 -->
+      <line x1="262" y1="6" x2="262" y2="22" stroke="#cfc8b8" stroke-width="1"/>
+      <!-- 审阅成品 -->
+      <text x="307" y="18" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#23704f">审阅成品</text>
+    </g>
+
+    <!-- 模式切换双段按钮（无审阅 激活） -->
+    <g transform="translate(612, 52)">
+      <rect x="0" y="0" width="130" height="28" rx="7" fill="#faf6ea" stroke="#7c7a6e" stroke-width="1"/>
+      <rect x="3" y="3" width="60" height="22" rx="5" fill="#e6e7ef" stroke="#3647a6" stroke-width="0.8"/>
+      <text x="33" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#3647a6">无审阅</text>
+      <text x="96" y="18" text-anchor="middle" class="sans" font-size="10.5" fill="#5a5f5c">审阅修订</text>
+    </g>
+
+    <!-- 轻提示条 -->
+    <rect x="237" y="89" width="516" height="24" fill="#f3efe4"/>
+    <line x1="237" y1="113" x2="753" y2="113" stroke="#e7e2d5" stroke-width="1"/>
+    <circle cx="251" cy="101" r="3.5" fill="#3647a6"/>
+    <text x="261" y="105" class="sans" font-size="10.5" fill="#4e5560">当前视图：Step 3 易读性（历史快照只读） · 对比上一步 Step 2 · 仅以下划线标注 3 处变动</text>
+
+    <!-- ========== 段落 1：U09-P0002（含双击弹窗） ========== -->
+    <rect x="0" y="89" width="235" height="445" fill="#f4efe1"/>
+    <rect x="0" y="89" width="3" height="445" fill="#4f46e5"/>
+    <line x1="0" y1="534" x2="754" y2="534" stroke="#ded8c9" stroke-width="1"/>
+
+    <!-- 左列中文 -->
+    <text x="16" y="110" class="mono" font-size="10" fill="#5a5f5c">U09-P0002 · p.28</text>
+    <text x="16" y="138" class="serif" font-size="13.5" fill="#22323a">为什么会这样呢？为什么周围</text>
+    <text x="16" y="162" class="serif" font-size="13.5" fill="#22323a">的人越来越冷漠，做任何事情</text>
+    <text x="16" y="186" class="serif" font-size="13.5" fill="#22323a">都没有底线了呢？因为没有人</text>
+    <text x="16" y="210" class="serif" font-size="13.5" fill="#22323a">告诉我们因果，没有人告诉我</text>
+    <text x="16" y="234" class="serif" font-size="13.5" fill="#22323a">们什么是真正的轮回。</text>
+
+    <!-- 句组徽标 -->
+    <rect x="16" y="252" width="104" height="18" rx="4" fill="#faf6ea" stroke="#ded8c9"/>
+    <text x="68" y="264" text-anchor="middle" class="mono" font-size="9.5" fill="#4e5560">S1–2 ↔ E1–3 · 1:1.5</text>
+
+    <!-- 右列英文（无审阅：只有干净正文 + 不同颜色下划线） -->
+    <text x="252" y="136" class="sans" font-size="10" fill="#5a5f5c">Step 3 终稿正文（无删除线，清爽通读）</text>
+    <rect x="652" y="123" width="86" height="18" rx="9" fill="#ecebe5" stroke="#d4d2c8"/>
+    <text x="695" y="135" text-anchor="middle" class="sans" font-size="9.5" fill="#5b605f">只读历史视图</text>
+
+    <!-- 第 1 行英文：含被双击选中的“growing colder and colder” -->
+    <rect id="bg-a1" x="531.4" y="151" width="170.2" height="20" rx="3" fill="#d6ddf8"/>
+    <text x="252" y="166" class="serif" font-size="13.2" fill="#22323a">Why is it like this? Why are those around them <tspan id="sp-a1" font-weight="600">growing colder and colder</tspan>,</text>
+    <line id="ul-a1" x1="534.4" y1="170" x2="698.6" y2="170" stroke="#3647a6" stroke-width="2"/>
+
+    <!-- 双击指示徽签 + 光标 -->
+    <g id="dbl-badge" transform="translate(656.6, 173)">
+      <path d="M 4 0 L 4 14 L 8 11 L 11 17 L 13.5 15.8 L 10.5 10 L 15 10 Z" fill="#22323a" stroke="#ffffff" stroke-width="1"/>
+      <rect x="18" y="1" width="66" height="17" rx="8.5" fill="#3647a6"/>
+      <text x="51" y="12.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#ffffff">双击选中</text>
+    </g>
+
+    <!-- 第 2 行英文：含琥珀点下划线 -->
+    <text x="252" y="198" class="serif" font-size="13.2" fill="#22323a">and why do <tspan id="sp-a2">they no longer have any bottom line</tspan> in anything they do?</text>
+    <line id="ul-a2" x1="323.5" y1="202" x2="535.5" y2="202" stroke="#8d5409" stroke-width="1.8" stroke-dasharray="3,2"/>
+
+    <!-- 第 3-4 行英文：含青黛虚下划线（术语替换） -->
+    <text x="252" y="226" class="serif" font-size="13.2" fill="#22323a">Because no one ever told us about cause and effect, and no one ever</text>
+    <text x="252" y="254" class="serif" font-size="13.2" fill="#22323a">told us what <tspan id="sp-a3">the cycle of rebirth</tspan> truly means.</text>
+    <line id="ul-a3" x1="329" y1="258" x2="439.4" y2="258" stroke="#0a7074" stroke-width="2" stroke-dasharray="5,2"/>
+
+    <!-- ========== 双击后弹出的差异与修改意见浮层（Popover） ========== -->
+    <g transform="translate(264, 274)" filter="url(#popoverShadow)">
+      <!-- 指向选中文字的小三角 -->
+      <polygon points="318,0 326,-9 334,0" fill="#ffffff" stroke="#b9bed6" stroke-width="1"/>
+      <rect x="0" y="0" width="466" height="238" rx="10" fill="#ffffff" stroke="#b9bed6" stroke-width="1.2"/>
+      <!-- 遮住小三角底边 -->
+      <line x1="319" y1="0" x2="333" y2="0" stroke="#ffffff" stroke-width="2"/>
+
+      <!-- 浮层头部 -->
+      <path d="M 0 10 Q 0 0 10 0 L 456 0 Q 466 0 466 10 L 466 36 L 0 36 Z" fill="#f3f5fb"/>
+      <line x1="0" y1="36" x2="466" y2="36" stroke="#e2e6f2" stroke-width="1"/>
+      <rect x="12" y="10" width="4" height="16" rx="2" fill="#3647a6"/>
+      <text x="24" y="23" class="sans" font-size="12" font-weight="700" fill="#22323a">Step 2 → Step 3 差异与修改意见</text>
+      <rect x="234" y="9" width="60" height="18" rx="9" fill="#e6e7ef" stroke="#b9bed6"/>
+      <text x="264" y="21.5" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#3647a6">润色改写</text>
+      <text x="452" y="22" text-anchor="end" class="mono" font-size="10" fill="#5a5f5c">U09-P0002 · E2  ✕</text>
+
+      <!-- 差异对照卡片 -->
+      <text x="14" y="56" class="sans" font-size="10.5" font-weight="600" fill="#4e5560">与上一步（Step 2）文本差异</text>
+      <rect x="14" y="64" width="438" height="58" rx="6" fill="#faf8f2" stroke="#e4dfd2"/>
+      <!-- 上一步 -->
+      <rect x="22" y="72" width="44" height="18" rx="4" fill="#fbecea" stroke="#ecc4c1"/>
+      <text x="44" y="84.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#b42318">Step 2</text>
+      <text x="74" y="85" class="serif" font-size="12.5" fill="#b42318" text-decoration="line-through">the people around them grow colder</text>
+      <!-- 本步 -->
+      <rect x="22" y="96" width="44" height="18" rx="4" fill="#e7f1e8" stroke="#bad8c3"/>
+      <text x="44" y="108.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#23704f">Step 3</text>
+      <text x="74" y="109" class="serif" font-size="12.5" font-weight="600" fill="#23704f">those around them are growing colder and colder</text>
+
+      <!-- 修改意见区域 -->
+      <text x="14" y="142" class="sans" font-size="10.5" font-weight="600" fill="#4e5560">本轮修改意见 / 说明（来源：step3_comments）</text>
+      <rect x="14" y="150" width="438" height="54" rx="6" fill="#f4f7fb" stroke="#d4dfee"/>
+      <text x="24" y="170" class="sans" font-size="11.5" fill="#22323a">• 改用进行时 growing colder and colder，增强冷漠加剧的现场感；</text>
+      <text x="24" y="191" class="sans" font-size="11.5" fill="#22323a">• 拆开“Because no one ever told us...”因果链，降低长句压迫感。</text>
+
+      <!-- 底部操作引导 -->
+      <text x="14" y="224" class="sans" font-size="10" fill="#5a5f5c">提示：鼠标移过仅轻微高亮不弹窗，双击选中才展开</text>
+      <text x="452" y="224" text-anchor="end" class="sans" font-size="10" font-weight="600" fill="#3647a6">切换到「审阅修订」查看全段 →</text>
+    </g>
+
+    <!-- ========== 段落 2：U09-P0003（展示整列自动同步切换） ========== -->
+    <rect x="0" y="535" width="235" height="190" fill="#f4efe1"/>
+    <text x="16" y="556" class="mono" font-size="10" fill="#5a5f5c">U09-P0003 · p.28</text>
+    <text x="16" y="582" class="serif" font-size="13" fill="#22323a">如果不了解真正的佛法，人的</text>
+    <text x="16" y="605" class="serif" font-size="13" fill="#22323a">品格就会滑坡，亲情也会变得</text>
+    <text x="16" y="628" class="serif" font-size="13" fill="#22323a">疏离冷淡……</text>
+
+    <text x="252" y="556" class="sans" font-size="10" fill="#5a5f5c">下方段落同步跟随 Step 3 刷新（无删除线）</text>
+    <text x="252" y="584" class="serif" font-size="13.2" fill="#22323a">Without understanding <tspan id="sp-a4">the true teachings of the Buddha</tspan>, <tspan id="sp-a5">the character of the</tspan></text>
+    <line id="ul-a4" x1="393.7" y1="588" x2="585.8" y2="588" stroke="#0a7074" stroke-width="1.8" stroke-dasharray="5,2"/>
+    <line id="ul-a5" x1="593.1" y1="588" x2="707.2" y2="588" stroke="#3647a6" stroke-width="1.8"/>
+    <text x="252" y="610" class="serif" font-size="13.2" fill="#22323a"><tspan id="sp-a6">people</tspan> declines, and <tspan id="sp-a7">family love</tspan> grows distant and cold...</text>
+    <line id="ul-a6" x1="252" y1="614" x2="290.8" y2="614" stroke="#3647a6" stroke-width="1.8"/>
+    <line id="ul-a7" x1="374.5" y1="614" x2="438.6" y2="614" stroke="#3647a6" stroke-width="1.8"/>
+
+    <!-- 底部注释胶囊 -->
+    <rect x="252" y="656" width="484" height="48" rx="7" fill="#f3efe4" stroke="#ded8c9"/>
+    <text x="266" y="676" class="sans" font-size="11" font-weight="600" fill="#22323a">视觉特点：零删除线干扰，保留沉浸通读体验</text>
+    <text x="266" y="694" class="sans" font-size="10.5" fill="#4e5560">不同颜色下划线暗示改写性质；仅在你需要深究某一处时，双击即可展开上一步原文与理由。</text>
+  </g>
+
+  <!-- ==================== 右半屏：模式 B 审阅呈现 ==================== -->
+  <g transform="translate(814, 94)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="754" height="726" rx="12" fill="#faf6ea" stroke="#d5cfc0" stroke-width="1.2"/>
+
+    <!-- 场景标识条 -->
+    <path d="M 0 12 Q 0 0 12 0 L 742 0 Q 754 0 754 12 L 754 44 L 0 44 Z" fill="#f3efe4"/>
+    <line x1="0" y1="44" x2="754" y2="44" stroke="#ded8c9" stroke-width="1"/>
+    <rect x="14" y="11" width="60" height="22" rx="11" fill="#8d5409"/>
+    <text x="44" y="26" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#ffffff">模式 B</text>
+    <text x="84" y="27" class="sans" font-size="14" font-weight="700" fill="#22323a">审阅呈现（行内删除线 + 修改后内容并排显示）</text>
+    <text x="738" y="26" text-anchor="end" class="sans" font-size="11" fill="#5a5f5c">类似 Word 修订视图 · 一眼看清删改对照</text>
+
+    <!-- 工作区列头 -->
+    <rect x="0" y="44" width="236" height="44" fill="#f4efe1"/>
+    <rect x="236" y="44" width="518" height="44" fill="#f7f3e7"/>
+    <line x1="236" y1="44" x2="236" y2="726" stroke="#ded8c9" stroke-width="1"/>
+    <line x1="0" y1="88" x2="754" y2="88" stroke="#ded8c9" stroke-width="1"/>
+
+    <text x="16" y="70" class="sans" font-size="12" font-weight="600" fill="#4e5560">中文源文（固定对照）</text>
+
+    <!-- 5 档步骤切换标签 -->
+    <g transform="translate(248, 52)">
+      <rect x="0" y="0" width="352" height="28" rx="7" fill="#edebe3" stroke="#cfc8b8" stroke-width="1"/>
+      <text x="33" y="18" text-anchor="middle" class="sans" font-size="11" fill="#5a5f5c">Step 1</text>
+      <text x="95" y="18" text-anchor="middle" class="sans" font-size="11" fill="#5a5f5c">Step 2</text>
+      <rect x="128" y="3" width="66" height="22" rx="5" fill="#3647a6"/>
+      <text x="161" y="18" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#ffffff">Step 3</text>
+      <text x="228" y="18" text-anchor="middle" class="sans" font-size="11" fill="#5a5f5c">Step 4</text>
+      <line x1="262" y1="6" x2="262" y2="22" stroke="#cfc8b8" stroke-width="1"/>
+      <text x="307" y="18" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#23704f">审阅成品</text>
+    </g>
+
+    <!-- 模式切换双段按钮（审阅修订 激活） -->
+    <g transform="translate(612, 52)">
+      <rect x="0" y="0" width="130" height="28" rx="7" fill="#faf6ea" stroke="#7c7a6e" stroke-width="1"/>
+      <text x="33" y="18" text-anchor="middle" class="sans" font-size="10.5" fill="#5a5f5c">无审阅</text>
+      <rect x="65" y="3" width="62" height="22" rx="5" fill="#fbf1d9" stroke="#8d5409" stroke-width="0.9"/>
+      <text x="96" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#8d5409">审阅修订</text>
+    </g>
+
+    <!-- 对比上下文提示条 -->
+    <rect x="237" y="89" width="516" height="24" fill="#fbf4e2"/>
+    <line x1="237" y1="113" x2="753" y2="113" stroke="#e4cfa2" stroke-width="1"/>
+    <circle cx="251" cy="101" r="3.5" fill="#8d5409"/>
+    <text x="261" y="105" class="sans" font-size="10.5" fill="#8d5409">修订比对：Step 2（复核） → Step 3（易读性） · 删除线为上一步旧文，绿底为本步新文</text>
+
+    <!-- ========== 段落 1：U09-P0002 行内 Diff 视图 ========== -->
+    <rect x="0" y="89" width="235" height="390" fill="#f4efe1"/>
+    <rect x="0" y="89" width="3" height="390" fill="#8d5409"/>
+    <line x1="0" y1="479" x2="754" y2="479" stroke="#ded8c9" stroke-width="1"/>
+
+    <!-- 左列中文 -->
+    <text x="16" y="110" class="mono" font-size="10" fill="#5a5f5c">U09-P0002 · p.28</text>
+    <text x="16" y="138" class="serif" font-size="13.5" fill="#22323a">为什么会这样呢？为什么周围</text>
+    <text x="16" y="162" class="serif" font-size="13.5" fill="#22323a">的人越来越冷漠，做任何事情</text>
+    <text x="16" y="186" class="serif" font-size="13.5" fill="#22323a">都没有底线了呢？因为没有人</text>
+    <text x="16" y="210" class="serif" font-size="13.5" fill="#22323a">告诉我们因果，没有人告诉我</text>
+    <text x="16" y="234" class="serif" font-size="13.5" fill="#22323a">们什么是真正的轮回。</text>
+
+    <!-- 右列行内删除线 + 绿底新增并排显示 -->
+    <text x="252" y="136" class="sans" font-size="10" fill="#5a5f5c">同段直接并排呈现上一步删除与本步新增（逐词 Diff）</text>
+    <rect x="652" y="123" width="86" height="18" rx="9" fill="#fbf1d9" stroke="#e4cfa2"/>
+    <text x="695" y="135" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#8d5409">3 处修订可见</text>
+
+    <!-- Line 1 -->
+    <rect id="bg-b1" x="394.1" y="153" width="239.1" height="20" rx="3" fill="#fbecea"/>
+    <text x="252" y="168" class="serif" font-size="13.2" fill="#22323a">Why is it like this? Why  <tspan id="sp-b1" fill="#b42318" text-decoration="line-through">do the people around them grow colder</tspan></text>
+
+    <!-- Line 2 -->
+    <rect id="bg-b2" x="252.5" y="180" width="318.1" height="20" rx="3" fill="#e7f1e8"/>
+    <text x="256" y="195" class="serif" font-size="13.2" fill="#22323a"><tspan id="sp-b2" font-weight="600" fill="#23704f">are those around them growing colder and colder</tspan>, and why</text>
+
+    <!-- Line 3 -->
+    <rect id="bg-b3" x="252.5" y="207" width="282.5" height="20" rx="3" fill="#fbecea"/>
+    <text x="256" y="222" class="serif" font-size="13.2" fill="#22323a"><tspan id="sp-b3" fill="#b42318" text-decoration="line-through">is there no bottom line left in anything they do</tspan></text>
+
+    <!-- Line 4 -->
+    <rect id="bg-b4" x="252.5" y="234" width="254.8" height="20" rx="3" fill="#e7f1e8"/>
+    <text x="256" y="249" class="serif" font-size="13.2" fill="#22323a"><tspan id="sp-b4" font-weight="600" fill="#23704f">do they no longer have any bottom line</tspan>  in anything they do?</text>
+
+    <!-- Line 5 -->
+    <text x="252" y="278" class="serif" font-size="13.2" fill="#22323a">Because no one ever told us about cause and effect, and no one ever</text>
+
+    <!-- Line 6 -->
+    <rect id="bg-b5" x="325.5" y="290" width="54.5" height="20" rx="3" fill="#fbecea"/>
+    <rect id="bg-b6" x="376.7" y="290" width="126.4" height="20" rx="3" fill="#e2efed" stroke="#add7d3" stroke-width="0.8"/>
+    <text x="252" y="305" class="serif" font-size="13.2" fill="#22323a">told us what  <tspan id="sp-b5" fill="#b42318" text-decoration="line-through">samsara</tspan>   <tspan id="sp-b6" font-weight="600" fill="#0a7074">the cycle of rebirth</tspan>  truly means.</text>
+
+    <!-- 段落内附带的本轮修改说明卡（审阅态自动展开摘要） -->
+    <rect x="252" y="330" width="484" height="128" rx="8" fill="#f7f4ea" stroke="#ded8c9"/>
+    <rect x="252" y="330" width="4" height="128" rx="2" fill="#0a7074"/>
+    <text x="268" y="350" class="sans" font-size="11" font-weight="700" fill="#22323a">本段 Step 3 调整说明（自动关联 step3_comments）</text>
+    <rect x="652" y="337" width="74" height="18" rx="9" fill="#e2efed" stroke="#add7d3"/>
+    <text x="689" y="349.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#0a7074">易读性润色</text>
+    <text x="268" y="372" class="sans" font-size="11" fill="#4e5560">1. 将 “grow colder” 改为 “growing colder and colder”，语气更鲜活自然；</text>
+    <text x="268" y="392" class="sans" font-size="11" fill="#4e5560">2. “no bottom line left” 简化为 “no longer have any bottom line”，更口语；</text>
+    <text x="268" y="412" class="sans" font-size="11" fill="#4e5560">3. 术语 “samsara” 替换为 “the cycle of rebirth”，降低无宗教背景读者门槛。</text>
+    <text x="268" y="438" class="sans" font-size="10" fill="#5a5f5c">注：切至 Step 4 时，此处直接展示该段结构化红线/一般意见（可一键采纳或驳回）</text>
+
+    <!-- ========== 下方小场景：切换到「审阅成品」时的状态示意 ========== -->
+    <rect x="0" y="480" width="235" height="245" fill="#f4efe1"/>
+    <text x="16" y="504" class="sans" font-size="11" font-weight="700" fill="#23704f">切至「审阅成品」示意</text>
+    <text x="16" y="526" class="sans" font-size="10.5" fill="#4e5560">当点击最右侧的</text>
+    <text x="16" y="544" class="sans" font-size="10.5" font-weight="600" fill="#23704f">「审阅成品」标签：</text>
+    <text x="16" y="568" class="sans" font-size="10.5" fill="#4e5560">• 对比基准切为 Step 4 →</text>
+    <text x="16" y="586" class="sans" font-size="10.5" fill="#4e5560">  人工修订稿；</text>
+    <text x="16" y="608" class="sans" font-size="10.5" fill="#4e5560">• 无审阅模式可直接点击</text>
+    <text x="16" y="626" class="sans" font-size="10.5" fill="#4e5560">  进入 CodeMirror 编辑；</text>
+    <text x="16" y="648" class="sans" font-size="10.5" fill="#4e5560">• 审阅模式可随时回看人</text>
+    <text x="16" y="666" class="sans" font-size="10.5" fill="#4e5560">  工改了 AI 哪些字句。</text>
+
+    <!-- 右侧「审阅成品」迷你条 -->
+    <g transform="translate(252, 496)">
+      <rect x="0" y="0" width="484" height="32" rx="7" fill="#e7f1e8" stroke="#bad8c3"/>
+      <text x="12" y="20" class="sans" font-size="11" font-weight="700" fill="#23704f">审阅成品（人工修订态）</text>
+      <text x="158" y="20" class="sans" font-size="10.5" fill="#23704f">对比基准：Step 4 → 当前草稿</text>
+      <rect x="404" y="6" width="70" height="20" rx="10" fill="#23704f"/>
+      <text x="439" y="19.5" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#ffffff">唯一可写</text>
+    </g>
+
+    <rect x="252" y="540" width="484" height="104" rx="8" fill="#ffffff" stroke="#bad8c3" stroke-width="1.2"/>
+    <text x="266" y="562" class="sans" font-size="10" fill="#5a5f5c">U09-P0002 · 审阅修订视图（人工将 “the cycle of rebirth” 统一回全书术语 “samsara”）</text>
+    <rect id="bg-b7" x="447.5" y="575" width="117.4" height="20" rx="3" fill="#fbecea"/>
+    <rect id="bg-b8" x="561.6" y="575" width="58.2" height="20" rx="3" fill="#e7f1e8"/>
+    <text x="266" y="590" class="serif" font-size="13.2" fill="#22323a">...and no one ever told us what  <tspan id="sp-b7" fill="#b42318" text-decoration="line-through">the cycle of rebirth</tspan>   <tspan id="sp-b8" font-weight="600" fill="#23704f">samsara</tspan>  truly means.</text>
+    <text x="266" y="622" class="sans" font-size="10.5" fill="#23704f">✓ 点击「无审阅」即可回到纯净可编辑框，直接修改并自动落库草稿</text>
+
+    <rect x="252" y="656" width="484" height="48" rx="7" fill="#f3efe4" stroke="#ded8c9"/>
+    <text x="266" y="676" class="sans" font-size="11" font-weight="600" fill="#22323a">视觉特点：四步演变像翻阅透明胶片一样清晰可控</text>
+    <text x="266" y="694" class="sans" font-size="10.5" fill="#4e5560">依次点按 Step 1 → Step 2 → Step 3 → Step 4 → 审阅成品，每轮删改瞬间呈现。</text>
+  </g>
+
+  <!-- ==================== 底部区：左 5 步演进链 & 数据源 + 右视觉编码图例 ==================== -->
+  <!-- 左卡：5 步演进对比链与 JSONL 数据映射 -->
+  <g transform="translate(32, 842)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="946" height="248" rx="12" fill="#faf6ea" stroke="#d5cfc0" stroke-width="1.2"/>
+    <text x="20" y="30" class="sans" font-size="14" font-weight="700" fill="#22323a">五档标签逐级对比链路与 JSONL 标准化数据映射</text>
+    <text x="926" y="30" text-anchor="end" class="sans" font-size="11" fill="#5a5f5c">按块 ID（如 U09-P0002）精准绑定，旧批次缺步自动置灰</text>
+    <line x1="20" y1="42" x2="926" y2="42" stroke="#e7e2d5" stroke-width="1"/>
+
+    <!-- 5 个步骤节点 -->
+    <!-- Node 1: Step 1 -->
+    <g transform="translate(20, 62)">
+      <rect x="0" y="0" width="154" height="106" rx="8" fill="#f4efe1" stroke="#cfc8b8"/>
+      <rect x="0" y="0" width="154" height="24" rx="8" fill="#ecebe5"/>
+      <text x="77" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#4e5560">Step 1 · 初译</text>
+      <text x="12" y="44" class="sans" font-size="10.5" font-weight="600" fill="#22323a">起点基准（无上一步）</text>
+      <text x="12" y="64" class="sans" font-size="10" fill="#5a5f5c">• 两种模式均呈初译原文</text>
+      <text x="12" y="81" class="sans" font-size="10" fill="#5a5f5c">• 来源：events.jsonl</text>
+      <text x="12" y="96" class="mono" font-size="9.5" fill="#0a7074">stage="step1"</text>
+    </g>
+    <line x1="176" y1="115" x2="202" y2="115" stroke="#7c7a6e" stroke-width="1.5" marker-end="url(#arrowMuted)"/>
+
+    <!-- Node 2: Step 2 -->
+    <g transform="translate(206, 62)">
+      <rect x="0" y="0" width="154" height="106" rx="8" fill="#faf6ea" stroke="#b9bed6"/>
+      <rect x="0" y="0" width="154" height="24" rx="8" fill="#e6e7ef"/>
+      <text x="77" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#3647a6">Step 2 · 复核</text>
+      <text x="12" y="44" class="sans" font-size="10.5" font-weight="600" fill="#22323a">对比基准：Step 1</text>
+      <text x="12" y="64" class="sans" font-size="10" fill="#5a5f5c">• 展示忠实/结构/术语修正</text>
+      <text x="12" y="81" class="sans" font-size="10" fill="#5a5f5c">• 意见：step2_review</text>
+      <text x="12" y="96" class="mono" font-size="9.5" fill="#0a7074">stage="step2"</text>
+    </g>
+    <line x1="362" y1="115" x2="388" y2="115" stroke="#3647a6" stroke-width="1.6" marker-end="url(#arrowIndigo)"/>
+
+    <!-- Node 3: Step 3（高亮示意） -->
+    <g transform="translate(392, 62)">
+      <rect x="0" y="0" width="154" height="106" rx="8" fill="#f3f5fc" stroke="#3647a6" stroke-width="1.6"/>
+      <rect x="0" y="0" width="154" height="24" rx="8" fill="#3647a6"/>
+      <text x="77" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">Step 3 · 易读性</text>
+      <text x="12" y="44" class="sans" font-size="10.5" font-weight="600" fill="#3647a6">对比基准：Step 2</text>
+      <text x="12" y="64" class="sans" font-size="10" fill="#4e5560">• 展示流畅度/读者门槛润色</text>
+      <text x="12" y="81" class="sans" font-size="10" fill="#4e5560">• 意见：step3_comments</text>
+      <text x="12" y="96" class="mono" font-size="9.5" fill="#0a7074">stage="step3"</text>
+    </g>
+    <line x1="548" y1="115" x2="574" y2="115" stroke="#3647a6" stroke-width="1.6" marker-end="url(#arrowIndigo)"/>
+
+    <!-- Node 4: Step 4 -->
+    <g transform="translate(578, 62)">
+      <rect x="0" y="0" width="154" height="106" rx="8" fill="#faf6ea" stroke="#e4cfa2"/>
+      <rect x="0" y="0" width="154" height="24" rx="8" fill="#fbf1d9"/>
+      <text x="77" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#8d5409">Step 4 · AI 初审</text>
+      <text x="12" y="44" class="sans" font-size="10.5" font-weight="600" fill="#22323a">对比基准：Step 3</text>
+      <text x="12" y="64" class="sans" font-size="10" fill="#5a5f5c">• 展示补丁与红线/一般意见</text>
+      <text x="12" y="81" class="sans" font-size="10" fill="#5a5f5c">• 意见：step4-review.json</text>
+      <text x="12" y="96" class="mono" font-size="9.5" fill="#0a7074">stage="step4"</text>
+    </g>
+    <line x1="734" y1="115" x2="760" y2="115" stroke="#23704f" stroke-width="1.6" marker-end="url(#arrowIndigo)"/>
+
+    <!-- Node 5: 审阅成品 -->
+    <g transform="translate(764, 62)">
+      <rect x="0" y="0" width="162" height="106" rx="8" fill="#f1f8f3" stroke="#bad8c3" stroke-width="1.4"/>
+      <rect x="0" y="0" width="162" height="24" rx="8" fill="#23704f"/>
+      <text x="81" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">审阅成品（可编辑）</text>
+      <text x="12" y="44" class="sans" font-size="10.5" font-weight="600" fill="#23704f">对比基准：Step 4</text>
+      <text x="12" y="64" class="sans" font-size="10" fill="#4e5560">• 人工草稿 / 人工核定终稿</text>
+      <text x="12" y="81" class="sans" font-size="10" fill="#4e5560">• 唯一允许直接编辑正文</text>
+      <text x="12" y="96" class="mono" font-size="9.5" fill="#23704f">draft / human_review</text>
+    </g>
+
+    <!-- 底部数据架构条 -->
+    <rect x="20" y="186" width="906" height="44" rx="8" fill="#102e33"/>
+    <circle cx="38" cy="208" r="4" fill="#4ade80"/>
+    <text x="50" y="204" class="sans" font-size="11" font-weight="600" fill="#d9e8ea">后端零硬解析装配：优先直读 .ledger/&lt;slug&gt;.events.jsonl（含 step1~4 译文与句界 e_spans）</text>
+    <text x="50" y="220" class="sans" font-size="10" fill="#a9c6ca">修改意见由 step2/3 的 *.md.step.json（notes）与 step4-review-*.json 补齐；词级 Diff 在前端实时计算，切换零延迟。</text>
+  </g>
+
+  <!-- 右卡：视觉编码与交互规则图例 -->
+  <g transform="translate(998, 842)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="570" height="248" rx="12" fill="#faf6ea" stroke="#d5cfc0" stroke-width="1.2"/>
+    <text x="20" y="30" class="sans" font-size="14" font-weight="700" fill="#22323a">视觉编码图例与交互约定</text>
+    <line x1="20" y1="42" x2="550" y2="42" stroke="#e7e2d5" stroke-width="1"/>
+
+    <!-- 分组 1：无审阅下划线编码 -->
+    <text x="20" y="66" class="sans" font-size="11.5" font-weight="700" fill="#3647a6">模式 A · 无审阅呈现（仅用下划线做轻量标记）</text>
+
+    <!-- 2x2 下划线示例 -->
+    <g transform="translate(20, 80)">
+      <text x="0" y="14" class="serif" font-size="12.5" fill="#22323a">润色改写文字</text>
+      <line x1="0" y1="18" x2="76" y2="18" stroke="#3647a6" stroke-width="2"/>
+      <text x="86" y="14" class="sans" font-size="11" fill="#4e5560">靛蓝实线：本步润色 / 替换</text>
+
+      <text x="274" y="14" class="serif" font-size="12.5" fill="#22323a">术语替换词</text>
+      <line x1="274" y1="18" x2="338" y2="18" stroke="#0a7074" stroke-width="2" stroke-dasharray="5,2"/>
+      <text x="348" y="14" class="sans" font-size="11" fill="#4e5560">青黛虚线：术语 / 专名调整</text>
+
+      <text x="0" y="46" class="serif" font-size="12.5" fill="#22323a">句式与一般意见</text>
+      <line x1="0" y1="50" x2="88" y2="50" stroke="#8d5409" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <text x="96" y="46" class="sans" font-size="11" fill="#4e5560">琥珀点线：句式调整 / 人工改稿</text>
+
+      <text x="274" y="46" class="serif" font-size="12.5" fill="#b42318">红线阻断片段</text>
+      <rect x="274" y="48" width="76" height="4" fill="url(#wavyRed)"/>
+      <text x="358" y="46" class="sans" font-size="11" fill="#4e5560">红色波浪：Step 4 红线待决</text>
+    </g>
+
+    <line x1="20" y1="146" x2="550" y2="146" stroke="#e7e2d5" stroke-width="1"/>
+
+    <!-- 分组 2：审阅修订编码 -->
+    <text x="20" y="168" class="sans" font-size="11.5" font-weight="700" fill="#8d5409">模式 B · 审阅呈现（行内删除线 + 修改后新文并排）</text>
+    <g transform="translate(20, 180)">
+      <rect x="0" y="0" width="116" height="22" rx="4" fill="#fbecea"/>
+      <text x="58" y="15" text-anchor="middle" class="serif" font-size="12" fill="#b42318" text-decoration="line-through">上一步旧文本</text>
+      <text x="126" y="15" class="sans" font-size="11" fill="#4e5560">被替换/删除</text>
+
+      <rect x="218" y="0" width="116" height="22" rx="4" fill="#e7f1e8"/>
+      <text x="276" y="15" text-anchor="middle" class="serif" font-size="12" font-weight="600" fill="#23704f">本轮修改后文本</text>
+      <text x="344" y="15" class="sans" font-size="11" fill="#4e5560">新增/改写</text>
+
+      <rect x="416" y="0" width="114" height="22" rx="4" fill="#e2efed" stroke="#add7d3"/>
+      <text x="473" y="15" text-anchor="middle" class="serif" font-size="12" font-weight="600" fill="#0a7074">术语新译词</text>
+    </g>
+
+    <!-- 底部交互提示 -->
+    <rect x="20" y="212" width="530" height="24" rx="6" fill="#f3efe4"/>
+    <text x="30" y="228" class="sans" font-size="10.5" fill="#4e5560">交互边界：Step 1～4 保持只读历史预览；「无审阅」悬停微亮、双击弹窗；切至「审阅成品」可编辑正文。</text>
+  </g>
+</svg>

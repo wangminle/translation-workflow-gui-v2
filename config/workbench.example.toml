@@ -9,7 +9,7 @@ pipeline_root = "/absolute/path/to/translation-workflow-20260623"
 output_roots = ["7-成果输出", "6-测试和对比"]
 
 # 绑定的流水线版本；doctor 不匹配时全局降为只读
-pipeline_version = "V0.3.2"
+pipeline_version = "V0.3.3"
 
 # 是否允许落稿等写操作；真实批次首次使用建议先 false 演练
 allow_write = true

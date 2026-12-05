@@ -14,8 +14,8 @@ from ..db.database import Database
 from ..domain.errors import NotFound
 from .. import __version__
 from ..domain.models import (
-    Block, CheckupReport, Confirmation, Decision, Draft, GlossaryHit, Opinion,
-    ReadingPosition, SearchHit, SearchResponse, SentenceGroup, UnitStats, UnitSummary,
+    Block, BlockStepSnapshot, CheckupReport, Confirmation, Decision, Draft, GlossaryHit,
+    Opinion, ReadingPosition, SearchHit, SearchResponse, SentenceGroup, UnitStats, UnitSummary,
     UnitWorkspace, WorkspaceDetail, WorkspaceInfo, ContractCheck,
 )
 from ..domain.opinions import opinion_evidence_version, opinion_fingerprint
@@ -261,10 +261,14 @@ class WorkspaceService:
             paths.append(Path(str(book["source"])))
         if self.settings.pipeline_root:
             paths.append(self.settings.pipeline_root / "4-中间处理-md-files" / "佛教术语表.md")
-        if ref.batch_kind == "test":
-            ledger = ref.batch_path / ".ledger"
-            if ledger.exists():
-                paths.extend(ledger.glob("*.jsonl"))
+        # 步骤快照按批次隔离读台账：任何批次只要自带 .ledger 就读它，不再限于测试批次。
+        ledger = ref.batch_path / ".ledger"
+        if ledger.exists():
+            paths.extend(ledger.glob("*.jsonl"))
+        # Step 1～3 的译文与章节说明取自章节目录下的 *.md.step.json，同样计入指纹。
+        for step in (1, 2, 3):
+            paths.extend(path for path in ref.step4_path.parent.glob(f"*-第{step}步-*.md.step.json")
+                         if path.is_file())
         alignment_dir = ref.batch_path / "json" / "sentence-alignment"
         if alignment_dir.exists():
             paths.extend(path for path in alignment_dir.glob("*.json") if path.is_file())
@@ -352,6 +356,8 @@ class WorkspaceService:
                 fingerprint=raw.get("fingerprint") or "",
                 output_version=raw.get("output_version") or "",
                 opinions=[Opinion(**op) for op in raw.get("opinions") or []],
+                steps={key: BlockStepSnapshot(**snap)
+                       for key, snap in (raw.get("steps") or {}).items()},
             )
             block._alignment_evidence = sha256_text(json.dumps([
                 block.cn_sentences, block.align_status,
@@ -484,6 +490,9 @@ class WorkspaceService:
             contract=contract,
             warnings=warnings,
             generated_at=now_iso(),
+            available_steps=list(unit.get("available_steps") or []),
+            step_notes=dict(unit.get("step_notes") or {}),
+            step_sources=dict(unit.get("step_sources") or {}),
         )
 
     # ---------------- 检索 ----------------

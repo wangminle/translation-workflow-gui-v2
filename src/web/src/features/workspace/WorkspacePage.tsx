@@ -7,13 +7,16 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, ApiError } from "../../api/client";
-import type { Block, ConflictPayload, QCResponse } from "../../api/types";
+import type { Block, ConflictPayload, GlossaryHit, QCResponse } from "../../api/types";
 import { Badge, Button, Chip, EmptyState, Spinner, Tip, useToast } from "../../components/ui";
+import { StatusBarSlot } from "../../components/StatusBar";
 import { useT } from "../../i18n";
 import { useT4 } from "../../i18n_m4";
 import { clearBuffer, loadBuffer, saveBuffer } from "../../lib/idb";
-import { isEditorTarget, shouldSuspendShortcut } from "../../lib/keyboard";
+import { isEditorTarget, shouldSuspendShortcut, stepShortcut } from "../../lib/keyboard";
+
 import { logMetric } from "../../lib/metrics";
+import { unitHasStep, type PreviewStep, type ReviewViewMode } from "../../lib/stepDiff";
 import { isStale, openGuards, openRedlines } from "../../lib/text";
 import { decodeRoutePart, unitPath } from "../../lib/route";
 import { PendingResultsBar } from "../ai/PendingResultsBar";
@@ -27,6 +30,44 @@ import { ExportModal } from "./ExportModal";
 import { Inspector } from "./Inspector";
 import { ProductionGateBadge } from "./ProductionGateBadge";
 import { RangeConfirmModal } from "./RangeConfirmModal";
+import { StepHeaderBar } from "./StepHeaderBar";
+
+const NO_GLOSSARY: GlossaryHit[] = [];
+
+/**
+ * 把一行整段挪进视口还要补的滚动量（加到 scrollTop 上）。行顶在视口上方、或行比视口还高时对齐段首；
+ * 只是下沿超出就补超出的那一截；已经整段可见就不动。
+ */
+export function revealShift(top: number, height: number, viewport: number): number {
+  if (top < 0 || height > viewport) return top;
+  return top + height > viewport ? top + height - viewport : 0;
+}
+
+/**
+ * 定位跟踪：切换后行高还会再变（摘要卡展开、这一段的质检结果晚到），切完的一小段时间里盯着这一行，
+ * 只要它没整段露在视口里就补滚到位。用户自己一动手（滚轮、触摸、按键、点按）或超时立即停手。
+ */
+function trackReveal(stage: HTMLElement, blockId: string, deadline: number): () => void {
+  const inputs = ["wheel", "pointerdown", "touchstart", "keydown"];
+  let frame = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    for (const name of inputs) window.removeEventListener(name, stop, true);
+  };
+  const tick = () => {
+    if (performance.now() > deadline) return stop();
+    const row = stage.querySelector<HTMLElement>('[data-block-id="' + blockId + '"]');
+    if (row && stage.isConnected) {
+      const rect = row.getBoundingClientRect();
+      const shift = revealShift(rect.top - stage.getBoundingClientRect().top, rect.height, stage.clientHeight);
+      if (Math.abs(shift) > 0.5) stage.scrollTop += shift;
+    }
+    frame = requestAnimationFrame(tick);
+  };
+  for (const name of inputs) window.addEventListener(name, stop, true);
+  frame = requestAnimationFrame(tick);
+  return stop;
+}
 
 export function WorkspacePage() {
   const t = useT();
@@ -45,6 +86,7 @@ export function WorkspacePage() {
     inspectorTab, setInspectorTab, positions, setPosition, lastUnits, setLastUnit,
     dailyTarget,
   } = useUi();
+  const { previewStep, setPreviewStep, reviewViewMode, setReviewViewMode } = useUi();
 
   const detailQ = useQuery({
     queryKey: ["detail", wid, dailyTarget],
@@ -78,6 +120,20 @@ export function WorkspacePage() {
 
   const blocks = unit?.blocks ?? [];
   const readonly = Boolean(unit?.readonly);
+  // 所选步骤在本单元没有产物（旧批次缺步）时回到审阅成品；控制条上对应的标签是置灰的。
+  const step: PreviewStep = unit && !unitHasStep(unit, previewStep) ? "final" : previewStep;
+
+  // 每次打开工作区都回到「审阅成品」：所选步骤只在同一个工作区内保持，离开页面或换工作区即复位。
+  useEffect(() => {
+    setPreviewStep("final");
+    return () => setPreviewStep("final");
+  }, [wid, setPreviewStep]);
+
+  // 途中的切换已经呈现在页面上：这一次切换算完成。
+  useEffect(() => {
+    const inFlight = viewInFlightRef.current;
+    if (inFlight && inFlight.step === step && inFlight.mode === reviewViewMode) viewInFlightRef.current = null;
+  }, [step, reviewViewMode]);
   const draftMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const draft of draftsQ.data ?? []) map.set(draft.block_id, draft.text);
@@ -96,7 +152,8 @@ export function WorkspacePage() {
   const [bufferBanner, setBufferBanner] = useState<string | null>(null);
   const [qc, setQc] = useState<QCResponse | undefined>(undefined);
   const [saveState, setSaveState] = useState<SaveState>("idle");
-  const [showStep3, setShowStep3] = useState(false);
+  // 审阅修订摘要卡：激活段默认展开、其余折叠；这里只记用户手动翻转过的段。
+  const [cardsToggled, setCardsToggled] = useState<Set<string>>(new Set());
 
   const [draftText, setDraftText] = useState("");
   const [baseline, setBaseline] = useState("");
@@ -112,6 +169,14 @@ export function WorkspacePage() {
   const chainRef = useRef<Map<string, Promise<boolean>>>(new Map());
   const conflictBlocksRef = useRef<Set<string>>(new Set());
   const metricSpaceRef = useRef<string>("");
+  // 切步骤 / 模式时记下贴着视口上沿的那一块，行高重测后把它放回原处；
+  // 从浮层或「查看差异」进来要定位的那一段自己当锚点，放回原处后再整段挪进视口。
+  const viewAnchorRef = useRef<{ id: string; offset: number; size: number; at: number; reveal?: boolean } | null>(null);
+  const revealStopRef = useRef<(() => void) | null>(null);
+  // 切换途中的请求：等草稿落盘的那一会儿里用户可能又按了快捷键，以最新的一次为准。
+  const viewInFlightRef = useRef<{ step: PreviewStep; mode: ReviewViewMode } | null>(null);
+  const viewRequestIdRef = useRef(0);
+  useEffect(() => () => { revealStopRef.current?.(); }, []);
 
   // 注意力指标：正文区占视口面积（WBS 4.2）。每个「单元 + 专注态」只在首次稳定布局后记一次。
   useEffect(() => {
@@ -345,6 +410,32 @@ export function WorkspacePage() {
     }
   }, [initialFromQuery, activeId, activeIndex, visibleBlocks.length, virtualizer]);
 
+  useEffect(() => {
+    const anchor = viewAnchorRef.current;
+    if (!anchor) return;
+    const stage = scrollRef.current;
+    const row = stage?.querySelector<HTMLElement>('[data-block-id="' + anchor.id + '"]');
+    // 刚提交时行高还没重测，此刻量到的位置不作数：等虚拟列表报出新总高度（或等够时间）再按实测位置放回去。
+    const resized = virtualizer.getTotalSize() !== anchor.size || performance.now() - anchor.at > 120;
+    // 要定位的那一行已经不在渲染范围里时没有行高可等：直接按量好的尺寸滚过去。
+    if (stage && (resized || (!row && anchor.reveal))) {
+      const top = stage.getBoundingClientRect().top;
+      if (row) {
+        // 放回原处；要定位的那一段随后由 trackReveal 整段挪进视口。
+        const delta = row.getBoundingClientRect().top - top - anchor.offset;
+        if (Math.abs(delta) > 0.5) stage.scrollTop += delta;
+      } else if (anchor.reveal) {
+        // 行高重测后要定位的那一行正好被虚拟列表裁掉了（它原先贴着视口下沿）：直接滚到它。
+        // 末尾对齐让整段落出来；行比视口还高时末尾对齐的偏移不小于对齐段首的偏移，这时改为露出段首。
+        const index = visibleBlocks.findIndex((block) => block.id === anchor.id);
+        const end = virtualizer.getOffsetForIndex(index, "end")?.[0] ?? 0;
+        const start = virtualizer.getOffsetForIndex(index, "start")?.[0] ?? 0;
+        if (index >= 0) virtualizer.scrollToIndex(index, { align: end < start ? "end" : "start" });
+      }
+    }
+    if (resized || !row) viewAnchorRef.current = null;
+  });
+
   const refresh = useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ["unit", wid, unitId] });
     queryClient.invalidateQueries({ queryKey: ["drafts", wid, unitId] });
@@ -398,14 +489,105 @@ export function WorkspacePage() {
   }, [wid, unitId, readonly, toast, t, refresh, visibleBlocks, switchBlock, flushBlock]);
 
   // 注意力指标：切模式/筛选/专注时，正文视口不应发生非预期位移（WBS 4.2「0 次」）。
-  const trackLayoutShift = useCallback((action: string, work: () => void) => {
+  // 给了锚点块时以它相对视口的位置为准：虚拟列表为了抵消行高变化会主动改 scrollTop，那不算位移。
+  const trackLayoutShift = useCallback((action: string, work: () => void, anchorId?: string | null) => {
     const before = scrollRef.current?.scrollTop ?? 0;
+    const selector = anchorId ? '[data-block-id="' + anchorId + '"]' : "";
+    const rowBefore = anchorId
+      ? scrollRef.current?.querySelector<HTMLElement>(selector)?.getBoundingClientRect().top
+      : undefined;
     work();
     window.setTimeout(() => {
-      const after = scrollRef.current?.scrollTop ?? 0;
-      logMetric("scroll.unexpected", Math.abs(after - before) > 2 ? 1 : 0, { action });
+      const rowAfter = anchorId
+        ? scrollRef.current?.querySelector<HTMLElement>(selector)?.getBoundingClientRect().top
+        : undefined;
+      const moved = rowBefore !== undefined && rowAfter !== undefined
+        ? Math.abs(rowAfter - rowBefore) > 2
+        : Math.abs((scrollRef.current?.scrollTop ?? 0) - before) > 2;
+      logMetric("scroll.unexpected", moved ? 1 : 0, { action });
     }, 80);
   }, []);
+
+  const toggleCard = useCallback((blockId: string) => {
+    setCardsToggled((current) => {
+      const next = new Set(current);
+      if (next.has(blockId)) next.delete(blockId);
+      else next.add(blockId);
+      return next;
+    });
+  }, []);
+
+  // 换步骤 / 换呈现模式。离开可编辑态之前先把脏草稿落库；失败（冲突、断网）就停在原地，
+  // 沿用原有的冲突弹窗与错误提示，绝不静默丢字。focusId 是要从浮层 / 「查看差异」定位过去的那一段。
+  const changeView = useCallback(async (nextStep: PreviewStep, nextMode: ReviewViewMode, focusId?: string) => {
+    if (nextStep !== "final" && unit && !unitHasStep(unit, nextStep)) return;
+    // 等落盘的那一会儿里又来了新的请求：以最新的一次为准，更早的请求回来后不再生效。
+    const inFlight = viewInFlightRef.current;
+    const sameAsInFlight = !!inFlight && nextStep === inFlight.step && nextMode === inFlight.mode;
+    const sameAsShown = nextStep === step && nextMode === reviewViewMode;
+    if (sameAsInFlight && !focusId) return;        // 最新一次要的就是途中正在切去的视图：让它照常落地。
+    const request = viewRequestIdRef.current + 1;
+    viewRequestIdRef.current = request;
+    if (sameAsShown && !focusId) {                 // 最新一次要的就是当前显示的视图：作废途中的切换。
+      viewInFlightRef.current = null;
+      return;
+    }
+    const current = activeBlockRef.current;
+    // 离开可编辑态 = 换到任何历史步骤，或离开无审阅模式。
+    const leavingEditable = step === "final" && reviewViewMode === "clean" && !readonly
+      && (nextStep !== "final" || nextMode !== "clean");
+    viewInFlightRef.current = { step: nextStep, mode: nextMode };
+    if (leavingEditable && current && !(await flushBlock(current))) {
+      if (viewRequestIdRef.current === request) viewInFlightRef.current = null;
+      return;
+    }
+    if (viewRequestIdRef.current !== request) return;
+    // 记下视口上沿的那一块，等行高重测后放回原处；用户已经动手滚动就作废。
+    const stage = scrollRef.current;
+    let focusRow: HTMLElement | null = null;
+    if (stage) {
+      const top = stage.getBoundingClientRect().top;
+      focusRow = focusId ? stage.querySelector<HTMLElement>('[data-block-id="' + focusId + '"]') : null;
+      const rows = focusRow ? [focusRow] : stage.querySelectorAll<HTMLElement>("[data-block-id]");
+      for (const row of rows) {
+        if (!focusRow && row.getBoundingClientRect().bottom <= top + 2) continue;
+        viewAnchorRef.current = {
+          id: row.dataset.blockId ?? "", offset: row.getBoundingClientRect().top - top,
+          size: virtualizer.getTotalSize(), at: performance.now(), reveal: Boolean(focusRow),
+        };
+        break;
+      }
+      window.setTimeout(() => { viewAnchorRef.current = null; }, 600);
+    }
+    // 定位的那一段：切完以后盯一小段时间，行高晚到的变化也把它补滚回视口。
+    revealStopRef.current?.();
+    revealStopRef.current = focusRow && focusRow.dataset.blockId
+      ? trackReveal(stage as HTMLElement, focusRow.dataset.blockId, performance.now() + 1000)
+      : null;
+    // 定位的不是激活段时把它的摘要卡展开：刚在浮层里看的就是这一段的说明。
+    const focusBlock = focusRow?.dataset.blockId;
+    setCardsToggled(focusBlock && focusBlock !== current?.id ? new Set([focusBlock]) : new Set());
+    const apply = () => {
+      if (nextStep !== previewStep) setPreviewStep(nextStep);
+      if (nextMode !== reviewViewMode) setReviewViewMode(nextMode);
+    };
+    // 定位本身就会滚动视口，那是预期中的位移，不计入「非预期位移」指标。
+    if (focusRow) apply();
+    else trackLayoutShift("step." + nextStep + "." + nextMode, apply, current?.id ?? null);
+  }, [step, reviewViewMode, previewStep, unit, readonly, flushBlock, trackLayoutShift,
+      setPreviewStep, setReviewViewMode]);
+
+  // 每块的术语命中预先按块分好：引用稳定，页面因别的原因重渲染时不至于让每一行重算一遍分色。
+  const glossaryByBlock = useMemo(() => {
+    const byBlock = new Map<string, GlossaryHit[]>();
+    for (const hit of unit?.glossary ?? []) {
+      for (const id of hit.block_ids) {
+        const list = byBlock.get(id);
+        if (list) list.push(hit); else byBlock.set(id, [hit]);
+      }
+    }
+    return byBlock;
+  }, [unit?.glossary]);
 
   const rangeCandidates = useMemo(() => {
     const allActiveIndex = blocks.findIndex((block) => block.id === activeId);
@@ -425,6 +607,18 @@ export function WorkspacePage() {
     const handler = (event: KeyboardEvent) => {
       if (event.isComposing || (event as KeyboardEvent & { keyCode?: number }).keyCode === 229) return;
       if (document.querySelector(".modal-panel") && event.key !== "Escape") return;
+      // Alt+1～5 选步骤、Alt+V 切换呈现。先于通用保护判断：正文编辑器里也要能用，
+      // 组字期间与其它输入框里由 stepShortcut 自己把关。
+      const stepCommand = stepShortcut(event);
+      if (stepCommand) {
+        event.preventDefault();
+        // 连按两次 Alt+V 要来回切：上一次还在途中时按「正在切去的模式」算，否则两次都算成同一个目标。
+        const shownMode = viewInFlightRef.current?.mode ?? reviewViewMode;
+        void changeView(
+          stepCommand.kind === "step" ? stepCommand.step : step,
+          stepCommand.kind === "mode" ? (shownMode === "clean" ? "review" : "clean") : reviewViewMode);
+        return;
+      }
       if (shouldSuspendShortcut(event)) {
         // 只有编辑器内的 Cmd/Ctrl+Enter 才确认段落；批注框、搜索框等交给各自默认行为
         if (isEditorTarget(event.target)
@@ -491,7 +685,7 @@ export function WorkspacePage() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [activeBlock, activeId, confirmBlock, drawerOpen, focus, move, setDrawer,
-      setInspectorTab, toggleFocus, setSentenceId, trackLayoutShift]);
+      setInspectorTab, toggleFocus, setSentenceId, trackLayoutShift, changeView, step, reviewViewMode]);
 
   useEffect(() => {
     const handler = (event: BeforeUnloadEvent) => {
@@ -683,11 +877,11 @@ export function WorkspacePage() {
             ))}
           </div>
 
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center gap-1" data-testid="workspace-toolbar-actions">
             <Tip label={t("workspace.search")}>
-              <div className="relative">
+              <div className="relative min-w-0 max-w-full">
                 <Search size={12} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-                <input className="input w-[190px] pl-6" value={searchText}
+                <input className="input w-[190px] max-w-full pl-6" value={searchText}
                   placeholder={t("workspace.search")}
                   onChange={(event) => setSearchText(event.target.value)} />
               </div>
@@ -721,7 +915,7 @@ export function WorkspacePage() {
               {activeBlock?.parked ? <PlayCircle size={12} /> : <PauseCircle size={12} />}
               {activeBlock?.parked ? t("workspace.unpark") : t("workspace.park")}
             </Button>
-            <span className="inline-flex items-center gap-0.5" data-testid="mark-entry">
+            <span className="inline-flex flex-wrap items-center gap-0.5" data-testid="mark-entry">
               <span className="text-[10px] text-[var(--text-muted)]">{t4("ai.mark")}</span>
               {([["missing", "ai.markMissing"], ["mistranslation", "ai.markMistranslation"],
                   ["term", "ai.markTerm"]] as const).map(([value, label]) => (
@@ -741,10 +935,6 @@ export function WorkspacePage() {
                 </Button>
               ))}
             </span>
-            <Button size="sm" variant={showStep3 ? "primary" : "ghost"}
-              onClick={() => setShowStep3((value) => !value)}>
-              {showStep3 ? t("workspace.step3") : t("workspace.step4")}
-            </Button>
             <Button size="sm" variant="ghost" disabled={!unit}
               onClick={() => void openWizard()}>
               <Gavel size={12} /> {t("workspace.commit")}
@@ -817,6 +1007,15 @@ export function WorkspacePage() {
           </div>
         ) : null}
 
+        <StepHeaderBar
+          step={step}
+          mode={reviewViewMode}
+          unit={unit}
+          writable={!readonly}
+          onSelectStep={(next) => void changeView(next, reviewViewMode)}
+          onSwitchMode={(next) => void changeView(step, next)}
+        />
+
         <div className="scroll-area scroll-thin" ref={scrollRef}>
           {unitQ.isLoading ? <div className="p-8"><Spinner label={t("common.loading")} /></div> : null}
           {unitQ.error ? (
@@ -826,12 +1025,12 @@ export function WorkspacePage() {
           <div style={{ height: virtualizer.getTotalSize(), position: "relative", width: "100%" }}>
             {virtualizer.getVirtualItems().map((virtualItem) => {
               const block = visibleBlocks[virtualItem.index];
-              const glossary = (unit?.glossary ?? []).filter((hit) => hit.block_ids.includes(block.id));
+              const glossary = glossaryByBlock.get(block.id) ?? NO_GLOSSARY;
               const text = block.id === activeId
                 ? draftText
                 : (draftMap.get(block.id) ?? block.en);
               return (
-                <div key={block.id} data-index={virtualItem.index}
+                <div key={block.id} data-index={virtualItem.index} data-block-id={block.id}
                   ref={virtualizer.measureElement}
                   style={{
                     position: "absolute", top: 0, left: 0, width: "100%",
@@ -849,7 +1048,13 @@ export function WorkspacePage() {
                     saveState={saveState}
                     qc={block.id === activeId ? qc : undefined}
                     glossary={glossary}
-                    showStep3={showStep3}
+                    previewStep={step}
+                    reviewViewMode={reviewViewMode}
+                    stepNotes={unit?.step_notes}
+                    cardOpen={cardsToggled.has(block.id) ? block.id !== activeId : block.id === activeId}
+                    onToggleCard={() => toggleCard(block.id)}
+                    onSwitchReview={() => void changeView(step, "review", block.id)}
+                    onSwitchClean={() => void changeView("final", "clean")}
                     onActivate={() => switchBlock(block.id)}
                     onToggleExpand={() => setExpandedIds((current) => {
                       const next = new Set(current);
@@ -869,7 +1074,8 @@ export function WorkspacePage() {
           </div>
         </div>
 
-        <div className="truthbar">
+        <StatusBarSlot>
+          <span className="truth-sep">|</span>
           <span>{t("truth.track")}: {unit?.track ?? "—"}</span>
           <span className="truth-sep">|</span>
           <span>{t("truth.structure")}: r{unit?.structure_revision ?? 0}</span>
@@ -896,7 +1102,7 @@ export function WorkspacePage() {
             <button className="btn btn-ghost btn-sm" onClick={() => move(-1)} aria-label="上一段"><ArrowUp size={11} /></button>
             <button className="btn btn-ghost btn-sm" onClick={() => move(1)} aria-label="下一段"><ArrowDown size={11} /></button>
           </span>
-        </div>
+        </StatusBarSlot>
       </section>
 
       <DrawerLike
@@ -907,7 +1113,9 @@ export function WorkspacePage() {
       >
         {activeBlock && unit ? (
           <Inspector wid={wid} unitId={unitId} unit={unit} block={activeBlock}
-            comments={commentsQ.data ?? []} onChanged={refresh} />
+            comments={commentsQ.data ?? []} onChanged={refresh}
+            step={step} draftText={draftText}
+            onSelectStep={(next: PreviewStep) => void changeView(next, reviewViewMode)} />
         ) : <EmptyState text={t("workspace.emptyFilter")} />}
       </DrawerLike>
 

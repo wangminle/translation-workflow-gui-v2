@@ -1,14 +1,17 @@
-import { ChevronDown, ChevronRight, MessageSquare, ShieldAlert } from "lucide-react";
+import { ChevronDown, ChevronRight, GitCompare, MessageSquare, ShieldAlert } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { Block, GlossaryHit, QCResponse } from "../../api/types";
 import { Badge, Tip } from "../../components/ui";
-import { RichText } from "../../components/RichText";
 import { SegmentEditor } from "../../components/SegmentEditor";
 import { logMetric } from "../../lib/metrics";
+import { stepView, type PreviewStep, type ReviewViewMode } from "../../lib/stepDiff";
 import { openGuards, openRedlines, type Marked } from "../../lib/text";
 import { useT } from "../../i18n";
+import { StepRichPreview } from "./StepRichPreview";
 
 export type SaveState = "idle" | "dirty" | "saving" | "saved" | "error";
+
+const NO_OVERLAYS: Marked[] = [];
 
 export interface BlockRowProps {
   block: Block;
@@ -22,7 +25,16 @@ export interface BlockRowProps {
   saveState: SaveState;
   qc?: QCResponse;
   glossary: GlossaryHit[];
-  showStep3: boolean;
+  /** 右侧英文栏正在展示的步骤与呈现模式（见 StepHeaderBar）。 */
+  previewStep: PreviewStep;
+  reviewViewMode: ReviewViewMode;
+  /** 章节级的复核 / 易读性说明原文。 */
+  stepNotes?: Record<string, string>;
+  /** 审阅修订摘要卡是否展开。 */
+  cardOpen: boolean;
+  onToggleCard: () => void;
+  onSwitchReview: () => void;
+  onSwitchClean: () => void;
   onActivate: () => void;
   onToggleExpand: () => void;
   onToggleSentence: () => void;
@@ -83,8 +95,9 @@ export function BlockRow(props: BlockRowProps) {
   const t = useT();
   const {
     block, active, readonly, reading, expanded, sentenceOpen, text, dirty,
-    saveState, qc, glossary, showStep3, onActivate, onToggleExpand,
-    onToggleSentence, onChange, onBlur, onOpenGuard, onOpenOpinions, onOpenPdf,
+    saveState, qc, glossary, previewStep, reviewViewMode, stepNotes, cardOpen, onToggleCard,
+    onSwitchReview, onSwitchClean,
+    onActivate, onToggleExpand, onToggleSentence, onChange, onBlur, onOpenGuard, onOpenOpinions, onOpenPdf,
   } = props;
   const [activeGroup, setActiveGroup] = useState<number | null>(null);
   // WBS 3.11：质检告警的「忽略 / 保留」是真人决策，决定结果即一条 qc.dismiss_rate 样本。
@@ -106,8 +119,15 @@ export function BlockRow(props: BlockRowProps) {
   const guards = openGuards(block);
   const blocking = redlines.length + guards.length > 0;
 
+  // 只在「审阅成品 + 无审阅 + 激活段 + 可写 + 对照模式」进入编辑器；Step 1～4 与审阅修订一律只读。
+  const view = useMemo(() => stepView(block, previewStep, text), [block, previewStep, text]);
+  const showEditor = previewStep === "final" && reviewViewMode === "clean" && active && !readonly && !reading;
+  // 可写的审阅成品里，非激活段的标记不响应单击激活：否则第一下点击就把段落换成编辑器，
+  // 双击永远落不到标记上。段落其余位置照常单击激活。
+  const guardMarks = previewStep === "final" && reviewViewMode === "clean" && !readonly && !active;
+
   if (block.confirmed && !active && !expanded) {
-    const summary = (text || block.en).slice(0, 120);
+    const summary = (view.text || block.en).slice(0, 120);
     return (
       <div
         className="flex cursor-pointer items-center gap-2 border-b border-[var(--line)] bg-[var(--surface-muted)] px-4 py-1.5 text-[12px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"
@@ -121,9 +141,6 @@ export function BlockRow(props: BlockRowProps) {
       </div>
     );
   }
-
-  const en = showStep3 ? block.en_step3 : text;
-  const showEditor = active && !readonly && !reading && !showStep3;
 
   return (
     <div
@@ -227,6 +244,14 @@ export function BlockRow(props: BlockRowProps) {
                 event.stopPropagation(); onToggleSentence();
               }}>S</button>
             ) : null}
+            {showEditor ? (
+              // 编辑态里双击留给编辑器原生选词；要看与 Step 4 的差异走这个入口或 Alt+V。
+              <button type="button" className="step-view-diff" data-testid="step-view-diff"
+                title={t("step.viewDiff") + " · Alt+V"}
+                onClick={(event) => { event.stopPropagation(); onSwitchReview(); }}>
+                <GitCompare size={11} aria-hidden="true" /> {t("step.viewDiff")}
+              </button>
+            ) : null}
           </span>
         </div>
 
@@ -240,9 +265,21 @@ export function BlockRow(props: BlockRowProps) {
             placeholder="编辑英文…"
           />
         ) : (
-          <div className="serif whitespace-pre-wrap">
-            <RichText text={en} marks={showStep3 ? [] : marks} />
-          </div>
+          <StepRichPreview
+            block={block}
+            view={view}
+            mode={reviewViewMode}
+            glossary={glossary}
+            stepNotes={stepNotes}
+            // 旧标记按审阅成品的字位计算，只在那一步里叠加，且只落在没有改动的文字上。
+            overlays={previewStep === "final" ? marks : NO_OVERLAYS}
+            guardMarks={guardMarks}
+            cardOpen={cardOpen}
+            onToggleCard={onToggleCard}
+            onOpenOpinions={onOpenOpinions}
+            onSwitchReview={onSwitchReview}
+            onSwitchClean={onSwitchClean}
+          />
         )}
 
         {active && qc && (qc.error_count > 0 || qc.warn_count > 0) ? (

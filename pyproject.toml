@@ -1,6 +1,6 @@
 [project]
 name = "translation-workbench"
-version = "0.2.1"
+version = "0.2.2"
 description = "网页版中英对照翻译编辑工作台（GUI V2）"
 requires-python = ">=3.13"
 dependencies = [

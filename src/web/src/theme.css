@@ -12,6 +12,89 @@
   --truth-sep: rgba(217, 232, 234, 0.35);
   --truth-border: #1e4248;
   --truth-btn-hover: rgba(255, 255, 255, 0.12);
+  --truth-engine-active-bg: rgba(52, 211, 153, 0.14);
+  --truth-engine-active-border: rgba(110, 231, 183, 0.36);
+  --truth-engine-active-text: #bbf7d0;
+  --truth-engine-active-dot: #4ade80;
+  --truth-engine-active-glow: rgba(74, 222, 128, 0.28);
+  --truth-engine-readonly-bg: rgba(251, 191, 36, 0.14);
+  --truth-engine-readonly-border: rgba(252, 211, 77, 0.38);
+  --truth-engine-readonly-text: #fde68a;
+  --truth-engine-readonly-dot: #fbbf24;
+  --truth-engine-readonly-glow: rgba(251, 191, 36, 0.28);
+  --truth-engine-offline-bg: rgba(248, 113, 113, 0.16);
+  --truth-engine-offline-border: rgba(252, 165, 165, 0.38);
+  --truth-engine-offline-text: #fecaca;
+  --truth-engine-offline-dot: #f87171;
+  --truth-engine-offline-glow: rgba(248, 113, 113, 0.28);
+
+  /* ---- 顶栏版本铭牌（清衡宣纸织纹 + 青靛双栏） ---- */
+  --version-bg-start: #f9f5e9;
+  --version-bg-mid: #f1ede2;
+  --version-bg-end: #e9edf6;
+  --version-pattern-line: rgba(54, 71, 166, 0.055);
+  --version-border: #b8bfd2;
+  --version-border-hover: #8d9ac4;
+  --version-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.42), 0 1px 2px rgba(34, 50, 58, 0.08);
+  --version-divider: rgba(54, 71, 166, 0.18);
+  --version-title-text: #3a4668;
+  --version-mark: #3647a6;
+  --version-slot-bg: rgba(252, 249, 241, 0.92);
+  --version-slot-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 1px rgba(34, 50, 58, 0.04);
+  --version-slot-value: #1e2d36;
+  --version-engine-border: rgba(10, 112, 116, 0.30);
+  --version-engine-border-hover: rgba(10, 112, 116, 0.54);
+  --version-engine-accent: #0a7074;
+  --version-engine-label: #0a6367;
+  --version-gui-border: rgba(54, 71, 166, 0.28);
+  --version-gui-border-hover: rgba(54, 71, 166, 0.52);
+  --version-gui-accent: #3647a6;
+  --version-gui-label: #3647a6;
+
+  /* ---- 右侧英文栏步骤可视化（下划线语义色 / 行内 Diff / 差异浮层） ---- */
+  --step-polish: #3647a6;
+  --step-term: #0a7074;
+  --step-style: #8d5409;
+  --step-redline: #b42318;
+  --step-anchor: #8d5409;
+  --step-hover-bg: rgba(54, 71, 166, 0.08);
+  --step-mark-selected-bg: var(--selection-bg);
+  --step-del-bg: var(--danger-bg);
+  --step-del-text: var(--danger-text);
+  --step-ins-bg: var(--success-bg);
+  --step-ins-text: var(--success-text);
+  --step-ins-term-bg: var(--term-bg);
+  --step-ins-term-border: var(--term-border);
+  --step-ins-term-text: var(--term-text);
+  --step-bar-bg: var(--surface-muted);
+  --step-bar-border: var(--line);
+  --step-tab-text: var(--text-secondary);
+  --step-tab-hover-bg: var(--surface-hover);
+  --step-tab-active-bg: var(--primary-bg);
+  --step-tab-active-border: var(--primary-border);
+  --step-tab-active-text: var(--primary-text);
+  --step-tab-final-bg: var(--success-text);        /* 选中：实心绿 */
+  --step-tab-final-border: var(--success-border);
+  --step-tab-final-text: var(--surface);
+  --step-tab-final-tint-bg: var(--success-bg);     /* 未选中：淡绿底，标明这是唯一可编辑的一档 */
+  --step-tab-final-tint-text: var(--success-text);
+  --step-tab-disabled-text: var(--text-muted);
+  --step-segment-bg: var(--surface);
+  --step-segment-border: var(--control-border);
+  --step-segment-active-bg: var(--active-bg);
+  --step-segment-active-text: var(--active-text);
+  --step-hint-bg: var(--surface-muted);
+  --step-hint-text: var(--text-muted);
+  --step-hint-key-bg: var(--surface);
+  --step-hint-key-border: var(--control-border);
+  --step-card-bg: var(--surface-muted);
+  --step-card-border: var(--line-subtle);
+  --step-card-text: var(--text-secondary);
+  --step-popover-bg: var(--surface);
+  --step-popover-border: var(--line);
+  --step-popover-title: var(--text);
+  --step-popover-shadow: var(--shadow-modal);
+  --step-source-label: var(--text-muted);
 
   /* ---- 文字层级 ---- */
   --text: #22323a;
@@ -112,6 +195,89 @@
   --truth-sep: rgba(190, 201, 209, 0.32);
   --truth-border: #454f5a;
   --truth-btn-hover: rgba(193, 213, 226, 0.14);
+  --truth-engine-active-bg: rgba(110, 231, 183, 0.12);
+  --truth-engine-active-border: rgba(110, 231, 183, 0.32);
+  --truth-engine-active-text: #a7f3d0;
+  --truth-engine-active-dot: #6ee7b7;
+  --truth-engine-active-glow: rgba(110, 231, 183, 0.24);
+  --truth-engine-readonly-bg: rgba(232, 193, 122, 0.13);
+  --truth-engine-readonly-border: rgba(232, 193, 122, 0.36);
+  --truth-engine-readonly-text: #f3d79e;
+  --truth-engine-readonly-dot: #e8c17a;
+  --truth-engine-readonly-glow: rgba(232, 193, 122, 0.25);
+  --truth-engine-offline-bg: rgba(247, 163, 152, 0.14);
+  --truth-engine-offline-border: rgba(247, 163, 152, 0.36);
+  --truth-engine-offline-text: #fbd0ca;
+  --truth-engine-offline-dot: #f7a398;
+  --truth-engine-offline-glow: rgba(247, 163, 152, 0.24);
+
+  /* ---- 顶栏版本铭牌（靛墨砚石暗纹 + 青银双栏） ---- */
+  --version-bg-start: #2e3742;
+  --version-bg-mid: #333e4a;
+  --version-bg-end: #2b3844;
+  --version-pattern-line: rgba(193, 213, 226, 0.065);
+  --version-border: #5a6d80;
+  --version-border-hover: #7c93aa;
+  --version-shadow: inset 0 1px 0 rgba(214, 230, 242, 0.15), inset 0 0 0 1px rgba(193, 213, 226, 0.06), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --version-divider: rgba(193, 213, 226, 0.22);
+  --version-title-text: #c1d5e2;
+  --version-mark: #94aabf;
+  --version-slot-bg: rgba(27, 34, 42, 0.78);
+  --version-slot-shadow: inset 0 1px 0 rgba(214, 230, 242, 0.08), 0 1px 1px rgba(0, 0, 0, 0.2);
+  --version-slot-value: #e3edf3;
+  --version-engine-border: rgba(163, 209, 206, 0.34);
+  --version-engine-border-hover: rgba(163, 209, 206, 0.6);
+  --version-engine-accent: #8ac8c4;
+  --version-engine-label: #a3d1ce;
+  --version-gui-border: rgba(172, 200, 227, 0.34);
+  --version-gui-border-hover: rgba(172, 200, 227, 0.6);
+  --version-gui-accent: #94b6da;
+  --version-gui-label: #acc8e3;
+
+  /* ---- 右侧英文栏步骤可视化（下划线语义色 / 行内 Diff / 差异浮层） ---- */
+  --step-polish: #94b6da;
+  --step-term: #a3d1ce;
+  --step-style: #e8c17a;
+  --step-redline: #f7a398;
+  --step-anchor: #e8c17a;
+  --step-hover-bg: rgba(148, 170, 191, 0.14);
+  --step-mark-selected-bg: var(--selection-bg);
+  --step-del-bg: var(--danger-bg);
+  --step-del-text: var(--danger-text);
+  --step-ins-bg: var(--success-bg);
+  --step-ins-text: var(--success-text);
+  --step-ins-term-bg: var(--term-bg);
+  --step-ins-term-border: var(--term-border);
+  --step-ins-term-text: var(--term-text);
+  --step-bar-bg: var(--surface-muted);
+  --step-bar-border: var(--line);
+  --step-tab-text: var(--text-secondary);
+  --step-tab-hover-bg: var(--surface-hover);
+  --step-tab-active-bg: var(--primary-bg);
+  --step-tab-active-border: var(--primary-border);
+  --step-tab-active-text: var(--primary-text);
+  --step-tab-final-bg: var(--success-text);        /* 选中：实心绿 */
+  --step-tab-final-border: var(--success-border);
+  --step-tab-final-text: var(--surface);
+  --step-tab-final-tint-bg: var(--success-bg);     /* 未选中：淡绿底，标明这是唯一可编辑的一档 */
+  --step-tab-final-tint-text: var(--success-text);
+  --step-tab-disabled-text: var(--text-muted);
+  --step-segment-bg: var(--surface);
+  --step-segment-border: var(--control-border);
+  --step-segment-active-bg: var(--active-bg);
+  --step-segment-active-text: var(--active-text);
+  --step-hint-bg: var(--surface-muted);
+  --step-hint-text: var(--text-muted);
+  --step-hint-key-bg: var(--surface);
+  --step-hint-key-border: var(--control-border);
+  --step-card-bg: var(--surface-muted);
+  --step-card-border: var(--line-subtle);
+  --step-card-text: var(--text-secondary);
+  --step-popover-bg: var(--surface);
+  --step-popover-border: var(--line);
+  --step-popover-title: var(--text);
+  --step-popover-shadow: var(--shadow-modal);
+  --step-source-label: var(--text-muted);
 
   /* ---- 文字层级 ---- */
   --text: #cbd5db;
@@ -239,9 +405,16 @@
   .topbar-nav::-webkit-scrollbar { display: none; }
   .app-body { flex: 1 1 auto; min-height: 0; display: flex; background: var(--canvas); }
   .truthbar {
-    height: 28px; flex: 0 0 28px; display: flex; align-items: center; gap: 14px;
-    padding: 0 14px; border-top: 1px solid var(--truth-border); background: var(--truth-bg);
+    height: 28px; flex: 0 0 28px; display: flex; align-items: center; gap: 10px;
+    padding: 0 12px; border-top: 1px solid var(--truth-border); background: var(--truth-bg);
     color: var(--truth-text); font-size: 11px; overflow: hidden; white-space: nowrap;
+  }
+  .truthbar-slot {
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px;
+    overflow: hidden;
+  }
+  .truthbar-reason {
+    color: var(--truth-text); opacity: 0.78; min-width: 0; flex: 0 1 auto;
   }
   .truthbar .btn-ghost {
     color: var(--truth-text);
@@ -290,18 +463,146 @@
     color: var(--active-text);
   }
 
-  .app-version {
-    font-size: 11px; color: var(--text-secondary); font-weight: 500;
-    font-variant-numeric: tabular-nums; letter-spacing: 0.01em; white-space: nowrap;
+  .version-plate {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 28px; padding: 2px 3px 2px 8px;
+    margin-right: 2px;
+    border-radius: 8px;
+    border: 1px solid var(--version-border);
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        var(--version-pattern-line) 0 1px,
+        transparent 1px 5px
+      ),
+      linear-gradient(
+        135deg,
+        var(--version-bg-start) 0%,
+        var(--version-bg-mid) 52%,
+        var(--version-bg-end) 100%
+      );
+    box-shadow: var(--version-shadow);
+    white-space: nowrap;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
   }
+  .version-plate:hover {
+    border-color: var(--version-border-hover);
+  }
+  .version-plate-title {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding-right: 6px;
+    border-right: 1px solid var(--version-divider);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--version-title-text);
+    line-height: 1;
+  }
+  .version-plate-mark {
+    width: 5px; height: 5px; border-radius: 1px;
+    transform: rotate(45deg);
+    background: var(--version-mark);
+    opacity: 0.85;
+    flex: 0 0 auto;
+  }
+  .version-plate-slots {
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .version-slot {
+    display: inline-flex; align-items: center;
+    height: 21px; padding: 0 7px 0 6px;
+    border-radius: 5px;
+    background: var(--version-slot-bg);
+    box-shadow: var(--version-slot-shadow);
+    font-size: 11px; line-height: 1;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+  .version-slot-accent {
+    width: 2.5px; height: 10px; border-radius: 999px;
+    margin-right: 5px; flex: 0 0 auto;
+  }
+  .version-slot-label {
+    font-weight: 500;
+    white-space: pre;
+  }
+  .version-slot-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    color: var(--version-slot-value);
+  }
+  .version-slot-engine {
+    border: 1px solid var(--version-engine-border);
+  }
+  .version-slot-engine:hover {
+    border-color: var(--version-engine-border-hover);
+  }
+  .version-slot-engine .version-slot-accent {
+    background: var(--version-engine-accent);
+  }
+  .version-slot-engine .version-slot-label {
+    color: var(--version-engine-label);
+  }
+  .version-slot-gui {
+    border: 1px solid var(--version-gui-border);
+  }
+  .version-slot-gui:hover {
+    border-color: var(--version-gui-border-hover);
+  }
+  .version-slot-gui .version-slot-accent {
+    background: var(--version-gui-accent);
+  }
+  .version-slot-gui .version-slot-label {
+    color: var(--version-gui-label);
+  }
+
   .stale-approval-link { display: flex; min-width: 0; max-width: 220px; flex: 0 1 auto; }
   .stale-approval-badge { min-width: 0; max-width: 100%; }
+
+  .engine-status {
+    display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
+    height: 20px; padding: 0 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 500; line-height: 1;
+    font-feature-settings: "halt" 1;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .engine-status-dot {
+    width: 6px; height: 6px; border-radius: 999px; flex: 0 0 auto;
+  }
+  .engine-status-active {
+    background: var(--truth-engine-active-bg);
+    border-color: var(--truth-engine-active-border);
+    color: var(--truth-engine-active-text);
+  }
+  .engine-status-active .engine-status-dot {
+    background: var(--truth-engine-active-dot);
+    box-shadow: 0 0 0 2px var(--truth-engine-active-glow);
+  }
+  .engine-status-readonly {
+    background: var(--truth-engine-readonly-bg);
+    border-color: var(--truth-engine-readonly-border);
+    color: var(--truth-engine-readonly-text);
+  }
+  .engine-status-readonly .engine-status-dot {
+    background: var(--truth-engine-readonly-dot);
+    box-shadow: 0 0 0 2px var(--truth-engine-readonly-glow);
+  }
+  .engine-status-offline {
+    background: var(--truth-engine-offline-bg);
+    border-color: var(--truth-engine-offline-border);
+    color: var(--truth-engine-offline-text);
+  }
+  .engine-status-offline .engine-status-dot {
+    background: var(--truth-engine-offline-dot);
+    box-shadow: 0 0 0 2px var(--truth-engine-offline-glow);
+  }
   .engine-status-compact { display: none; }
 
   .lang-switch { display: inline-flex; align-items: center; gap: 6px; }
   .lang-switch-icon { color: var(--text-secondary); flex: 0 0 auto; }
   .lang-toggle {
     display: inline-flex; align-items: center; gap: 2px;
+    height: 28px;
     padding: 2px; border: 1px solid var(--control-border); border-radius: 7px;
     background: var(--surface);
   }
@@ -447,6 +748,173 @@
     background: var(--active-bg); outline: 1px solid var(--group-outline); border-radius: 3px;
   }
 
+  /* ---- 右侧英文栏：步骤控制条。两栏比例与 .block-row 相同，右侧留出与滚动区等宽的滚动条槽，分隔线严格对齐 ---- */
+  .step-bar {
+    display: grid; grid-template-columns: 1fr 1fr; flex: 0 0 auto; position: relative; z-index: 5;
+    overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable;
+    border-bottom: 1px solid var(--step-bar-border); background: var(--step-bar-bg);
+  }
+  .step-bar-left {
+    display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 14px;
+    border-right: 1px solid var(--step-bar-border);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-secondary);
+  }
+  /* 右栏是一个按自身宽度换行的弹性容器：宽时「标签 + 开关」一行、提示条一行；
+     窄时标签独占一行、开关挪到提示条那一行；再窄时标签只留序号。 */
+  .step-bar-main {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-width: 0; min-height: 60px;
+    padding: 0 12px; container-type: inline-size;
+  }
+  .step-tabs {
+    display: flex; align-items: center; gap: 2px; min-width: 0; flex: 1 1 auto;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  }
+  .step-tabs::-webkit-scrollbar { display: none; }
+  .step-tab {
+    display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; height: 24px; padding: 0 9px;
+    border-radius: 999px; border: 1px solid transparent; background: transparent;
+    color: var(--step-tab-text); font-size: 11px; line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .step-tab:hover:not(:disabled) { background: var(--step-tab-hover-bg); color: var(--text); }
+  .step-tab[aria-selected="true"] {
+    background: var(--step-tab-active-bg); border-color: var(--step-tab-active-border);
+    color: var(--step-tab-active-text); font-weight: 600;
+  }
+  .step-tab-final[aria-selected="true"] {
+    background: var(--step-tab-final-bg); border-color: var(--step-tab-final-border);
+    color: var(--step-tab-final-text); font-weight: 600;
+  }
+  .step-tab:disabled { color: var(--step-tab-disabled-text); cursor: not-allowed; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .step-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+  /* 「审阅成品」是唯一的可编辑态：未选中也是淡绿底，选中为实心绿，与历史只读态的靛蓝区分。 */
+  .step-tab-final:not([aria-selected="true"]):not(:disabled) {
+    background: var(--step-tab-final-tint-bg); color: var(--step-tab-final-tint-text);
+  }
+  .step-tab-final:not([aria-selected="true"]):not(:disabled):hover { border-color: var(--step-tab-final-border); }
+  .step-tab-divider { width: 1px; height: 14px; margin: 0 4px; flex: 0 0 auto; background: var(--step-bar-border); }
+  .step-segment {
+    display: flex; gap: 2px; flex: 0 0 auto; padding: 2px; border-radius: 7px;
+    border: 1px solid var(--step-segment-border); background: var(--step-segment-bg);
+  }
+  .step-segment-btn {
+    border: none; background: transparent; color: var(--step-tab-text);
+    font-size: 11px; line-height: 1; padding: 4px 8px; border-radius: 5px; white-space: nowrap; cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+  }
+  .step-segment-btn:hover { color: var(--text); background: var(--step-tab-hover-bg); }
+  .step-segment-btn[data-active="true"] {
+    background: var(--step-segment-active-bg); color: var(--step-segment-active-text); font-weight: 500;
+  }
+  .step-segment-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+  .step-hint {
+    display: flex; align-items: center; gap: 8px; min-height: 24px; flex: 1 1 100%; min-width: 0;
+    font-size: 11px; color: var(--step-hint-text); white-space: nowrap;
+  }
+  .step-hint-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .step-hint-keys { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; font-size: 10px; }
+  .step-hint-keys kbd {
+    display: inline-block; padding: 0 4px; border-radius: 3px; line-height: 14px;
+    border: 1px solid var(--step-hint-key-border); background: var(--step-hint-key-bg);
+    font-family: inherit; font-size: 10px;
+  }
+  /* 五个标签连开关一行要 413px（中文）/ 394px（英文）；右栏内容宽度不足 440px 时（约 1160px 以下的窗口）
+     标签独占一行，开关挪到提示条右端。 */
+  @container (max-width: 440px) {
+    .step-tabs { flex: 1 1 100%; }
+    .step-hint { flex: 1 1 0; order: 2; }
+    .step-segment { order: 3; }
+    .step-hint-keys { display: none; }
+  }
+
+  /* ---- 模式 A：干净正文 + 四类下划线（默认无底色，悬停才微亮） ---- */
+  .step-mark {
+    cursor: pointer; border-radius: 2px;
+    text-decoration-line: underline; text-decoration-thickness: 1.8px; text-underline-offset: 3px;
+    text-decoration-skip-ink: none;
+    transition: background 120ms ease;
+  }
+  .step-mark[data-mark="polish"] { text-decoration-style: solid; text-decoration-color: var(--step-polish); }
+  .step-mark[data-mark="term"] { text-decoration-style: dashed; text-decoration-color: var(--step-term); }
+  .step-mark[data-mark="style"] { text-decoration-style: dotted; text-decoration-color: var(--step-style); }
+  .step-mark[data-mark="redline"] { text-decoration-style: wavy; text-decoration-color: var(--step-redline); }
+  .step-mark:hover { background: var(--step-hover-bg); }
+  .step-mark[data-selected="true"], .step-anchor[data-selected="true"] { background: var(--step-mark-selected-bg); }
+  .step-mark:focus-visible, .step-anchor:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+  /* 纯删除锚点：不占正文字位，只在行底缘留一个小三角。 */
+  .step-anchor {
+    position: relative; display: inline-block; width: 8px; height: 1em; margin: 0 1px;
+    vertical-align: baseline; cursor: pointer; border-radius: 2px;
+    transition: background 120ms ease;
+  }
+  .step-anchor::after {
+    content: ""; position: absolute; left: 1px; bottom: -1px;
+    border-left: 3px solid transparent; border-right: 3px solid transparent;
+    border-top: 5px solid var(--step-anchor);
+  }
+  .step-anchor:hover { background: var(--step-hover-bg); }
+
+  /* ---- 模式 B：行内红删绿增 ---- */
+  .step-del {
+    padding: 0 1px; border-radius: 2px; background: var(--step-del-bg); color: var(--step-del-text);
+    text-decoration: line-through; text-decoration-thickness: 1px; margin-right: 2px;
+  }
+  /* 旧文与新文紧挨着时中间留一点空隙，免得 oldnew 连成一个词。 */
+  .step-del + .step-ins { margin-left: 3px; margin-right: 0; }
+  .step-ins {
+    padding: 0 1px; border-radius: 2px; background: var(--step-ins-bg); color: var(--step-ins-text);
+    font-weight: 600; text-decoration: none;
+  }
+  .step-ins[data-term="true"] {
+    background: var(--step-ins-term-bg); color: var(--step-ins-term-text);
+    box-shadow: inset 0 0 0 1px var(--step-ins-term-border);
+  }
+
+  /* ---- 段落级调整说明摘要卡 / 差异浮层 ---- */
+  .step-card {
+    margin-top: 6px; border: 1px solid var(--step-card-border); border-radius: 7px;
+    background: var(--step-card-bg); color: var(--step-card-text); font-size: 11px;
+  }
+  .step-card-head {
+    display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 8px;
+    border: none; background: transparent; color: inherit; font-size: inherit; text-align: left; cursor: pointer;
+  }
+  .step-card-head:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  .step-card-head-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .step-card-body { padding: 0 8px 6px; line-height: 1.6; white-space: pre-wrap; max-height: 200px; overflow: auto; }
+  .step-card-link {
+    margin-left: auto; flex: 0 0 auto; border: none; background: transparent; padding: 0;
+    color: var(--active-text); font-size: inherit; text-decoration: underline dotted; cursor: pointer;
+    text-underline-offset: 3px;    /* 默认偏移会让点线压在汉字下半截上，看着像删除线 */
+  }
+  .step-card-empty { color: var(--text-muted); }
+  .step-source { font-size: 10px; color: var(--step-source-label); white-space: nowrap; }
+  .step-view-diff {
+    display: inline-flex; align-items: center; gap: 3px; border: none; background: transparent; padding: 0;
+    color: var(--text-muted); font-size: 10px; cursor: pointer;
+  }
+  .step-view-diff:hover { color: var(--text); text-decoration: underline dotted; }
+  .step-popover {
+    z-index: 45; width: min(420px, 92vw); max-height: min(70vh, 560px); overflow: auto;
+    padding: 10px 12px; border-radius: 10px;
+    background: var(--step-popover-bg); color: var(--text); border: 1px solid var(--step-popover-border);
+    box-shadow: var(--step-popover-shadow); font-size: 12px;
+    animation: step-pop-in 120ms ease-out;
+  }
+  .step-popover:focus-visible { outline: none; }
+  .step-popover-head { display: flex; align-items: center; gap: 6px; }
+  .step-popover-title { min-width: 0; font-weight: 600; color: var(--step-popover-title); }
+  .step-popover-close { margin-left: auto; flex: 0 0 auto; }
+  .step-popover-meta { margin-top: 2px; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .step-diff { margin-top: 8px; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 8px; }
+  .step-diff-label { font-size: 10px; color: var(--text-muted); padding-top: 2px; }
+  .step-diff-text { line-height: 1.6; overflow-wrap: anywhere; }
+  .step-popover-section { margin-top: 8px; border-top: 1px solid var(--line-subtle); padding-top: 6px; }
+  .step-popover-section-title { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); }
+  .step-popover-list { margin: 4px 0 0; padding-left: 14px; line-height: 1.6; }
+  .step-popover-list li { overflow-wrap: anywhere; }
+  .step-popover-foot { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+
   .status-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
   .dot-red { background: var(--danger-text); }
   .dot-amber { background: var(--warning-text); }
@@ -495,16 +963,28 @@
     .topbar { gap: 6px; padding: 0 8px; }
     .topbar-nav { margin-left: 2px; }
     .topbar-actions { gap: 6px; }
-    .app-version { display: none; }
+    .version-plate { padding: 2px 3px 2px 7px; gap: 5px; height: 28px; }
+    .version-plate-title { padding-right: 5px; }
+    .version-slot { padding: 0 6px 0 5px; height: 21px; }
     .stale-approval-link { max-width: 160px; }
-    .workspace-shell { grid-template-columns: 0 1fr; }
+    /* 侧栏隐藏后主区独占一行：仍写两列的话，唯一可见的主区会落进宽度为 0 的第一列。 */
+    .workspace-shell { grid-template-columns: 1fr; }
     .sidebar { display: none; }
     .block-row { grid-template-columns: 1fr; }
     .cn-col { border-right: none; border-bottom: 1px solid var(--line); }
+    .step-bar { grid-template-columns: 1fr; }
+    .step-bar-left { display: none; }
+  }
+
+  @media (max-width: 820px) {
+    .version-plate-title { display: none; }
+    .version-plate { padding: 2px 3px; }
+    .step-tab { padding: 0 7px; }
+    .step-hint-keys { display: none; }
   }
 
   @media (max-width: 760px) {
-    .topbar-brand-title, .engine-status-full { display: none; }
+    .topbar-brand-title, .engine-status-full, .version-plate { display: none; }
     .engine-status-compact { display: inline; }
     .stale-approval-link { max-width: 136px; }
   }
@@ -516,6 +996,12 @@
 }
 
 @keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes step-pop-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-popover { animation: none; }
+  .step-mark, .step-anchor, .step-tab, .step-segment-btn { transition: none; }
+}
 
 /* CodeMirror 样式保持未分层，确保覆盖 CodeMirror 运行时注入的默认样式表。 */
 .cm-host .cm-editor {

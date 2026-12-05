@@ -369,7 +369,7 @@ def test_doctor_marks_broken_module_readonly(tmp_path, monkeypatch):
     monkeypatch.setattr(
         EngineGateway, "bridge",
         lambda self, op, payload, **kw: {
-            "version": "V0.3.2", "errors": [],
+            "version": settings.pipeline_version, "errors": [],
             "modules": {"manual_revision": "error: missing"},
         },
     )

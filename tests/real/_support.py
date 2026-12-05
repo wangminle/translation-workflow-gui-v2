@@ -12,7 +12,7 @@ import subprocess
 from pathlib import Path
 
 REAL_ENV = "WORKBENCH_REAL_PIPELINE"
-PIPELINE_VERSION = "V0.3.2"
+PIPELINE_VERSION = "V0.3.3"
 TEST_CONTAINER = "6-测试和对比"
 PRODUCTION_CONTAINER = "7-成果输出"
 
@@ -32,7 +32,7 @@ LEDGER_EVENTS_NAME = "kuaile.events.jsonl"
 BLOCK_FIELDS = frozenset({
     "id", "source_id", "seq", "kind", "cn", "en_step3", "en", "en_spans",
     "cn_sentences", "en_sentences", "groups", "align_status", "align_reason",
-    "origin_page", "fingerprint", "output_version", "opinions",
+    "origin_page", "fingerprint", "output_version", "opinions", "steps",
 })
 OPINION_FIELDS = frozenset({
     "id", "block_id", "sent_no", "e_id", "code", "layer", "severity", "reason",
@@ -45,6 +45,7 @@ UNIT_FIELDS = frozenset({
     "unit_id", "volume", "name", "label", "candidate", "structure_revision",
     "step4_path", "step3_path", "review_json", "cert_sha256", "step4_sha256",
     "ledger_events_sha256", "human_review", "output_version", "title",
+    "available_steps", "step_notes", "step_sources",
 })
 SOURCE_FIELDS = frozenset({"sha256", "paragraphs", "current_sha256"})
 

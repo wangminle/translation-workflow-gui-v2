@@ -1,6 +1,25 @@
 export type Track = "ledger" | "legacy";
 export type Severity = "redline" | "normal" | "hint";
 export type BlockKind = "title" | "body" | "footer";
+export type StepKey = "step1" | "step2" | "step3" | "step4";
+export type StepSource = "jsonl" | "step_json" | "markdown" | "none";
+export interface StepIssue { id: string; level: string; detail: string }
+/** 某一块在 Step 1～4 的只读历史快照：后端只读装配，前端只展示、不可写。 */
+export interface BlockStepSnapshot {
+  step: StepKey;
+  en: string;
+  available: boolean;
+  source: StepSource;
+  output_version: string;
+  model: string;
+  ts: string;
+  /** 章节说明里点名了本块的条目（块 ID / 正文段序）。 */
+  notes: string[];
+  /** 该步自动质检的告警。 */
+  issues: StepIssue[];
+  /** 章节说明没有点名、但引用的词句正好是本步改动处的条目。 */
+  related: string[];
+}
 
 export interface SentenceGroup {
   cn_ids: number[];
@@ -62,6 +81,8 @@ export interface Block {
   fingerprint: string;
   output_version: string;
   opinions: Opinion[];
+  // Step 1～4 的只读历史快照；缺步的旧批次没有对应键。
+  steps?: Partial<Record<StepKey, BlockStepSnapshot>>;
   confirmed: boolean;
   parked: boolean;
   has_draft: boolean;
@@ -91,6 +112,12 @@ export interface UnitWorkspace {
   cert_sha256: string; step4_sha256: string; human_review: boolean; output_version: string;
   blocks: Block[]; opinions: Opinion[]; stats: UnitStats; glossary: GlossaryHit[];
   contract: ContractCheck[]; warnings: string[]; generated_at: string;
+  /** 本单元至少有一块可用的历史步骤；前端据此把缺步的标签置灰。 */
+  available_steps?: StepKey[];
+  /** 章节级的复核 / 易读性说明原文，供弹层按需展开。 */
+  step_notes?: Record<string, string>;
+  /** 每个步骤的主要文本来源。 */
+  step_sources?: Record<string, string>;
 }
 
 export interface WorkspaceInfo {

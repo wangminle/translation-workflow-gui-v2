@@ -4,7 +4,7 @@
 # 浏览、评审、草稿（工作台 SQLite）仍可用。
 
 pipeline_root = "/pipeline"
-pipeline_version = "V0.3.2"
+pipeline_version = "V0.3.3"
 # 流水线 .venv 是 macOS 原生解释器，容器内不能执行；改用镜像 Python。
 # 引擎会因 allow_write=false 进入只读，不会写生产输出。
 pipeline_python = "/usr/local/bin/python"

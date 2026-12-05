@@ -17,7 +17,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = REPO_ROOT / "runtime" / "workbench.toml"
 EXAMPLE_CONFIG = REPO_ROOT / "config" / "workbench.example.toml"
-DEFAULT_PIPELINE_VERSION = "V0.3.2"
+DEFAULT_PIPELINE_VERSION = "V0.3.3"
 TEST_CONTAINER = "6-测试和对比"
 PRODUCTION_CONTAINER = "7-成果输出"
 

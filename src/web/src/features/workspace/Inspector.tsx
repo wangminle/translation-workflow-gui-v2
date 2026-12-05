@@ -9,8 +9,9 @@ import type {
 import { Badge, Button, EmptyState, Modal, Tip, useToast } from "../../components/ui";
 import { useT } from "../../i18n";
 import { useT4 } from "../../i18n_m4";
-import { wordDiff } from "../../lib/text";
+import { STEP_ORDER, blockHasStep, stepView, type PreviewStep } from "../../lib/stepDiff";
 import { useUi } from "../../store/ui";
+import { StepRichPreview } from "./StepRichPreview";
 import { AiPanel } from "../ai/AiPanel";
 import { useAiEntry } from "../ai/entry";
 
@@ -268,31 +269,64 @@ function GlossaryTab({ block, glossary }: { block: Block; glossary: GlossaryHit[
   );
 }
 
-function VersionTab({ block, showStep3, setShowStep3 }: {
+/** 「版本演进」：Step 1～4 到审阅成品的整条演进链，与右侧英文栏选中的步骤保持同步。 */
+export function VersionTab({ block, unit, step, draftText, onSelectStep, onOpenOpinions }: {
   block: Block;
-  showStep3: boolean;
-  setShowStep3: (value: boolean) => void;
+  unit: UnitWorkspace;
+  step: PreviewStep;
+  /** 审阅成品有未落盘草稿时按草稿展示。 */
+  draftText?: string;
+  onSelectStep: (step: PreviewStep) => void;
+  onOpenOpinions: () => void;
 }) {
   const t = useT();
-  const tokens = useMemo(() => wordDiff(block.en_step3, block.en), [block]);
+  const [cardOpen, setCardOpen] = useState(true);
+  const view = useMemo(() => stepView(block, step, draftText), [block, step, draftText]);
   return (
-    <div>
-      <div className="mb-2 flex gap-1">
-        <Button size="sm" variant={showStep3 ? "primary" : "default"} onClick={() => setShowStep3(true)}>
-          {t("workspace.step3")}
-        </Button>
-        <Button size="sm" variant={!showStep3 ? "primary" : "default"} onClick={() => setShowStep3(false)}>
-          {t("workspace.step4")}
-        </Button>
+    <div data-testid="version-tab">
+      <div className="mb-2 flex flex-wrap gap-1">
+        {STEP_ORDER.map((key) => {
+          const ready = blockHasStep(block, key);
+          return (
+            <Tip key={key} label={ready ? t("step.tab." + key) : t("step.missing")}>
+              <span className="inline-flex">
+                <Button size="sm" variant={key === step ? "primary" : "default"} disabled={!ready}
+                  data-testid={"version-step-" + key} aria-pressed={key === step}
+                  onClick={() => onSelectStep(key)}>
+                  {t("step.tab." + key)}
+                </Button>
+              </span>
+            </Tip>
+          );
+        })}
       </div>
-      <div className="card p-3 text-[12px] leading-relaxed">
-        {tokens.map((token, index) => (
-          <span key={index}
-            className={token.type === "del" ? "bg-[var(--danger-bg)] text-[var(--danger-text)] line-through" : token.type === "ins" ? "bg-[var(--success-bg)] text-[var(--success-text)]" : ""}>
-            {token.text}
-          </span>
-        ))}
+      {/* 演进链：每一步的来源与开头一小段，一眼看得出这一块在哪一步改过；点一行就把右栏切到那一步。 */}
+      <div className="mb-2 flex flex-col gap-1">
+        {STEP_ORDER.map((key) => {
+          if (!blockHasStep(block, key)) return null;
+          const item = stepView(block, key, draftText);
+          return (
+            <button key={key} type="button" data-testid={"version-chain-" + key}
+              className={"flex items-start gap-2 rounded border px-2 py-1 text-left text-[11px] " +
+                (key === step ? "border-[var(--active-control-border)] bg-[var(--active-bg)]"
+                  : "border-[var(--line)] hover:bg-[var(--surface-hover)]")}
+              onClick={() => onSelectStep(key)}>
+              <span className="shrink-0 font-medium">{t("step.tab." + key)}</span>
+              <span className="min-w-0 flex-1 truncate text-[var(--text-secondary)]">{item.text.slice(0, 80) || "—"}</span>
+              {item.snapshot ? <span className="shrink-0 step-source">{t("step.source." + item.snapshot.source)}</span> : null}
+            </button>
+          );
+        })}
       </div>
+      {!blockHasStep(block, step) ? <EmptyState text={t("step.missing")} /> : (
+        <div className="card p-3 text-[12px] leading-relaxed">
+          {/* 缺少上一步基准的提示由 StepRichPreview 自己给出，这里不再重复一行。 */}
+          <StepRichPreview block={block} view={view} mode="review" stepNotes={unit.step_notes}
+            glossary={unit.glossary.filter((hit) => hit.block_ids.includes(block.id))}
+            cardOpen={cardOpen} onToggleCard={() => setCardOpen((value) => !value)}
+            onOpenOpinions={onOpenOpinions} />
+        </div>
+      )}
     </div>
   );
 }
@@ -461,7 +495,7 @@ function CandidatesTab({ wid, unitId, block, onChanged }: {
 }
 
 export function Inspector({
-  wid, unitId, unit, block, comments, onChanged,
+  wid, unitId, unit, block, comments, onChanged, step, draftText, onSelectStep,
 }: {
   wid: string;
   unitId: string;
@@ -469,11 +503,14 @@ export function Inspector({
   block: Block;
   comments: Comment[];
   onChanged: () => void;
+  /** 右侧英文栏正在展示的步骤；「版本演进」与它同步。 */
+  step: PreviewStep;
+  draftText?: string;
+  onSelectStep: (step: PreviewStep) => void;
 }) {
   const t = useT();
   const t4 = useT4();
   const { inspectorTab, setInspectorTab } = useUi();
-  const [showStep3, setShowStep3] = useState(false);
   const tab = inspectorTab;
   // AI 入口只在「人工标记过 / 有被拦补丁 / 句级对齐待核验」时浮现（WBS 4.1 主动性纪律）。
   const ai = useAiEntry(wid, unitId, block);
@@ -526,7 +563,8 @@ export function Inspector({
           <GlossaryTab block={block} glossary={unit.glossary} />
         </Tabs.Content>
         <Tabs.Content value="version">
-          <VersionTab block={block} showStep3={showStep3} setShowStep3={setShowStep3} />
+          <VersionTab block={block} unit={unit} step={step} draftText={draftText}
+            onSelectStep={onSelectStep} onOpenOpinions={() => setInspectorTab("opinions")} />
         </Tabs.Content>
         <Tabs.Content value="candidates">
           <CandidatesTab wid={wid} unitId={unitId} block={block} onChanged={onChanged} />

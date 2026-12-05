@@ -3,7 +3,7 @@
 # 用于演示“编辑/确认/提交”全链路，不要把本模式指向生产批次。
 
 pipeline_root = "/pipeline"
-pipeline_version = "V0.3.2"
+pipeline_version = "V0.3.3"
 pipeline_python = "/usr/local/bin/python"
 output_roots = ["/pipeline/6-测试和对比"]
 allow_write = true
